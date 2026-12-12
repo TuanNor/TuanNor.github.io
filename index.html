@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuấn (TuanNor) | Game Designer</title>
+<meta name="description" content="Portfolio game design của Tuấn (TuanNor): RUNEBLOCK, Sâu Sách Sửa Sai, Hai Định Luật. Pitch, GDD và bản chơi thử.">
+<meta property="og:title" content="Tuấn (TuanNor) | Game Designer">
+<meta property="og:description" content="Ba game, ba bài toán thiết kế. Pitch, GDD và bản chơi thử.">
+<meta property="og:image" content="assets/runeblock_og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --shell-bg:#E9ECEF;   /* cool paper */
+  --shell-ink:#1A1D24;  /* ink */
+  --shell-mute:#5A606B;
+  --rule:#C8CDD4;
+  --serif:"Fraunces", Georgia, serif;
+  --sans:"Be Vietnam Pro", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--shell-bg);color:var(--shell-ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:2px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+
+/* header */
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.top .name{font:600 16px/1 var(--sans);text-decoration:none}
+.top nav{display:flex;gap:26px}
+.top nav a{text-decoration:none;font-size:15px;color:var(--shell-mute)}
+.top nav a:hover{color:var(--shell-ink)}
+
+/* hero */
+.hero{padding:72px 0 96px;border-bottom:1px solid var(--rule)}
+.hero h1{font:500 clamp(38px,6vw,72px)/1.04 var(--serif);letter-spacing:-.01em;max-width:18ch;margin:0 0 28px}
+.hero h1 .line{display:block}
+.hero p.lede{font-size:20px;max-width:46ch;margin:0 0 36px;color:var(--shell-mute)}
+.hero p.lede strong{color:var(--shell-ink);font-weight:600}
+.method{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:900px;margin:0;padding:0;list-style:none}
+.method li{border-top:2px solid var(--shell-ink);padding-top:12px;font-size:15px;color:var(--shell-mute)}
+.method b{display:block;font:600 16px/1.3 var(--sans);color:var(--shell-ink);margin-bottom:4px}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1 .line{opacity:0;transform:translateY(.35em);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero h1 .line:nth-child(2){animation-delay:.12s}
+  .hero h1 .line:nth-child(3){animation-delay:.24s}
+  @keyframes rise{to{opacity:1;transform:none}}
+}
+
+/* project worlds */
+.world{padding:96px 0;position:relative}
+.world .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:start}
+.world h2{font:700 clamp(34px,4.6vw,56px)/1.05 var(--serif);margin:0 0 10px}
+.world .kind{margin:0 0 26px;font-size:15px;opacity:.8}
+.world .pitch{font-size:19px;margin:0 0 30px;max-width:40ch}
+.case{border-left:3px solid var(--accent);padding:2px 0 2px 18px;margin:0 0 28px}
+.case dt{font-weight:600;font-size:14px;color:var(--accent);margin-top:12px}
+.case dt:first-child{margin-top:0}
+.case dd{margin:2px 0 0;font-size:16px}
+.metric{font:700 clamp(26px,3vw,34px)/1.1 var(--serif);margin:0 0 4px;color:var(--accent)}
+.metric-note{font-size:14px;opacity:.8;margin:0 0 30px}
+.role{font-size:15px;opacity:.85;margin:0 0 28px;max-width:46ch}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:11px 18px;font:600 15px/1 var(--sans);text-decoration:none;border:2px solid currentColor}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn:hover{filter:brightness(1.08)}
+.shot{margin:0}
+.shot img{width:100%;height:auto}
+.shot figcaption{font-size:13px;opacity:.75;margin-top:10px}
+
+/* RUNEBLOCK: carved rune stone at night */
+.w-rune{--accent:#E8B04B;--on-accent:#1D1230;background:#1D1230;color:#ECE6F5}
+.w-rune .shot img{border-radius:14px;box-shadow:0 0 0 1px #4B3577,0 0 46px -8px rgba(232,176,75,.45)}
+.w-rune h2{letter-spacing:.02em}
+
+/* Sâu Sách Sửa Sai: Đông Hồ woodblock on giấy dó */
+.w-dongho{--accent:#B3261E;--on-accent:#F3E7CC;background:#EADBB9;color:#2A1F14;
+  background-image:radial-gradient(rgba(120,85,40,.10) 1px,transparent 1.2px);background-size:7px 7px}
+.w-dongho .shot img{border:6px solid #2A1F14;outline:1px solid #2A1F14;outline-offset:5px}
+.w-dongho .case{border-left-style:double;border-left-width:6px}
+
+/* Hai Định Luật: pixel night, science cyan vs magic magenta */
+.w-pixel{--accent:#5ED3F3;--on-accent:#120D20;background:#120D20;color:#E4E1F0}
+.w-pixel h2{font-family:var(--sans);font-weight:600;letter-spacing:-.01em}
+.w-pixel h2 .two{color:#FF5A8C}
+.w-pixel .shot img{image-rendering:pixelated;border:4px solid #E4E1F0;box-shadow:8px 8px 0 #FF5A8C}
+.w-pixel .btn{border-radius:0}
+.w-pixel .case{border-image:linear-gradient(#5ED3F3 50%,#FF5A8C 50%) 1}
+
+/* in development */
+.section{padding:88px 0;border-bottom:1px solid var(--rule)}
+.section h2{font:500 clamp(28px,3.4vw,40px)/1.1 var(--serif);margin:0 0 30px}
+.wip{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:0;padding:0;list-style:none}
+.wip h3{font:600 18px/1.3 var(--sans);margin:0 0 4px}
+.wip .g{font-size:14px;color:var(--shell-mute);margin:0 0 8px}
+.wip p{margin:0;font-size:15.5px}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.tools h3{font:600 15px/1.3 var(--sans);margin:0 0 8px;color:var(--shell-mute)}
+.tools p{margin:0;font-size:17px}
+.contact p{font-size:19px;max-width:52ch;margin:0 0 24px}
+.contact .actions .btn{color:var(--shell-ink)}
+footer{padding:28px 0 40px;font-size:14px;color:var(--shell-mute)}
+
+@media (max-width:860px){
+  .world .grid{grid-template-columns:1fr;gap:36px}
+  .world .shot{order:-1}
+  .method,.wip,.tools{grid-template-columns:1fr;gap:22px}
+  .world{padding:64px 0}
+  .hero{padding:44px 0 64px}
+  .top nav{gap:16px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="#">Tuấn (TuanNor)</a>
+    <nav aria-label="Mục chính">
+      <a href="#du-an">Dự án</a>
+      <a href="#dang-lam">Đang làm</a>
+      <a href="#lien-he">Liên hệ</a>
+    </nav>
+  </header>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title">
+      <span class="line">Game có chiều sâu,</span>
+      <span class="line">người chơi nhận ra</span>
+      <span class="line">ngay từ lần đầu.</span>
+    </h1>
+    <p class="lede">Mình là <strong>Tuấn</strong>, game designer cho Action RPG, puzzle và horror. Mình đi từ ý tưởng tới GDD tới bản chơi được, và đo thiết kế bằng số liệu thay vì cảm giác.</p>
+    <ul class="method">
+      <li><b>Một biến, nhiều quyết định</b>Chiều sâu đặt vào thứ người chơi đã nhìn thấy sẵn, không chồng thêm hệ thống.</li>
+      <li><b>Luật suy ra từ thế giới</b>Hiểu bối cảnh là đoán được luật, truyện giải thích được con số.</li>
+      <li><b>Đo rồi mới sửa</b>Bot mô phỏng và playtest chỉ ra đúng chỗ nghẽn trước khi chỉnh.</li>
+    </ul>
+  </section>
+</div>
+
+<main id="du-an">
+
+  <section class="world w-rune" aria-labelledby="rb">
+    <div class="wrap grid">
+      <div>
+        <h2 id="rb">RUNEBLOCK</h2>
+        <p class="kind">Tháp Phù Văn. Xếp khối × Roguelite, Unity 6, demo Windows</p>
+        <p class="pitch">Block puzzle ai cũng chơi được, cộng với chiều sâu build của roguelite. Mỗi hàng bạn xóa là một câu thần chú.</p>
+        <p class="metric">20% → 35%</p>
+        <p class="metric-note">Tỷ lệ thắng của cùng một bot khi biết đọc chiêu báo trước của quái. Đọc chiêu là kỹ năng thật, không phải trang trí.</p>
+        <dl class="case">
+          <dt>Vấn đề</dt><dd>Quái chỉ đếm lượt rồi đánh; mọi trận có chung một lời giải.</dd>
+          <dt>Quyết định</dt><dd>Mỗi quái đánh vào bàn cờ theo cách riêng và vẽ vùng nhắm lên bàn suốt 3–4 lượt trước đòn.</dd>
+          <dt>Kết quả</dt><dd>Khoảng cách giữa người chơi giỏi và người chơi bừa tăng từ khoảng 2,7 lần lên khoảng 4 lần.</dd>
+        </dl>
+        <p class="role">Vai trò: ý tưởng, game design, GDD, cân bằng bằng mô phỏng, art và audio direction. Lập trình, 3D và nhạc làm cùng công cụ AI.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://tuannor.itch.io/runeblock">Chơi trên itch.io</a>
+          <a class="btn" href="https://github.com/TuanNor/runeblock/blob/main/docs/Pitch_RUNEBLOCK.pdf">Đọc Pitch</a>
+          <a class="btn" href="https://github.com/TuanNor/runeblock/blob/main/docs/GDD_RUNEBLOCK_portfolio.pdf">Đọc GDD</a>
+        </div>
+      </div>
+      <figure class="shot">
+        <img src="assets/runeblock.gif" width="720" height="405" loading="lazy" alt="RUNEBLOCK: xóa ba hàng cùng lúc, phép lửa nổ vào quái, hạ quái">
+        <figcaption>Xóa hàng thành phép theo màu: Lửa đánh, Băng chắn, Lá hồi, Vàng mua.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="world w-dongho" aria-labelledby="ss">
+    <div class="wrap grid">
+      <div>
+        <h2 id="ss">Sâu Sách Sửa Sai</h2>
+        <p class="kind">Hành động 2D × giải đố chữ, Unity 6, demo Windows, TTLG</p>
+        <p class="pitch">Truyện cổ tích Việt Nam bị viết sai. Bạn là Mọt, cầm bút lông chém từng chữ trong câu thần chú để đổi nghĩa, và luật của thế giới đổi theo.</p>
+        <p class="metric">6 ô, 5 luật</p>
+        <p class="metric-note">Mọi câu trong game theo một khuôn sáu ô và năm luật đọc lại, để người chơi đoán được kết quả trước khi chém.</p>
+        <dl class="case">
+          <dt>Vấn đề</dt><dd>Chữ "ngươi" vừa dễ phản chú vừa mạnh, người chơi bỏ qua mọi chữ khác.</dd>
+          <dt>Quyết định</dt><dd>Chữ cứng dần: mỗi lần bị cắt lại trong cùng trang thì cần thêm một nhát.</dd>
+          <dt>Mục tiêu</dt><dd>Giữ trụ cột "Một chữ, nhiều nghĩa": người chơi phải đọc cả câu thay vì lặp một mẹo.</dd>
+        </dl>
+        <p class="role">Vai trò: ý tưởng, game design, hệ thống ngữ pháp và chữ, GDD, cốt truyện, art direction. Code và hình ảnh làm cùng công cụ AI.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://tuannor.itch.io/sau-sach-sua-sai">Chơi trên itch.io</a>
+          <a class="btn" href="https://github.com/TuanNor/sau-sach-sua-sai/blob/main/docs/Pitch_SauSachSuaSai.pdf">Đọc Pitch</a>
+          <a class="btn" href="https://github.com/TuanNor/sau-sach-sua-sai/blob/main/docs/GDD_SauSachSuaSai_portfolio.pdf">Đọc GDD</a>
+        </div>
+      </div>
+      <figure class="shot">
+        <img src="assets/sausach.gif" width="720" height="405" loading="lazy" alt="Sâu Sách Sửa Sai: kẻ địch niệm câu Ta phun bùn đặc, Mọt lao vào chém chữ">
+        <figcaption>Câu thần chú là chữ thật trên trang. Chém đúng chữ, phép đổi nghĩa.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="world w-pixel" aria-labelledby="hd">
+    <div class="wrap grid">
+      <div>
+        <h2 id="hd">Hai Định <span class="two">Luật</span></h2>
+        <p class="kind">RPG theo lượt, pixel art, Unity 6, demo Windows</p>
+        <p class="pitch">Ở Học Đô, thực tại nghe theo lời khẳng định nào vững nhất. Khoa học mạnh dần khi được quan sát, ma thuật chỉ mạnh khi chưa ai nhìn thấu.</p>
+        <p class="metric">1 nguyên lý</p>
+        <p class="metric-note">Mọi luật chơi, từ Dữ liệu tới niệm chú tới trùm đổi pha, đều suy ra được từ một câu về thế giới.</p>
+        <dl class="case">
+          <dt>Vấn đề</dt><dd>Khoa học mạnh dần theo trận, nên Năng lực gia hạ trùm cuối nhanh gấp đôi các hệ khác.</dd>
+          <dt>Quyết định</dt><dd>Sửa vào gốc thay vì giảm chỉ số: đòn kết liễu khoa học cần nhiều Dữ liệu hơn, Ma thuật sư giữ được sàn Thần bí.</dd>
+          <dt>Kết quả</dt><dd>Mô phỏng 3 con đường × 3 độ khó: không còn hệ nào nhanh gấp đôi hệ khác.</dd>
+        </dl>
+        <p class="role">Vai trò: ý tưởng, game design, thế giới và cốt truyện, hệ thống combat, cân bằng, audio direction. Lập trình, hình ảnh và nhạc làm cùng công cụ AI.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/TuanNor/hai-dinh-luat">Xem và tải bản chơi thử</a>
+          <a class="btn" href="https://github.com/TuanNor/hai-dinh-luat/blob/main/docs/Pitch_HaiDinhLuat.pdf">Đọc Pitch</a>
+          <a class="btn" href="https://github.com/TuanNor/hai-dinh-luat/blob/main/docs/GDD_HaiDinhLuat_portfolio.pdf">Đọc GDD</a>
+        </div>
+      </div>
+      <figure class="shot">
+        <img src="assets/haidinhluat.gif" width="720" height="386" loading="lazy" alt="Hai Định Luật: trận đánh theo lượt, niệm phép Phù Phong ấn vào kẻ địch">
+        <figcaption>Bốn ô luật trên sân: hai bên tranh quyền viết luật cho thực tại.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+</main>
+
+<div class="wrap">
+  <section class="section" id="dang-lam" aria-labelledby="wip-title">
+    <h2 id="wip-title">Đang phát triển</h2>
+    <ul class="wip">
+      <li><h3>Kẻ Mang Án</h3><p class="g">Action RPG</p><p>7 vùng Đại Tội, 14 vũ khí chia 7 hệ có phản ứng chéo, Tha hay Giết dẫn tới 8 cái kết.</p></li>
+      <li><h3>Perfect Dream</h3><p class="g">Horror khám phá</p><p>Nhân viên một công ty "quản lý bóng tối" bước vào truyện ma dân gian để lấy tinh chất.</p></li>
+      <li><h3>Tam Sao Thất Bản</h3><p class="g">Puzzle mobile</p><p>Tin đồn truyền qua dân làng, mỗi người một luật đổi chữ. 365 màn cho 365 ngày.</p></li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="tools-title">
+    <h2 id="tools-title">Công cụ</h2>
+    <div class="tools">
+      <div><h3>Engine và code</h3><p>Unity, C#, VS Code, Python, Node.js, Git</p></div>
+      <div><h3>Thiết kế và hình ảnh</h3><p>Figma, Miro, Blender</p></div>
+      <div><h3>Âm thanh và sản xuất</h3><p>REAPER, FFmpeg, Claude</p></div>
+    </div>
+  </section>
+
+  <section class="section contact" id="lien-he" aria-labelledby="ct-title">
+    <h2 id="ct-title">Liên hệ</h2>
+    <p>Mình đang tìm vị trí game designer. Nếu bạn muốn trao đổi về một trong ba game trên, cách mình làm GDD, hay một bài test thiết kế, cứ nhắn mình.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/TuanNor">GitHub</a>
+      <a class="btn" href="https://tuannor.itch.io">itch.io</a>
+    </div>
+  </section>
+
+  <footer>Tuấn (TuanNor), 2026. Ngoài game design, mình làm thêm mảng frontend.</footer>
+</div>
+
+</body>
+</html>
