@@ -116,6 +116,13 @@ footer{padding:28px 0 40px;font-size:14px;color:var(--shell-mute)}
   .hero{padding:44px 0 64px}
   .top nav{gap:16px}
 }
+
+.top{flex-wrap:wrap;justify-content:flex-start;gap:12px 26px}
+.top nav{margin-left:auto}
+.lang{display:flex;border:1px solid var(--shell-ink);border-radius:3px;overflow:hidden;margin-left:4px}
+.lang button{font:600 13px/1 var(--sans);letter-spacing:.02em;background:transparent;color:var(--shell-ink);border:0;padding:7px 10px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--shell-ink);color:var(--shell-bg)}
+.lang button:focus-visible{outline-offset:-3px}
 </style>
 </head>
 <body>
@@ -124,23 +131,27 @@ footer{padding:28px 0 40px;font-size:14px;color:var(--shell-mute)}
   <header class="top">
     <a class="name" href="#">Tuấn (TuanNor)</a>
     <nav aria-label="Mục chính">
-      <a href="#du-an">Dự án</a>
-      <a href="#dang-lam">Đang làm</a>
-      <a href="#lien-he">Liên hệ</a>
+      <a href="#du-an" data-en="Projects">Dự án</a>
+      <a href="#dang-lam" data-en="In progress">Đang làm</a>
+      <a href="#lien-he" data-en="Contact">Liên hệ</a>
     </nav>
+    <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+      <button type="button" data-lang="vi" aria-pressed="true">VI</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
   </header>
 
   <section class="hero" aria-labelledby="hero-title">
     <h1 id="hero-title">
-      <span class="line">Game có chiều sâu,</span>
-      <span class="line">người chơi nhận ra</span>
-      <span class="line">ngay từ lần đầu.</span>
+      <span class="line" data-en="Games with depth">Game có chiều sâu,</span>
+      <span class="line" data-en="that players recognise">người chơi nhận ra</span>
+      <span class="line" data-en="from the first play.">ngay từ lần đầu.</span>
     </h1>
-    <p class="lede">Mình là <strong>Tuấn</strong>, game designer cho Action RPG, puzzle và horror. Mình đi từ ý tưởng tới GDD tới bản chơi được, và đo thiết kế bằng số liệu thay vì cảm giác.</p>
+    <p class="lede" data-en="I&#x27;m &lt;strong&gt;Tuấn&lt;/strong&gt;, a game designer for action RPG, puzzle and horror. I take a game from idea to GDD to a playable build, and I judge a design by measurements rather than gut feeling.">Mình là <strong>Tuấn</strong>, game designer cho Action RPG, puzzle và horror. Mình đi từ ý tưởng tới GDD tới bản chơi được, và đo thiết kế bằng số liệu thay vì cảm giác.</p>
     <ul class="method">
-      <li><b>Một biến, nhiều quyết định</b>Chiều sâu đặt vào thứ người chơi đã nhìn thấy sẵn, không chồng thêm hệ thống.</li>
-      <li><b>Luật suy ra từ thế giới</b>Hiểu bối cảnh là đoán được luật, truyện giải thích được con số.</li>
-      <li><b>Đo rồi mới sửa</b>Bot mô phỏng và playtest chỉ ra đúng chỗ nghẽn trước khi chỉnh.</li>
+      <li data-en="&lt;b&gt;One variable, many decisions&lt;/b&gt;Depth goes into what the player can already see, not into extra systems stacked on top."><b>Một biến, nhiều quyết định</b>Chiều sâu đặt vào thứ người chơi đã nhìn thấy sẵn, không chồng thêm hệ thống.</li>
+      <li data-en="&lt;b&gt;Rules that follow from the world&lt;/b&gt;Understand the setting and you can guess the rules; the story explains the numbers."><b>Luật suy ra từ thế giới</b>Hiểu bối cảnh là đoán được luật, truyện giải thích được con số.</li>
+      <li data-en="&lt;b&gt;Measure, then fix&lt;/b&gt;Simulation bots and playtests point to the real bottleneck before anything is tuned."><b>Đo rồi mới sửa</b>Bot mô phỏng và playtest chỉ ra đúng chỗ nghẽn trước khi chỉnh.</li>
     </ul>
   </section>
 </div>
@@ -151,25 +162,25 @@ footer{padding:28px 0 40px;font-size:14px;color:var(--shell-mute)}
     <div class="wrap grid">
       <div>
         <h2 id="rb">RUNEBLOCK</h2>
-        <p class="kind">Tháp Phù Văn. Xếp khối × Roguelite, Unity 6, demo Windows</p>
-        <p class="pitch">Block puzzle ai cũng chơi được, cộng với chiều sâu build của roguelite. Mỗi hàng bạn xóa là một câu thần chú.</p>
+        <p class="kind" data-en="Tower of Runes. Block puzzle × roguelite, Unity 6, Windows demo">Tháp Phù Văn. Xếp khối × Roguelite, Unity 6, demo Windows</p>
+        <p class="pitch" data-en="A block puzzle anyone can play, with the build depth of a roguelite. Every line you clear is a spell.">Block puzzle ai cũng chơi được, cộng với chiều sâu build của roguelite. Mỗi hàng bạn xóa là một câu thần chú.</p>
         <p class="metric">20% → 35%</p>
-        <p class="metric-note">Tỷ lệ thắng của cùng một bot khi biết đọc chiêu báo trước của quái. Đọc chiêu là kỹ năng thật, không phải trang trí.</p>
+        <p class="metric-note" data-en="Win rate of the same bot once it can read the enemies&#x27; telegraphed attacks. Reading attacks is a real skill, not decoration.">Tỷ lệ thắng của cùng một bot khi biết đọc chiêu báo trước của quái. Đọc chiêu là kỹ năng thật, không phải trang trí.</p>
         <dl class="case">
-          <dt>Vấn đề</dt><dd>Quái chỉ đếm lượt rồi đánh; mọi trận có chung một lời giải.</dd>
-          <dt>Quyết định</dt><dd>Mỗi quái đánh vào bàn cờ theo cách riêng và vẽ vùng nhắm lên bàn suốt 3–4 lượt trước đòn.</dd>
-          <dt>Kết quả</dt><dd>Khoảng cách giữa người chơi giỏi và người chơi bừa tăng từ khoảng 2,7 lần lên khoảng 4 lần.</dd>
+          <dt data-en="Problem">Vấn đề</dt><dd data-en="Enemies just counted down and hit; every fight had the same solution.">Quái chỉ đếm lượt rồi đánh; mọi trận có chung một lời giải.</dd>
+          <dt data-en="Decision">Quyết định</dt><dd data-en="Each enemy attacks the board in its own way and paints its target area on the board for 3–4 turns before the hit.">Mỗi quái đánh vào bàn cờ theo cách riêng và vẽ vùng nhắm lên bàn suốt 3–4 lượt trước đòn.</dd>
+          <dt data-en="Result">Kết quả</dt><dd data-en="The gap between skilled and random play grew from about 2.7× to about 4×.">Khoảng cách giữa người chơi giỏi và người chơi bừa tăng từ khoảng 2,7 lần lên khoảng 4 lần.</dd>
         </dl>
-        <p class="role">Vai trò: ý tưởng, game design, GDD, cân bằng bằng mô phỏng, art và audio direction. Lập trình, 3D và nhạc làm cùng công cụ AI.</p>
+        <p class="role" data-en="My role: concept, game design, GDD, simulation-based balancing, art and audio direction. Programming, 3D and music made with AI tools.">Vai trò: ý tưởng, game design, GDD, cân bằng bằng mô phỏng, art và audio direction. Lập trình, 3D và nhạc làm cùng công cụ AI.</p>
         <div class="actions">
-          <a class="btn primary" href="https://tuannor.itch.io/runeblock">Chơi trên itch.io</a>
-          <a class="btn" href="https://github.com/TuanNor/runeblock/blob/main/docs/Pitch_RUNEBLOCK.pdf">Đọc Pitch</a>
-          <a class="btn" href="https://github.com/TuanNor/runeblock/blob/main/docs/GDD_RUNEBLOCK_portfolio.pdf">Đọc GDD</a>
+          <a class="btn primary" href="https://tuannor.itch.io/runeblock" data-en="Play on itch.io">Chơi trên itch.io</a>
+          <a class="btn" href="https://github.com/TuanNor/runeblock/blob/main/docs/Pitch_RUNEBLOCK.pdf" data-en="Pitch (VI)">Đọc Pitch</a>
+          <a class="btn" href="https://github.com/TuanNor/runeblock/blob/main/docs/GDD_RUNEBLOCK_portfolio.pdf" data-en="GDD (VI)">Đọc GDD</a>
         </div>
       </div>
       <figure class="shot">
-        <img src="assets/runeblock.gif" width="720" height="405" loading="lazy" alt="RUNEBLOCK: xóa ba hàng cùng lúc, phép lửa nổ vào quái, hạ quái">
-        <figcaption>Xóa hàng thành phép theo màu: Lửa đánh, Băng chắn, Lá hồi, Vàng mua.</figcaption>
+        <img src="assets/runeblock.gif" width="720" height="405" loading="lazy" alt="RUNEBLOCK: xóa ba hàng cùng lúc, phép lửa nổ vào quái, hạ quái" data-en-alt="RUNEBLOCK: clearing three lines at once, a fire spell hits and defeats the enemy">
+        <figcaption data-en="Cleared lines cast spells by colour: Fire attacks, Ice shields, Leaf heals, Gold buys.">Xóa hàng thành phép theo màu: Lửa đánh, Băng chắn, Lá hồi, Vàng mua.</figcaption>
       </figure>
     </div>
   </section>
@@ -178,25 +189,25 @@ footer{padding:28px 0 40px;font-size:14px;color:var(--shell-mute)}
     <div class="wrap grid">
       <div>
         <h2 id="ss">Sâu Sách Sửa Sai</h2>
-        <p class="kind">Hành động 2D × giải đố chữ, Unity 6, demo Windows, TTLG</p>
-        <p class="pitch">Truyện cổ tích Việt Nam bị viết sai. Bạn là Mọt, cầm bút lông chém từng chữ trong câu thần chú để đổi nghĩa, và luật của thế giới đổi theo.</p>
-        <p class="metric">6 ô, 5 luật</p>
-        <p class="metric-note">Mọi câu trong game theo một khuôn sáu ô và năm luật đọc lại, để người chơi đoán được kết quả trước khi chém.</p>
+        <p class="kind" data-en="2D action × word puzzle, Unity 6, Windows demo, TTLG">Hành động 2D × giải đố chữ, Unity 6, demo Windows, TTLG</p>
+        <p class="pitch" data-en="Vietnamese fairy tales have been written wrong. You are Mọt, a bookworm who slashes the words of spells with a brush to change their meaning, and the rules of the world change with them.">Truyện cổ tích Việt Nam bị viết sai. Bạn là Mọt, cầm bút lông chém từng chữ trong câu thần chú để đổi nghĩa, và luật của thế giới đổi theo.</p>
+        <p class="metric" data-en="6 slots, 5 rules">6 ô, 5 luật</p>
+        <p class="metric-note" data-en="Every sentence in the game follows one six-slot template and five re-reading rules, so players can predict the result before they slash.">Mọi câu trong game theo một khuôn sáu ô và năm luật đọc lại, để người chơi đoán được kết quả trước khi chém.</p>
         <dl class="case">
-          <dt>Vấn đề</dt><dd>Chữ "ngươi" vừa dễ phản chú vừa mạnh, người chơi bỏ qua mọi chữ khác.</dd>
-          <dt>Quyết định</dt><dd>Chữ cứng dần: mỗi lần bị cắt lại trong cùng trang thì cần thêm một nhát.</dd>
-          <dt>Mục tiêu</dt><dd>Giữ trụ cột "Một chữ, nhiều nghĩa": người chơi phải đọc cả câu thay vì lặp một mẹo.</dd>
+          <dt data-en="Problem">Vấn đề</dt><dd data-en="The word &quot;ngươi&quot; (you) was both the easiest way to reflect a spell and the strongest, so players ignored every other word.">Chữ "ngươi" vừa dễ phản chú vừa mạnh, người chơi bỏ qua mọi chữ khác.</dd>
+          <dt data-en="Decision">Quyết định</dt><dd data-en="Words harden: each time a word is cut again on the same page, it takes one more slash.">Chữ cứng dần: mỗi lần bị cắt lại trong cùng trang thì cần thêm một nhát.</dd>
+          <dt data-en="Goal">Mục tiêu</dt><dd data-en="Protect the &quot;one word, many meanings&quot; pillar: players must read the whole sentence instead of repeating one trick.">Giữ trụ cột "Một chữ, nhiều nghĩa": người chơi phải đọc cả câu thay vì lặp một mẹo.</dd>
         </dl>
-        <p class="role">Vai trò: ý tưởng, game design, hệ thống ngữ pháp và chữ, GDD, cốt truyện, art direction. Code và hình ảnh làm cùng công cụ AI.</p>
+        <p class="role" data-en="My role: concept, game design, grammar and word systems, GDD, story, art direction. Code and visuals made with AI tools.">Vai trò: ý tưởng, game design, hệ thống ngữ pháp và chữ, GDD, cốt truyện, art direction. Code và hình ảnh làm cùng công cụ AI.</p>
         <div class="actions">
-          <a class="btn primary" href="https://tuannor.itch.io/sau-sach-sua-sai">Chơi trên itch.io</a>
-          <a class="btn" href="https://github.com/TuanNor/sau-sach-sua-sai/blob/main/docs/Pitch_SauSachSuaSai.pdf">Đọc Pitch</a>
-          <a class="btn" href="https://github.com/TuanNor/sau-sach-sua-sai/blob/main/docs/GDD_SauSachSuaSai_portfolio.pdf">Đọc GDD</a>
+          <a class="btn primary" href="https://tuannor.itch.io/sau-sach-sua-sai" data-en="Play on itch.io">Chơi trên itch.io</a>
+          <a class="btn" href="https://github.com/TuanNor/sau-sach-sua-sai/blob/main/docs/Pitch_SauSachSuaSai.pdf" data-en="Pitch (VI)">Đọc Pitch</a>
+          <a class="btn" href="https://github.com/TuanNor/sau-sach-sua-sai/blob/main/docs/GDD_SauSachSuaSai_portfolio.pdf" data-en="GDD (VI)">Đọc GDD</a>
         </div>
       </div>
       <figure class="shot">
-        <img src="assets/sausach.gif" width="720" height="405" loading="lazy" alt="Sâu Sách Sửa Sai: kẻ địch niệm câu Ta phun bùn đặc, Mọt lao vào chém chữ">
-        <figcaption>Câu thần chú là chữ thật trên trang. Chém đúng chữ, phép đổi nghĩa.</figcaption>
+        <img src="assets/sausach.gif" width="720" height="405" loading="lazy" alt="Sâu Sách Sửa Sai: kẻ địch niệm câu Ta phun bùn đặc, Mọt lao vào chém chữ" data-en-alt="Sâu Sách Sửa Sai: an enemy chants a mud spell and Mọt dashes in to slash its words">
+        <figcaption data-en="Spells are real words on the page. Slash the right word and the spell changes meaning.">Câu thần chú là chữ thật trên trang. Chém đúng chữ, phép đổi nghĩa.</figcaption>
       </figure>
     </div>
   </section>
@@ -205,26 +216,26 @@ footer{padding:28px 0 40px;font-size:14px;color:var(--shell-mute)}
     <div class="wrap grid">
       <div>
         <h2 id="hd">Hai Định <span class="two">Luật</span></h2>
-        <p class="kind">RPG theo lượt, pixel art, Unity 6, demo Windows</p>
-        <p class="pitch">Ở Học Đô, thực tại nghe theo lời khẳng định nào vững nhất. Khoa học mạnh dần khi được quan sát, ma thuật chỉ mạnh khi chưa ai nhìn thấu.</p>
-        <p class="metric">1 nguyên lý</p>
-        <p class="metric-note">Mọi luật chơi, từ Dữ liệu tới niệm chú tới trùm đổi pha, đều suy ra được từ một câu về thế giới.</p>
+        <p class="kind" data-en="Two Laws. Turn-based RPG, pixel art, Unity 6, Windows demo">RPG theo lượt, pixel art, Unity 6, demo Windows</p>
+        <p class="pitch" data-en="In the Academy City, reality obeys whichever claim about it is most certain. Science grows stronger the more it is observed; magic is strong only while no one sees through it.">Ở Học Đô, thực tại nghe theo lời khẳng định nào vững nhất. Khoa học mạnh dần khi được quan sát, ma thuật chỉ mạnh khi chưa ai nhìn thấu.</p>
+        <p class="metric" data-en="1 principle">1 nguyên lý</p>
+        <p class="metric-note" data-en="Every rule, from Data to spell chanting to boss phase changes, can be derived from one sentence about the world.">Mọi luật chơi, từ Dữ liệu tới niệm chú tới trùm đổi pha, đều suy ra được từ một câu về thế giới.</p>
         <dl class="case">
-          <dt>Vấn đề</dt><dd>Khoa học mạnh dần theo trận, nên Năng lực gia hạ trùm cuối nhanh gấp đôi các hệ khác.</dd>
-          <dt>Quyết định</dt><dd>Sửa vào gốc thay vì giảm chỉ số: đòn kết liễu khoa học cần nhiều Dữ liệu hơn, Ma thuật sư giữ được sàn Thần bí.</dd>
-          <dt>Kết quả</dt><dd>Mô phỏng 3 con đường × 3 độ khó: không còn hệ nào nhanh gấp đôi hệ khác.</dd>
+          <dt data-en="Problem">Vấn đề</dt><dd data-en="Science grows stronger over a fight, so the Esper path beat the final boss twice as fast as the other paths.">Khoa học mạnh dần theo trận, nên Năng lực gia hạ trùm cuối nhanh gấp đôi các hệ khác.</dd>
+          <dt data-en="Decision">Quyết định</dt><dd data-en="Fix the cause instead of cutting stats: the science finisher needs more Data, and the Mage keeps a floor of Mystery.">Sửa vào gốc thay vì giảm chỉ số: đòn kết liễu khoa học cần nhiều Dữ liệu hơn, Ma thuật sư giữ được sàn Thần bí.</dd>
+          <dt data-en="Result">Kết quả</dt><dd data-en="Simulated 3 paths × 3 difficulties: no path is twice as fast as another any more.">Mô phỏng 3 con đường × 3 độ khó: không còn hệ nào nhanh gấp đôi hệ khác.</dd>
         </dl>
-        <p class="role">Vai trò: ý tưởng, game design, thế giới và cốt truyện, hệ thống combat, cân bằng, audio direction. Lập trình, hình ảnh và nhạc làm cùng công cụ AI.</p>
+        <p class="role" data-en="My role: concept, game design, world and story, combat system, balancing, audio direction. Programming, visuals and music made with AI tools.">Vai trò: ý tưởng, game design, thế giới và cốt truyện, hệ thống combat, cân bằng, audio direction. Lập trình, hình ảnh và nhạc làm cùng công cụ AI.</p>
         <div class="actions">
-          <a class="btn primary" href="https://tuannor.itch.io/hai-dinh-luat">Chơi trên itch.io</a>
-          <a class="btn" href="https://github.com/TuanNor/hai-dinh-luat/blob/main/docs/Pitch_HaiDinhLuat.pdf">Đọc Pitch</a>
-          <a class="btn" href="https://github.com/TuanNor/hai-dinh-luat/blob/main/docs/GDD_HaiDinhLuat_portfolio.pdf">Đọc GDD</a>
-          <a class="btn" href="https://github.com/TuanNor/hai-dinh-luat">Xem repo</a>
+          <a class="btn primary" href="https://tuannor.itch.io/hai-dinh-luat" data-en="Play on itch.io">Chơi trên itch.io</a>
+          <a class="btn" href="https://github.com/TuanNor/hai-dinh-luat/blob/main/docs/Pitch_HaiDinhLuat.pdf" data-en="Pitch (VI)">Đọc Pitch</a>
+          <a class="btn" href="https://github.com/TuanNor/hai-dinh-luat/blob/main/docs/GDD_HaiDinhLuat_portfolio.pdf" data-en="GDD (VI)">Đọc GDD</a>
+          <a class="btn" href="https://github.com/TuanNor/hai-dinh-luat" data-en="View repo">Xem repo</a>
         </div>
       </div>
       <figure class="shot">
-        <img src="assets/haidinhluat.gif" width="720" height="386" loading="lazy" alt="Hai Định Luật: trận đánh theo lượt, niệm phép Phù Phong ấn vào kẻ địch">
-        <figcaption>Bốn ô luật trên sân: hai bên tranh quyền viết luật cho thực tại.</figcaption>
+        <img src="assets/haidinhluat.gif" width="720" height="386" loading="lazy" alt="Hai Định Luật: trận đánh theo lượt, niệm phép Phù Phong ấn vào kẻ địch" data-en-alt="Hai Định Luật: a turn-based battle, casting a wind seal on an enemy">
+        <figcaption data-en="Four law slots on the field: both sides fight for the right to write the rules of reality.">Bốn ô luật trên sân: hai bên tranh quyền viết luật cho thực tại.</figcaption>
       </figure>
     </div>
   </section>
@@ -233,37 +244,72 @@ footer{padding:28px 0 40px;font-size:14px;color:var(--shell-mute)}
 
 <div class="wrap">
   <section class="section" id="dang-lam" aria-labelledby="wip-title">
-    <h2 id="wip-title">Đang phát triển</h2>
+    <h2 id="wip-title" data-en="In development">Đang phát triển</h2>
     <ul class="wip">
-      <li><h3>Kẻ Mang Án</h3><p class="g">Action RPG</p><p>7 vùng Đại Tội, 14 vũ khí chia 7 hệ có phản ứng chéo, Tha hay Giết dẫn tới 8 cái kết.</p></li>
-      <li><h3>Perfect Dream</h3><p class="g">Horror khám phá</p><p>Nhân viên một công ty "quản lý bóng tối" bước vào truyện ma dân gian để lấy tinh chất.</p></li>
-      <li><h3>Tam Sao Thất Bản</h3><p class="g">Puzzle mobile</p><p>Tin đồn truyền qua dân làng, mỗi người một luật đổi chữ. 365 màn cho 365 ngày.</p></li>
+      <li><h3>Kẻ Mang Án</h3><p class="g">Action RPG</p><p data-en="7 regions of the Great Sins, 14 weapons in 7 elements with cross reactions, and Spare or Kill choices leading to 8 endings.">7 vùng Đại Tội, 14 vũ khí chia 7 hệ có phản ứng chéo, Tha hay Giết dẫn tới 8 cái kết.</p></li>
+      <li><h3>Perfect Dream</h3><p class="g" data-en="Exploration horror">Horror khám phá</p><p data-en="An employee of a &quot;darkness management&quot; company steps into Vietnamese folk ghost stories to harvest their essence.">Nhân viên một công ty "quản lý bóng tối" bước vào truyện ma dân gian để lấy tinh chất.</p></li>
+      <li><h3>Tam Sao Thất Bản</h3><p class="g">Puzzle mobile</p><p data-en="Gossip passes from villager to villager, and each one changes the words by their own rule. 365 levels for 365 days.">Tin đồn truyền qua dân làng, mỗi người một luật đổi chữ. 365 màn cho 365 ngày.</p></li>
     </ul>
   </section>
 
   <section class="section" aria-labelledby="tools-title">
-    <h2 id="tools-title">Công cụ</h2>
+    <h2 id="tools-title" data-en="Tools">Công cụ</h2>
     <div class="tools">
-      <div><h3>Engine và code</h3><p>Unity, C#, VS Code, Python, Node.js, Git</p></div>
-      <div><h3>Thiết kế và hình ảnh</h3><p>Figma, Miro, Blender</p></div>
-      <div><h3>Âm thanh và sản xuất</h3><p>REAPER, FFmpeg, Claude</p></div>
+      <div><h3 data-en="Engine and code">Engine và code</h3><p>Unity, C#, VS Code, Python, Node.js, Git</p></div>
+      <div><h3 data-en="Design and visuals">Thiết kế và hình ảnh</h3><p>Figma, Miro, Blender</p></div>
+      <div><h3 data-en="Audio and production">Âm thanh và sản xuất</h3><p>REAPER, FFmpeg, Claude</p></div>
     </div>
   </section>
 
   <section class="section contact" id="lien-he" aria-labelledby="ct-title">
-    <h2 id="ct-title">Liên hệ</h2>
-    <p>Mình đang tìm vị trí game designer. Nếu bạn muốn trao đổi về một trong ba game trên, cách mình làm GDD, hay một bài test thiết kế, cứ nhắn mình.</p>
+    <h2 id="ct-title" data-en="Contact">Liên hệ</h2>
+    <p data-en="I&#x27;m looking for a game designer role. If you&#x27;d like to talk about one of these games, how I write a GDD, or a design test, get in touch.">Mình đang tìm vị trí game designer. Nếu bạn muốn trao đổi về một trong ba game trên, cách mình làm GDD, hay một bài test thiết kế, cứ nhắn mình.</p>
     <p class="contact-mail"><a href="mailto:tosytuan8904@gmail.com">tosytuan8904@gmail.com</a></p>
     <div class="actions">
-      <a class="btn btn-primary-contact" href="mailto:tosytuan8904@gmail.com">Gửi email</a>
+      <a class="btn btn-primary-contact" href="mailto:tosytuan8904@gmail.com" data-en="Send an email">Gửi email</a>
       <a class="btn" href="https://www.facebook.com/TLYAO9999">Facebook</a>
       <a class="btn" href="https://github.com/TuanNor">GitHub</a>
       <a class="btn" href="https://tuannor.itch.io">itch.io</a>
     </div>
   </section>
 
-  <footer>Tuấn (TuanNor), 2026. Ngoài game design, mình làm thêm mảng frontend.</footer>
+  <footer data-en="Tuấn (TuanNor), 2026. Besides game design, I also do frontend work.">Tuấn (TuanNor), 2026. Ngoài game design, mình làm thêm mảng frontend.</footer>
 </div>
 
+
+<script>
+(function(){
+  var META = {
+    vi: {title: document.title, desc: document.querySelector('meta[name="description"]').content, nav: 'Mục chính'},
+    en: {title: 'Tuấn (TuanNor) | Game Designer', desc: 'Game design portfolio of Tuấn (TuanNor): RUNEBLOCK, Sâu Sách Sửa Sai, Hai Định Luật. Pitch, GDD and playable demos.', nav: 'Main'}
+  };
+  var nodes = document.querySelectorAll('[data-en]');
+  nodes.forEach(function(n){ n.setAttribute('data-vi', n.innerHTML); });
+  var imgs = document.querySelectorAll('[data-en-alt]');
+  imgs.forEach(function(n){ n.setAttribute('data-vi-alt', n.alt); });
+  function apply(lang){
+    nodes.forEach(function(n){ n.innerHTML = n.getAttribute(lang === 'en' ? 'data-en' : 'data-vi'); });
+    imgs.forEach(function(n){ n.alt = n.getAttribute(lang === 'en' ? 'data-en-alt' : 'data-vi-alt'); });
+    document.documentElement.lang = lang;
+    document.title = META[lang].title;
+    document.querySelector('meta[name="description"]').content = META[lang].desc;
+    var nav = document.querySelector('.top nav'); if (nav) nav.setAttribute('aria-label', META[lang].nav);
+    document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    try { localStorage.setItem('lang', lang); } catch(e) {}
+  }
+  var start = 'vi';
+  var q = new URLSearchParams(location.search).get('lang');
+  if (q === 'en' || q === 'vi') start = q;
+  else { try { var saved = localStorage.getItem('lang'); if (saved === 'en' || saved === 'vi') start = saved; } catch(e) {} }
+  if (start !== 'vi') apply(start);
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var lang = b.getAttribute('data-lang');
+      apply(lang);
+      var u = new URL(location.href); u.searchParams.set('lang', lang); history.replaceState(null, '', u);
+    });
+  });
+})();
+</script>
 </body>
 </html>
