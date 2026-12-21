@@ -18,6 +18,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .natc{display:flex;gap:8px;align-items:center;margin-top:8px;padding:6px 8px;background:#fff6e0;border:2px solid #1d1b1f;border-radius:10px}.natc span{font-size:22px}
 .card{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px;border:3px solid #1d1b1f;border-radius:14px;background:#fffaf0;cursor:pointer;flex:1;min-width:150px;box-shadow:3px 4px 0 #1d1b1f;font:inherit}.card .ci{font-size:28px}.card i{font-size:11px;color:#8a7f72;font-style:normal}.card.on{background:#ffe8a3;transform:translateY(-3px)}.card:disabled{opacity:.45;cursor:default}.cards{display:flex;gap:10px;flex-wrap:wrap}.duo{display:flex;gap:10px}.duo>div{flex:1;padding:8px;border:2px dashed #1d1b1f;border-radius:10px;font-size:13px}.an{font-style:italic;color:#5a4f45;border-left:4px solid #e8433a;padding-left:8px}
 #ov .box{max-height:94%;overflow:auto}
+#tut{display:none;position:absolute;left:50%;top:10px;transform:translateX(-50%) rotate(-0.6deg);width:min(460px,86%);background:#fffdf3;border:2.5px solid #1d1b1f;border-radius:6px 14px 8px 12px;padding:10px 14px;font-size:13.5px;line-height:1.45;box-shadow:4px 5px 0 rgba(29,27,31,.85);z-index:5}#tut .tt{display:block;color:#e8433a;font-size:15px;margin-bottom:4px}#tut .row{display:flex;gap:8px;margin-top:8px}#tut button{font:inherit;font-weight:800;padding:5px 12px;border:2px solid #1d1b1f;border-radius:10px;background:#ffe08a;cursor:pointer}#tut button.ghost{background:#fff}
 </style>
 </head>
 <body>
@@ -27,7 +28,7 @@ h1{font-size:34px;line-height:1.05;margin:0;font-weight:800}
 h1 b{color:var(--acc)}
 header p{margin:0;color:var(--dim);font-size:14px}
 </style>
-<header><h1>Cái Bẫy <b>Của Tôi</b></h1><p>Bản demo · 15 màn · mỗi màn 5 khung · mỗi màn một câu chuyện</p><div class="hbtn"><button class="ghost" data-act="levels">📚 Chọn màn</button><button class="ghost" id="musBtn">🎵 Nhạc: bật</button><button class="ghost" id="shakeBtn">📳 Rung: bật</button></div></header>
+<header><h1>Cái Bẫy <b>Của Tôi</b></h1><p>Bản demo · 15 màn · mỗi màn 5 khung · mỗi màn một câu chuyện</p><div class="hbtn"><button class="ghost" data-act="levels">📚 Chọn màn</button><button class="ghost" data-act="tutAgain">❓ Hướng dẫn</button><button class="ghost" id="musBtn">🎵 Nhạc: bật</button><button class="ghost" id="shakeBtn">📳 Rung: bật</button></div></header>
 
 <style>
 #wrap{position:relative;max-width:1240px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:14px;align-items:start}
@@ -70,7 +71,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#f4efe3
 #panel .card:first-child{border-top:28px solid var(--ink);position:relative}
 #panel .card:first-child::before{content:'● ● ●   Bảng đặt bẫy';position:absolute;top:-22px;left:12px;color:var(--bg);font-size:12px;letter-spacing:1px}
 </style>
-<div id="desk"><div id="laptop"><div class="lid"><div class="cam"></div><div id="wrap"><div id="stage"><canvas id="c" width="960" height="540"></canvas><div id="ov"></div></div>
+<div id="desk"><div id="laptop"><div class="lid"><div class="cam"></div><div id="wrap"><div id="stage"><canvas id="c" width="960" height="540"></canvas><div id="ov"></div><div id="tut"></div></div>
 <aside id="chat" aria-label="Khung bình luận livestream"><div class="ch">💬 Trò chuyện trực tiếp <span>● LIVE</span></div><div id="msgs" aria-live="polite"></div></aside></div></div><div class="base"><span></span></div></div></div>
 
 <style>
@@ -379,7 +380,7 @@ const NAT75=[
   {k:"khoi",c:12,n:"Chai thuốc lơ lửng",e:"🧪",y:"Chai thuốc lơ lửng chặn cú nhảy cao."},
   {k:"pend",c:8,amp:1,per:2,n:"Ấm trà đung đưa",e:"🫖",y:"Ấm trà đung đưa: canh nhịp mà đặt bẫy."},
   {k:"moi",c:13,n:"Nụ cười mèo Cheshire",e:"😸",y:"Hố giả ngay sau hố thật: hắn nhảy xa hơn cần thiết."},
-  {k:"boulder",b:10,e2:15,per:2.8,spd:180,n:"Quả cầu cờ vua lăn",e:"♟️",y:"Khung trùm: quân cờ lăn ngược giữa hai hố."}],
+  {k:"boulder",b:11,e2:14,per:2.8,spd:180,n:"Quả cầu cờ vua lăn",e:"♟️",y:"Khung trùm: quân cờ lăn ngược giữa hai hố."}],
  [{k:"trannha",c:8,n:"Song sắt rơi",e:"⛓️",y:"Song sắt rơi khi nhảy dưới: đi bộ qua cổng."},
   {k:"xu",c:6,n:"Bóng ma trong tranh",e:"🖼️",y:"Bóng ma dụ hắn nhảy theo: bẫy chờ ở chỗ đáp."},
   {k:"proj",b:4,e2:11,per:2.4,spd:200,n:"Hồn ma bay ngang",e:"👻",y:"Hồn ma bay ngang trong phòng khiêu vũ: chờ ma bay qua."},
@@ -796,47 +797,49 @@ function botThink(a,dt){
 // ===== NGƯỜI CHƠI (ĐẢO VAI) =====
 // ProGamer đặt lại đúng những loại bẫy bạn đã dùng ở khung này, theo "tính cách":
 // bẫy đất ưu tiên chỗ bạn sẽ đáp sau hố, bẫy trên cao ưu tiên chỗ bạn phải nhảy. Luôn chừa ít nhất 1 đường qua.
+// ===== ĐẢO VAI: CHUỖI BẪY DỰ ĐOÁN (reverse traverse, kiểu Level Devil) =====
+// ProGamer chạy thử đường bạn sẽ đi ở lần 1, 2, 3: bẫy 1 nằm trên đường lần đầu; bẫy 2 nằm trên đường bạn chọn khi đã biết bẫy 1
+// (né được thì tốn thêm 1 thao tác); bẫy 3 (chiêu tủ, khó nhất) nằm trên đường khi đã biết cả hai. Biết hết chuỗi thì luôn còn đường.
+const ACT_LEN={walk:1,hop:2,jump:3,double:5,long:5,glide:6,dash:4};
+function predictPath(s,hiddenOff){ // đường người chơi đi khi KHÔNG biết những bẫy trong hiddenOff
+  const keep=S.traps[s];S.traps[s]=keep.filter(t=>!hiddenOff.includes(t));
+  const steps=[];let c=0,g=0;
+  try{while(c<COLS&&g++<40){const r=planRoute(s,c,true);if(!r){steps.push(null);break;}steps.push([c,r]);c+=ACT_LEN[r];}}finally{S.traps[s]=keep;}
+  return steps;}
+const pathCells=st=>{const out=[];for(const x of st){if(!x)break;const [c,r]=x;out.push({c:c+ACT_LEN[r],land:r!=='walk'});if(r==='walk')out.push({c,land:false});}return out.filter(o=>o.c>=3&&o.c<=22);};
+const pathInputs=st=>st.reduce((n,x)=>n+(x&&x[1]!=='walk'?1:0),0);
 function revengeLayout(s,pool){
-  // mỗi khung 3 bẫy, lấy xoay vòng từ những loại bạn đã dùng trong màn
-  const kinds=[];for(let i=0;i<3&&pool.length;i++)kinds.push(pool[(s*3+i)%pool.length]);
-  kinds.push(S.level<5?'dao':S.level<10?'den':(Math.random()<.5?'dao':'den'));   // 1 bẫy ẩn chiêu tủ của hắn mỗi khung
   S.traps[s]=natTraps(s);
-  const pits=pitsOf(s),landing=new Set();
-  for(const p of pits)if(!pits.includes(p-1)){let e=p;while(pits.includes(e+1))e++;landing.add(e+1);landing.add(e+2);}
-  const placed=[];
-  for(const type of kinds){
-    const d=TRAPS[type],cands=[];
-    for(let c=3;c+d.w-1<=22;c++){
-      let sc=Math.random()*1.2;
-      if(d.layer==='g'){
-        let bad=false;for(let i=0;i<d.w;i++)if(pits.includes(c+i))bad=true;if(bad)continue;
-        if(type==='bang')sc+=(pits.includes(c+2)||pits.includes(c+1))?3.5:0.5;
-        else if(type==='toc')sc+=pits.includes(c+4)?3.5:0.5;
-        else if(type==='lun')sc+=(pits.includes(c+2)||landing.has(c)||landing.has(c+1))?3:0.6;
-        else if(type==='co'||type==='duoi')sc+=landing.has(c)?0.5:(landing.has(c-2)||landing.has(c-3))?2:1;
-        else sc+=landing.has(c)?3:landing.has(c-1)?2:1;
-      }else{
-        if(type==='khoi'||type==='trannha')sc+=pits.includes(c)?3:pits.includes(c+1)?2:0.5;
-        else if(type==='tran')sc+=(pits.includes(c)||pits.includes(c-1)||pits.includes(c+1))?0:2;
-        else sc+=pits.includes(c)?0:1.5;
-      }
-      cands.push([sc,c]);
-    }
-    cands.sort((a,b)=>b[0]-a[0]);
-    for(const [,c] of cands){
-      const t=mkTrap(type,c,s,true);
-      if(S.traps[s].some(q=>q.layer===t.layer&&q.col<c+t.w&&c<q.col+q.w)||natBlock(s,c,t.w))continue;
-      S.traps[s].push(t);
-      if(planRoute(s,0,true)){placed.push(type);break;}
+  const n=S.level<3?2:3,sig=S.level<5?'dao':S.level<10?'den':(Math.random()<.5?'dao':'den');
+  const hid=[...new Set(pool)].filter(k=>TRAPS[k]&&TRAPS[k].layer==='g'&&TRAPS[k].hidden&&!TRAPS[k].revengeOnly);
+  const types=[];for(let i=0;i<n-1;i++)types.push(hid.length?hid[(s+i)%hid.length]:'sap');types.push(sig);
+  const pits=pitsOf(s),chain=[];
+  for(let i=0;i<n;i++){
+    const type=types[i],d=TRAPS[type];
+    const before=predictPath(s,[]),cells=pathCells(before),base=pathInputs(before);   // các bẫy trước đã dính nên người chơi đã biết
+    const cand=[];
+    for(const {c,land} of cells){
+      let bad=c+d.w-1>22;for(let k=0;k<d.w;k++)if(pits.includes(c+k)||!hasGround(s,c+k))bad=true;
+      if(bad||natBlock(s,c,d.w)||S.traps[s].some(q=>q.layer==='g'&&q.col<c+d.w&&c<q.col+q.w))continue;
+      const t=mkTrap(type,c,s,true);S.traps[s].push(t);
+      const ok=!!planRoute(s,0,true);                                  // biết hết thì vẫn còn đường
+      const after=ok?predictPath(s,[]):null;                           // đường mới khi đã biết cả bẫy này
       S.traps[s].pop();
-    }
-  }
-  return placed;
+      if(!ok||!after||after.includes(null))continue;
+      const extra=pathInputs(after)-base;
+      let sc=(land?2:0)+Math.random()*0.5;
+      if(i<n-1)sc+=extra===1?4:extra===0?1:-2;                         // bẫy 1, 2: né được thì tốn thêm đúng 1 thao tác
+      else sc+=extra*2+(land?1:0);                                     // bẫy cuối: khó nhất
+      cand.push([sc,c]);}
+    cand.sort((a,b)=>b[0]-a[0]);
+    if(!cand.length)break;
+    const t=mkTrap(type,cand[0][1],s,true);t.chainIdx=i+1;S.traps[s].push(t);chain.push(t);}
+  return chain.map(t=>t.type);
 }
 function announceScreen(){
   const kinds=S.revenge[S.screen]||[];const names=[...new Set(kinds)].map(k=>TRAPS[k].name);
-  S.banner={txt:names.length?'ProGamer đặt lại: '+names.join(' · '):'Khung này ProGamer không đặt được bẫy nào',t:4.5};
-  if(kinds.length)say(`trả mày ${TRAPS[kinds[0]].name.toLowerCase()} nè, chỗ mới nha 😈`,'angry',2.8);
+  S.banner={txt:kinds.length?`ProGamer đoán trước đường bạn: ${kinds.length} bẫy ẩn chờ sẵn (${names.join(' · ')})`:'Khung này ProGamer không đặt được bẫy nào',t:4.5};
+  if(kinds.length)say(pick(['tao biết mày sẽ nhảy chỗ nào rồi 😈','né được cái đầu thì sao? cái sau đợi sẵn 😏','lần 3 mới là quà của tao 🎁']),'angry',2.8);
   S.hintQ=[];queueHints();
 }
 function startPlayRun(){
@@ -848,6 +851,7 @@ function startPlayRun(){
   S.screen=0;S.view=0;S.actor=mkActor(false);S.phase='playrun';S.dayCharge=1;S.soiT=0;S.dashT=0;S.revT=0;S.php=S.phpMax=hasPerk('hp1')?6:5;
   S.skillPts+=20;
   refreshPanel();skillShop(true);announceScreen();
+  setTimeout(()=>tutShow('revenge'),400);
 }
 function playerCtl(a,dt){
   const k=S.keys;let dir=((k.ArrowRight||k.KeyD)?1:0)-((k.ArrowLeft||k.KeyA)?1:0);if(S.revT>0)dir=-dir;
@@ -890,8 +894,8 @@ function physics(a,dt){
       else if(a.justLanded||t.stand>=0.35){t.colT=(!a.bot&&S.skills.has('nhe'))?0.6:(a.justLanded?0.06:0.12);trollFx('2 LỚP ĐÓ!');}
     }
     if(t&&t.type==='loxo'&&!t.used){t.used=true;a.ground=false;a.vy=-650;a.knockT=0.72;a.knockVx=-90;a.blame=t;fx('spring',a.x,a.y-50);addAssist(a,{type:'loxo',at:S.time});trollFx('BOING!');}   // bị hất vào bẫy khác mà chết thì học luôn lò xo   // hất ngược đúng 2 ô
-    if(t&&t.type==='dao'&&!a.bot&&!t.used){t.used=true;t.seen=true;S.revT=3;trollFx('ĐẢO PHÍM!');}
-    if(t&&t.type==='den'&&!a.bot&&!t.used){t.used=true;t.seen=true;S.darkT=1.5;trollFx('CÚP ĐIỆN!');}
+    if(t&&t.type==='dao'&&!a.bot&&!t.used){t.used=true;t.marked=true;t.seen=true;S.revT=3;trollFx('ĐẢO PHÍM!');}
+    if(t&&t.type==='den'&&!a.bot&&!t.used){t.used=true;t.marked=true;t.seen=true;S.darkT=1.5;trollFx('CÚP ĐIỆN!');}
     if(t&&t.type==='lag'&&!t.used){t.used=true;t.seen=true;a.stuckT=0.6;a.vx=0;a.blame=t;addAssist(a,{type:'lag',at:S.time});trollFx('DÂY LEO QUẤN CHÂN!');fx('vine',a.x,GY);}
     {const z=S.traps[s].find(q=>(q.type==='wind'||q.type==='belt')&&c>=q.col&&c<q.col+q.w);if(z)a.x+=(z.type==='wind'?-90:110)*dt;}
     if(t&&t.type==='lun'&&a.justLanded){a.stuckT=0.45;trollFx('LÚN CHÂN!');}
@@ -988,6 +992,8 @@ function hitTrap(a){
   return null;
 }
 function die(a,cause){
+  if(!a.bot&&cause&&cause!=='ho'&&cause.revenge)cause.marked=true;
+  if(!a.bot&&cause==='ho'&&a.lostOn&&a.lostOn.revenge)a.lostOn.marked=true;
   S.phase='dying';S.dieT=1.1;a.dead=true;a.vx=0;fx('burst',a.x,Math.min(a.y,GY)-22);
   const name=cause==='ho'?'hố':(cause.skin||TRAPS[cause.type].name).toLowerCase();
   const B=lv().buffs;
@@ -1485,6 +1491,40 @@ function drawNatNew(t){const x0=t.col*T,x1=(t.col+t.w)*T,cx=(x0+x1)/2,tm=t.clk||
   else if(t.type==='belt'){ctx.fillStyle='#3a3440';ctx.fillRect(x0+2,GY-7,x1-x0-4,9);ctx.fillStyle=acc;const off=(now*110)%14;for(let x=x0+4+off;x<x1-8;x+=14){ctx.beginPath();ctx.moveTo(x,GY-6);ctx.lineTo(x+6,GY-2);ctx.lineTo(x,GY+2);ctx.lineTo(x+3,GY-2);ctx.closePath();ctx.fill();}}
   else if(t.type==='rot'&&!t.collapsed){const sh=t.stand>0?Math.sin(now*60)*2:0;ctx.translate(sh,0);ctx.fillStyle='#8a6a45';ctx.fillRect(x0+1,GY-6,38,8);ctx.strokeStyle='#4a3420';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0+8,GY-6);ctx.lineTo(x0+14,GY);ctx.lineTo(x0+20,GY-5);ctx.moveTo(x0+26,GY-6);ctx.lineTo(x0+30,GY+1);ctx.stroke();}
   ctx.restore();}
+// ===== BÚT ĐỎ: cảnh báo bẫy theo nhịp, đánh dấu bẫy ẩn đã dính, ô gợi ý của hướng dẫn =====
+function penEllipse(cx,cy,rx,ry,seed){ctx.beginPath();for(let k=0;k<=44;k++){const a=k/40*Math.PI*2+seed,j=1+Math.sin(k*1.7+seed*3)*0.06;const x=cx+Math.cos(a)*rx*j,y=cy+Math.sin(a)*ry*j;k?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();}
+let beepAC=null;function beep(f){if(window.__autoRun)return;try{beepAC=beepAC||new (window.AudioContext||window.webkitAudioContext)();const o=beepAC.createOscillator(),g=beepAC.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(0.06,beepAC.currentTime);g.gain.exponentialRampToValueAtTime(0.001,beepAC.currentTime+0.12);o.connect(g);g.connect(beepAC.destination);o.start();o.stop(beepAC.currentTime+0.13);}catch(e){}}
+function drawPenLayer(){const sv=S.phase==='place'?S.view:S.screen,list=S.traps&&S.traps[sv];if(!list)return;const now=performance.now()/1000;ctx.save();ctx.lineCap='round';
+  for(const t of list){
+    if(t.natural&&TIMED.includes(t.type)){const x0=t.col*T,x1=(t.col+t.w)*T,cx=(x0+x1)/2,w=natWarn(t),on=!!hazBox(t,t.clk||0);
+      if(w){let left=0;for(let k=0;k<=0.45;k+=0.03)if(!hazBox(t,(t.clk||0)+k))left=k;const p=1-Math.min(1,left/0.45);
+        ctx.strokeStyle='#e8433a';ctx.lineWidth=3;const tall=t.type==='beam'||t.type==='pend';penEllipse(cx,tall?GY-150:GY-18,(x1-x0)/2+14,tall?170:30,t.col);
+        ctx.fillStyle='#e8433a';ctx.font='900 30px '+FONT;ctx.textAlign='center';const by=tall?GY-330:GY-70;ctx.fillText('!',cx,by+Math.sin(now*30)*2);
+        ctx.lineWidth=4;ctx.beginPath();ctx.arc(cx,by-11,17,-Math.PI/2,-Math.PI/2+p*Math.PI*2);ctx.stroke();
+        if(!t.warned&&S.phase!=='place'){t.warned=true;beep(880);}}
+      else if(!on)t.warned=false;
+      if(on&&S.phase!=='place'){ctx.strokeStyle='rgba(232,67,58,.55)';ctx.lineWidth=2;ctx.setLineDash([6,5]);ctx.strokeRect(x0+2,t.type==='beam'?60:GY-50,x1-x0-4,t.type==='beam'?GY-60:50);ctx.setLineDash([]);}}
+    if(t.marked){const x0=t.col*T,x1=(t.col+t.w)*T,cx=(x0+x1)/2;ctx.strokeStyle='#e8433a';ctx.lineWidth=3;penEllipse(cx,GY-8,(x1-x0)/2+6,14,t.id);
+      ctx.beginPath();ctx.moveTo(cx-8,GY-30);ctx.lineTo(cx+8,GY-16);ctx.moveTo(cx+8,GY-30);ctx.lineTo(cx-8,GY-16);ctx.stroke();
+      ctx.fillStyle='#e8433a';ctx.font='800 11px '+FONT;ctx.textAlign='center';ctx.fillText((t.chainIdx?'bẫy '+t.chainIdx+': ':'')+TRAPS[t.type].name.toLowerCase(),cx,GY-36);}}
+  if(TUT.cell>=0&&S.phase==='place'){const cx=TUT.cell*T+20;ctx.strokeStyle='#e8433a';ctx.lineWidth=3.5;penEllipse(cx,GY-14,26,24+Math.sin(now*6)*3,1);
+    ctx.fillStyle='#e8433a';ctx.font='800 14px '+FONT;ctx.textAlign='center';ctx.fillText('đặt vào đây ↓',cx,GY-50-Math.abs(Math.sin(now*4))*6);}
+  ctx.restore();}
+// ===== HƯỚNG DẪN LẦN ĐẦU: ghi chú vẽ tay, hiện đúng lúc gặp lần đầu =====
+const TUT={cell:-1,step:null};
+const tutSeen=k=>{try{return localStorage.getItem('caibay_tut_'+k)==='1';}catch(e){return false;}};
+const tutMark=k=>{try{localStorage.setItem('caibay_tut_'+k,'1');}catch(e){}};
+const TUTS={
+  place:[{t:'1/3 · Chọn bẫy',b:'ProGamer sắp chạy qua khung này. Chọn một bẫy trong <b>Bảng đặt bẫy</b> bên dưới. Thử <b>Sàn sập</b>: bẫy ẩn, hắn không thấy.'},
+         {t:'2/3 · Đặt bẫy',b:'Bấm vào màn chơi để đặt. Chỗ ăn tiền nhất là <b>chỗ hắn đáp sau khi nhảy hố</b>, mình khoanh bút đỏ sẵn cho bạn. Khung xanh là đặt được, đỏ là không.',cell:true},
+         {t:'3/3 · Cho hắn chạy',b:'Bấm <b>▶ Khóa bẫy & cho ProGamer chạy</b>. Hắn dính bẫy nào sẽ <b>nhớ bẫy đó</b>, lần sau né. Hạ hết mạng của hắn để thắng màn.'}],
+  timed:[{t:'Bẫy theo nhịp',b:'Khung này có bẫy tự nhiên <b>bật tắt theo nhịp</b>. Trước khi bật, nó hiện <b>vòng bút đỏ, dấu "!" và vòng đếm ngược</b>. Không ai nhảy qua hay đáp vào vùng này được, chỉ đi bộ qua lúc nó tắt.<br>Mẹo: ProGamer đứng chờ ngay trước vùng, <b>chỗ hắn đứng chờ là chỗ đặt bẫy</b>.'}],
+  revenge:[{t:'Đảo vai!',b:'Giờ bạn chạy, phím <b>← →</b> hoặc <b>A D</b>, nhảy bằng <b>Space / ↑ / W</b>.<br>ProGamer đã <b>đoán trước đường bạn đi</b>: bẫy 1 nằm trên đường lần đầu, bẫy 2 chờ ở chỗ bạn sẽ né tới, bẫy cuối là chiêu tủ của hắn. Dính bẫy nào thì bẫy đó được <b>khoanh bút đỏ</b>, lần sau đổi đường. Luôn có một đường an toàn.'}]};
+function tutShow(k,force){if(window.__autoRun||(!force&&tutSeen(k)))return;TUT.step={k,i:0};tutRender();}
+function tutRender(){let el=document.getElementById('tut');if(!el)return;const st=TUT.step;if(!st){el.style.display='none';TUT.cell=-1;return;}
+  const it=TUTS[st.k][st.i];TUT.cell=it.cell?tutCell():-1;el.style.display='block';
+  el.innerHTML=`<b class="tt">${it.t}</b><div>${it.b}</div><div class="row"><button data-act="tutNext">${st.i<TUTS[st.k].length-1?'Tiếp →':'Hiểu rồi'}</button><button class="ghost" data-act="tutSkip">Bỏ qua</button></div>`;}
+function tutCell(){const steps=predictPath(S.view,[]);for(const x of steps){if(!x)break;if(x[1]!=='walk'){const c=x[0]+ACT_LEN[x[1]];if(c>=3&&c<=21&&hasGround(S.view,c)&&!natBlock(S.view,c,2)&&hasGround(S.view,c+1))return c;}}return 8;}
 function drawTrap(t,owner){
   if(NATK[t.type]){drawNatNew(t);return;}
   const x0=t.col*T,d=TRAPS[t.type];
@@ -1615,6 +1655,7 @@ function drawInner(){
   drawFx();
   ctx=mainCtx;ctx.save();ctx.filter=STICKER_FILTER;ctx.drawImage(stkCv,0,0);ctx.restore();
   for(const q of STICKQ.splice(0)){ctx.save();ctx.globalAlpha=q.al;stick(...q.args);ctx.restore();}
+  drawPenLayer();
   for(const t of S.traps[s])if(t.natural)drawNatLabel(t);
   if(S.phase==='place'&&S.showPath&&S.view===S.botStart){ // đường ProGamer định đi (theo những gì hắn biết)
     ctx.save();ctx.strokeStyle='rgba(232,67,58,.75)';ctx.lineWidth=2.5;ctx.setLineDash([5,5]);S.canDash=true;let c=0,guard=0;
@@ -1680,9 +1721,11 @@ function drawInner(){
 // ===== KHUNG THÔNG BÁO =====
 function overlay(html){ovEl.innerHTML='<div class="box">'+html+'</div>';ovEl.style.display='flex';const b=ovEl.querySelector('button:not(:disabled)');b&&b.focus();}
 function closeOv(){ovEl.style.display='none';ovEl.innerHTML='';}
+function tutCheck(){if(window.__autoRun||TUT.step||ovEl.style.display==='block')return;
+  if(S.phase==='place'){if(S.level===0&&!tutSeen('place'))return tutShow('place');const N=lv().screens[S.view].nat;if(N&&TIMED.includes(N.k)&&!tutSeen('timed'))tutShow('timed');}}
 const ACTS={
-  closeOv,
-  begin(){closeOv();refreshPanel();},
+  closeOv(){closeOv();tutCheck();},
+  begin(){closeOv();refreshPanel();tutCheck();},
   sel(id){S.sel=id;refreshPanel();},
   view(i){S.view=+i;refreshPanel();},
   run(){startBotRun();},
@@ -1697,6 +1740,9 @@ const ACTS={
   pickLevel(i){closeOv();goLevel(+i);},
   levels(){levelSelect();},
   closeOvRefresh(){closeOv();refreshPanel();},
+  tutNext(){const st=TUT.step;if(!st)return;if(st.i<TUTS[st.k].length-1){st.i++;}else{tutMark(st.k);TUT.step=null;}tutRender();},
+  tutSkip(){if(TUT.step)tutMark(TUT.step.k);TUT.step=null;tutRender();},
+  tutAgain(){try{for(const k in TUTS)localStorage.removeItem('caibay_tut_'+k);}catch(e){}closeOv();if(S.phase==='place')tutShow('place',true);else if(S.phase==='playrun')tutShow('revenge',true);},
   togglePath(){S.showPath=!S.showPath;refreshPanel();},
   nextLevel(){closeOv();S.level++;startLevel();},
   retryB(){closeOv();for(let s2=0;s2<NF;s2++)resetScreen(s2);S.screen=0;S.view=0;S.actor=mkActor(false);S.php=S.phpMax;S.dayCharge=1;S.revT=0;S.darkT=0;S.boostT=0;S.phase='playrun';refreshPanel();announceScreen();},
@@ -1707,7 +1753,7 @@ document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.datas
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled&&ACTS[b.dataset.act])ACTS[b.dataset.act](b.dataset.arg);});
 
 // ===== BẢNG ĐIỀU KHIỂN =====
-function refreshPanel(){
+function refreshPanel(){setTimeout(()=>{try{tutCheck();}catch(e){}},0);
   let h='';
   if(S.phase==='place'){
     const memList=[...S.memory].filter(k=>TRAPS[k]);
@@ -1803,7 +1849,7 @@ async function musicPlay(i){if(!window.__musReady||window.__autoRun||prefNoMusic
  if(mb&&mb.addEventListener)mb.addEventListener('click',()=>{try{localStorage.setItem('caibay_nomusic',prefNoMusic()?'0':'1');}catch(e){}lab();if(prefNoMusic())musicStop();else{MUS.cur=-1;musicPlay(S.level);}});
  if(document.addEventListener)document.addEventListener('pointerdown',()=>{if(S&&!prefNoMusic())musicPlay(S.level);},{passive:true});window.__musReady=true;}
 window.__testShop=()=>trapShop();
-window.__game={draw,UNLOCK_AT,STORIES,solidBox,planRoute,get S(){return S;},update,tryPlace,startBotRun,startPlayRun,ACTS,mkTrap,TRAPS,LEVELS,natTraps,hazBox,NATK,TIMED,NAT75,canPlace};
+window.__game={draw,UNLOCK_AT,STORIES,solidBox,planRoute,get S(){return S;},update,tryPlace,startBotRun,startPlayRun,ACTS,mkTrap,TRAPS,LEVELS,natTraps,hazBox,NATK,TIMED,NAT75,canPlace,predictPath,revengeLayout};
 }
 </script>
 </body>
