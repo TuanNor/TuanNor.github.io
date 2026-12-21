@@ -531,7 +531,7 @@ function canPlace(c){   // '' = đặt được; nếu không thì trả lý do
   if(def.layer==='g')for(let i=0;i<def.w;i++)if(pitsOf(s).includes(c+i))return 'Không đặt bẫy đất lên hố';
   if(list.some(t=>t.natural&&t.col<c+def.w&&c<t.col+t.w&&(t.layer===def.layer||t.type==='may'||NATK[t.type])))return 'Đây là bẫy tự nhiên của cảnh';
   const ex=list.find(t=>!t.natural&&t.layer===def.layer&&t.col<c+def.w&&c<t.col+t.w);
-  if(ex&&ex.type===S.sel&&ex.col===c)return 'Bấm để gỡ bẫy này';
+  if(ex)return 'Đã có bẫy ở đây: chuột phải để xoá';
   if(!ex&&userTraps(s).length>=maxTraps())return 'Đã đủ '+maxTraps()+' bẫy';
   if(S.sel==='bua'&&list.filter(t=>t.type==='bua'&&!t.natural&&t!==ex).length>=maxBua())return 'Mỗi khung chỉ '+maxBua()+' búa';
   if(ex)list.splice(list.indexOf(ex),1);const nt=mkTrap(S.sel,c,s);list.push(nt);const fair=!!planRoute(s,0,false,true);list.pop();if(ex)list.push(ex);
@@ -546,7 +546,7 @@ function tryPlace(c){
   if(def.layer==='g')for(let i=0;i<def.w;i++)if(pitsOf(s).includes(c+i)){flash('Không đặt bẫy đất lên hố');return;}
   if(list.some(t=>t.natural&&t.col<c+def.w&&c<t.col+t.w&&(t.layer===def.layer||t.type==='may'||NATK[t.type]))){flash('Chỗ này là bẫy tự nhiên của cảnh, không đặt đè lên được');return;}
   const ex=list.find(t=>!t.natural&&t.layer===def.layer&&t.col<c+def.w&&c<t.col+t.w);
-  if(ex){list.splice(list.indexOf(ex),1);if(ex.type===S.sel&&ex.col===c){refreshPanel();return;}}
+  if(ex){flash('Chỗ này đã có bẫy: bấm chuột phải để xoá rồi đặt lại');return;}
   if(userTraps(s).length>=maxTraps()){flash('Mỗi khung hình tối đa '+maxTraps()+' bẫy (không tính bẫy tự nhiên)');refreshPanel();return;}
   if(S.sel==='bua'&&list.filter(t=>t.type==='bua'&&!t.natural).length>=maxBua()){flash('Mỗi khung hình chỉ '+maxBua()+' búa');refreshPanel();return;}
   const nt=mkTrap(S.sel,c,s);list.push(nt);
@@ -1102,7 +1102,7 @@ function skillShop(start){
 // ===== THẺ NÂNG CẤP: qua màn chọn 1 trong 3 thẻ (bẫy theo lịch luôn tự mở để màn sau chắc chắn qua được) =====
 const PERKS={
   early:{ic:'🗝',name:'Mở sớm bẫy',kind:'Bẫy',desc:()=>{const k=nextLocked();return k?`Mở ngay "${TRAPS[k].name}" (đúng lịch phải chờ tới màn sau).`:'';},ok:()=>!!nextLocked()},
-  slot4:{ic:'➕',name:'Thêm ô bẫy',kind:'Đặt bẫy',desc:()=>'Mỗi khung đặt được 4 bẫy thay vì 3.'},
+  slot4:{ic:'➕',name:'Thêm ô bẫy',kind:'Đặt bẫy',desc:()=>'Mỗi khung đặt thêm được 1 bẫy (ngoài số bẫy bằng máu của ProGamer).'},
   bua2:{ic:'🔨',name:'Búa đôi',kind:'Đặt bẫy',desc:()=>'Mỗi khung treo được 2 búa thay vì 1.'},
   crowd:{ic:'📣',name:'Khán giả cuồng',kind:'Điểm',desc:()=>'Mỗi lần ProGamer dính bẫy được thêm 50% điểm troll.'},
   hp1:{ic:'❤',name:'Tim dự phòng',kind:'Trả thù',desc:()=>'Lúc đảo vai bạn có thêm 1 máu (6 thay vì 5).'},
@@ -1114,7 +1114,7 @@ const PERKS={
 };
 function nextLocked(){for(let k=S.level+2;k<UNLOCK_AT.length;k++)if(UNLOCK_AT[k]&&!S.unlocked.has(UNLOCK_AT[k]))return UNLOCK_AT[k];return null;}
 const hasPerk=k=>!!(S.perks&&S.perks.has(k));
-const maxTraps=()=>hasPerk('slot4')?4:3,maxBua=()=>hasPerk('bua2')?2:1;
+const maxTraps=()=>lv().lives+(hasPerk('slot4')?1:0),maxBua=()=>(lv().lives>=6?2:1)+(hasPerk('bua2')?1:0);   // số bẫy mỗi khung = số máu của ProGamer ở màn đó
 function dealCards(){const pool=Object.keys(PERKS).filter(k=>!hasPerk(k)&&(!PERKS[k].ok||PERKS[k].ok()));
   let seed=S.level*9301+(S.troll||0)*7;const r=()=>{seed=(seed*16807+11)%2147483647;return seed/2147483647;};
   const out=[];while(out.length<3&&pool.length)out.push(pool.splice(Math.floor(r()*pool.length),1)[0]);return out;}
@@ -1516,7 +1516,7 @@ const tutSeen=k=>{try{return localStorage.getItem('caibay_tut_'+k)==='1';}catch(
 const tutMark=k=>{try{localStorage.setItem('caibay_tut_'+k,'1');}catch(e){}};
 const TUTS={
   place:[{t:'1/3 · Chọn bẫy',b:'ProGamer sắp chạy qua khung này. Chọn một bẫy trong <b>Bảng đặt bẫy</b> bên dưới. Thử <b>Sàn sập</b>: bẫy ẩn, hắn không thấy.'},
-         {t:'2/3 · Đặt bẫy',b:'Bấm vào màn chơi để đặt. Chỗ ăn tiền nhất là <b>chỗ hắn đáp sau khi nhảy hố</b>, mình khoanh bút đỏ sẵn cho bạn. Khung xanh là đặt được, đỏ là không.',cell:true},
+         {t:'2/3 · Đặt bẫy',b:'Bấm <b>chuột trái</b> vào màn chơi để đặt, <b>chuột phải</b> để xoá. Chỗ ăn tiền nhất là <b>chỗ hắn đáp sau khi nhảy hố</b>, mình khoanh bút đỏ sẵn cho bạn. Khung xanh là đặt được, đỏ là không.',cell:true},
          {t:'3/3 · Cho hắn chạy',b:'Bấm <b>▶ Khóa bẫy & cho ProGamer chạy</b>. Hắn dính bẫy nào sẽ <b>nhớ bẫy đó</b>, lần sau né. Hạ hết mạng của hắn để thắng màn.'}],
   timed:[{t:'Bẫy theo nhịp',b:'Khung này có bẫy tự nhiên <b>bật tắt theo nhịp</b>. Trước khi bật, nó hiện <b>vòng bút đỏ, dấu "!" và vòng đếm ngược</b>. Không ai nhảy qua hay đáp vào vùng này được, chỉ đi bộ qua lúc nó tắt.<br>Mẹo: ProGamer đứng chờ ngay trước vùng, <b>chỗ hắn đứng chờ là chỗ đặt bẫy</b>.'}],
   revenge:[{t:'Đảo vai!',b:'Giờ bạn chạy, phím <b>← →</b> hoặc <b>A D</b>, nhảy bằng <b>Space / ↑ / W</b>.<br>ProGamer đã <b>đoán trước đường bạn đi</b>: bẫy 1 nằm trên đường lần đầu, bẫy 2 chờ ở chỗ bạn sẽ né tới, bẫy cuối là chiêu tủ của hắn. Dính bẫy nào thì bẫy đó được <b>khoanh bút đỏ</b>, lần sau đổi đường. Luôn có một đường an toàn.'}]};
@@ -1767,7 +1767,7 @@ function refreshPanel(){setTimeout(()=>{try{tutCheck();}catch(e){}},0);
       ${Object.entries(GROUPS).map(([gk,G])=>{const items=owned.filter(([,d])=>d.g===gk);if(!items.length)return '';
         return `<details class="grp" data-g="${gk}" ${S.openG.has(gk)?'open':''}><summary><b style="color:${G.color}">${G.icon} ${G.name}</b> <small>${items.length}</small><span class="gs">${G.short}</span></summary><div class="chips">${items.map(chip).join('')}</div></details>`;}).join('')}
       ${locked.length?`<details class="grp" data-g="_lock" ${S.openG.has('_lock')?'open':''}><summary><b>🔒 Sắp mở</b> <small>${locked.length}</small></summary><div class="chips">${locked.map(([id,d])=>`<span class="chip lockc" title="${d.info[0]}">${GROUPS[d.g].icon} ${d.name} <em>màn ${UNLOCK_AT.indexOf(id)+1}</em></span>`).join('')}</div></details>`:''}
-      <div class="lbl" style="margin-top:8px">Bấm vào màn chơi để đặt · bấm lại hoặc chuột phải để gỡ · khung xanh là đặt được, đỏ là không</div></div>`;
+      <div class="lbl" style="margin-top:8px">Chuột trái: chọn bẫy và đặt · chuột phải: xoá bẫy (điện thoại: giữ lâu) · khung xanh là đặt được, đỏ là không</div></div>`;
     const st=i=>i<S.botStart?'✓':i>S.botStart?'🔒':S.locked.has(i)?'khóa':userTraps(i).length+'/3';
     h+=`<div class="card"><div class="tabs">${[...Array(NF).keys()].map(i=>`<button class="tab ${S.view===i?'on':''}" data-act="view" data-arg="${i}" ${i>S.botStart?'disabled':''} title="${lv().screens[i].name}">${i+1}<br><small>${st(i)}</small></button>`).join('')}</div>
       <div class="scn"><b>${lv().screens[S.view].name}</b><br><small>${lv().screens[S.view].y}</small>${(()=>{const N=lv().screens[S.view].nat;return N?`<div class="natc"><span>${N.e||'🌿'}</span><div><b>Bẫy tự nhiên: ${N.n}</b><br><small>${NATRULE[N.k]||''}${TIMED.includes(N.k)?'. Bấm xem nhịp ở màn hình.':''}</small></div></div>`:'';})()}</div>
@@ -1798,6 +1798,9 @@ cv.addEventListener('mousemove',e=>{S.hover=canvasCol(e);});
 cv.addEventListener('mouseleave',()=>{S.hover=-1;});
 cv.addEventListener('click',e=>tryPlace(canvasCol(e)));
 cv.addEventListener('contextmenu',e=>{e.preventDefault();removeAt(canvasCol(e));});
+{let lp=null,lpDone=false;cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;lpDone=false;const c=canvasCol(e);lp=setTimeout(()=>{lpDone=true;removeAt(c);},550);});
+ ['pointerup','pointercancel','pointerleave'].forEach(k=>cv.addEventListener(k,()=>{clearTimeout(lp);}));
+ cv.addEventListener('click',e=>{if(lpDone){e.stopImmediatePropagation();lpDone=false;}},true);}   // điện thoại: giữ lâu để xoá
 addEventListener('keydown',e=>{
   if(ovEl.style.display==='flex')return;
   S.keys[e.code]=true;
@@ -1819,7 +1822,7 @@ newGame();
 <p>ProGamer là streamer tự tin thái quá, đang livestream phá đảo 15 câu chuyện. Bạn là người làm map. Nhiệm vụ: làm hắn cay cú trên sóng.</p>
 <ul>
 <li>Mỗi màn là <b>một câu chuyện</b>, 5 khung là 5 cảnh của chuyện đó. Mỗi cảnh có một <b>bẫy tự nhiên</b> lấy từ tình tiết truyện (có nhãn ghi tên). Hắn biết bẫy tự nhiên, nên dùng nó để <b>ép đường đi của hắn</b> rồi ghép bẫy của bạn vào.</li>
-<li>Đặt bẫy <b>lần lượt từng khung</b>, tối đa <b>3 bẫy</b> (1 búa) và chỉ đặt 1 lần. Luật công bằng: phải chừa ít nhất 1 đường cho hắn.</li>
+<li>Đặt bẫy <b>lần lượt từng khung</b>: số bẫy mỗi khung <b>bằng số máu của hắn</b> (màn 1 là 3), chỉ đặt 1 lần. <b>Chuột trái</b> chọn và đặt, <b>chuột phải</b> xoá (điện thoại: giữ lâu để xoá). Luật công bằng: phải chừa ít nhất 1 đường cho hắn.</li>
 <li>Hắn <b>học</b> mọi bẫy đã giết mình. Màn sau hắn có thêm mạng và buff phép thuật (Lướt, Hồi Sinh Phượng Hoàng, Tua Thời Gian…).</li>
 <li>Màn 1 bạn có 5 bẫy cơ bản; qua mỗi màn tự mở thêm 1 bẫy và chọn 1 trong 3 thẻ nâng cấp. Tiến trình <b>tự lưu</b> sau mỗi màn.</li>
 <li>Hạ hết mạng của hắn thì <b>ĐẢO VAI</b>: hắn đặt lại đúng những loại bẫy bạn đã dùng, cộng 1 bẫy ẩn chiêu tủ mỗi khung.</li>
