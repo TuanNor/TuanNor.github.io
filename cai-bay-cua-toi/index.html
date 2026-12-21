@@ -488,6 +488,14 @@ function hazBox(t,tm){const x0=t.col*T,x1=(t.col+t.w)*T;
   return null;}
 const natWarn=t=>TIMED.includes(t.type)&&!hazBox(t,t.clk||0)&&!!hazBox(t,(t.clk||0)+0.45);
 // ProGamer canh nhịp: chỉ bước vào vùng khi chạy vọt qua hết mà không trúng
+function smashTrap(a,s,c){
+  const list=S.traps[s],ahead=list.filter(t=>!t.natural&&t.col+t.w-1>=c&&t.col<=c+9).sort((p,q)=>p.col-q.col);if(!ahead.length)return false;
+  let tg=ahead.find(t=>{const i=list.indexOf(t);list.splice(i,1);const ok=!!planRoute(s,c,false,true);list.splice(i,0,t);return ok;})||ahead[0];
+  list.splice(list.indexOf(tg),1);const x=tg.col*T+tg.w*T/2;
+  fx('poof',x,GY-20);fx('dust',x,GY);if(!prefNoShake())SHAKE=0.3;
+  a.vx=0;a.pauseT=0.45;S.smashed=(S.smashed||0)+1;
+  trollFx('ĐẬP BẪY!');say(pick([`bít đường à? đập luôn ${TRAPS[tg.type].name.toLowerCase()} 👊`,'map bít kín thì tao phá 👊','tưởng nhốt được tao à 😤']),'angry',2);chat('MOD: bít kín đường thì ổng đập bẫy đó, chừa đường mà bẫy ẩn mới ăn');
+  return true;}
 function natGate(a,s){if(!a.ground||a.onBlock)return null;
   for(const t of S.traps[s]){if(!t.natural||!TIMED.includes(t.type))continue;
     const zx0=t.col*T,zx1=(t.col+t.w)*T,front=a.x+9;
@@ -522,7 +530,8 @@ function mkActor(bot){return {id:uid++,baits:bot?(lv().baits||0):0,baited:new Se
 // ===== LỜI THOẠI, CHỮ NỔI =====
 function say(txt,mood,dur){S.speech={txt,mood:mood||'happy',t:dur||2};}
 function pop(x,y,txt,col){S.pops.push({x,y,txt,col:col||'#e8433a',t:1.4});}
-function flash(txt){S.flash={txt,t:2.2};}
+function flash(txt){S.flash={txt,t:2.6};}
+function wrapLines(txt,maxW){const words=String(txt).split(' '),out=[];let cur='';for(const w of words){const t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxW&&cur){out.push(cur);cur=w;}else cur=t;}if(cur)out.push(cur);return out;}
 
 // ===== ĐẶT BẪY =====
 function canPlace(c){   // '' = đặt được; nếu không thì trả lý do
@@ -537,8 +546,7 @@ function canPlace(c){   // '' = đặt được; nếu không thì trả lý do
   if(ex)return 'Đã có bẫy ở đây: chuột phải để xoá';
   if(!ex&&userTraps(s).length>=maxTraps())return 'Đã đủ '+maxTraps()+' bẫy';
   if(S.sel==='bua'&&list.filter(t=>t.type==='bua'&&!t.natural&&t!==ex).length>=maxBua())return 'Mỗi khung chỉ '+maxBua()+' búa';
-  if(ex)list.splice(list.indexOf(ex),1);const nt=mkTrap(S.sel,c,s);list.push(nt);const fair=!!planRoute(s,0,false,true);list.pop();if(ex)list.push(ex);
-  return fair?'':'Luật công bằng: hắn sẽ hết đường';
+  return '';
 }
 function tryPlace(c){
   if(S.phase!=='place')return;
@@ -553,8 +561,7 @@ function tryPlace(c){
   if(userTraps(s).length>=maxTraps()){flash('Mỗi khung hình tối đa '+maxTraps()+' bẫy (không tính bẫy tự nhiên)');refreshPanel();return;}
   if(S.sel==='bua'&&list.filter(t=>t.type==='bua'&&!t.natural).length>=maxBua()){flash('Mỗi khung hình chỉ '+maxBua()+' búa');refreshPanel();return;}
   const nt=mkTrap(S.sel,c,s);list.push(nt);
-  if(!planRoute(s,0,false,true)){list.pop();if(ex)list.push(ex);
-    flash('Luật công bằng: đặt bẫy này thì ProGamer hết đường qua, kể cả khi biết hết bẫy và dùng Lướt. Phải chừa 1 đường.');refreshPanel();return;}
+  if(!planRoute(s,0,false,true))S.blockNote=true;   // bít kín đường cũng được: ProGamer sẽ đập bẫy
   refreshPanel();
 }
 function removeAt(c){
@@ -757,6 +764,8 @@ function botThink(a,dt){
   // đứng chỗ này hết đường: lùi lại 1–2 ô xem có chỗ cất cánh khác không
   {const back=[1,2].map(k=>c-k).find(cc=>cc>=0&&hasGround(s,cc)&&!dangerAt(s,cc)&&!lunKnown(s,cc)&&(()=>{const r=planRoute(s,cc);return r&&r!=='walk';})());
    if(back!==undefined){a.vx=-SPD*0.8;a.face=-1;if(!a.backSaid){a.backSaid=true;say('khoan, lùi lại tính đường khác 🤔','happy',1.4);}return;}}
+  // ĐẬP BẪY: biết hết bẫy trước mặt mà vẫn bị bít kín thì đập vỡ đúng 1 bẫy đang chắn để mở đường
+  if(!planRoute(s,c,false,true)&&a.ground){if(smashTrap(a,s,c))return;}
   // gai bật đang dựng chắn đường: đứng chờ nó thụt xuống thay vì liều
   if(S.traps[s].some(t=>t.type==='bat'&&t.popped&&t.col>=c+1&&t.col<=c+4)&&!lunKnown(s,c)){a.pauseT=0.15;a.vx=0;return;}
   // --- hết đường an toàn: liều theo phản xạ (lúc này mới có thể dính lại bẫy cũ)
@@ -1725,8 +1734,8 @@ function drawInner(){
     ctx.beginPath();ctx.moveTo(bx+bw,by+22);ctx.lineTo(bx+bw+14,by+30);ctx.lineTo(bx+bw,by+36);ctx.fill();
     ctx.fillStyle='#1d1b1f';ctx.textAlign='left';wrapText(S.speech.txt,bx+12,by+23,bw-24,19);
   }
-  if(S.banner&&(S.phase==='playrun'||S.phase==='dying')){ctx.font='800 17px '+FONT;ctx.textAlign='center';const w=ctx.measureText(S.banner.txt).width+36;
-    ctx.globalAlpha=Math.min(1,S.banner.t);ctx.fillStyle='#e8433a';ctx.beginPath();ctx.roundRect(W/2-w/2,64,w,36,10);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(S.banner.txt,W/2,88);ctx.globalAlpha=1;}
+  if(S.banner&&(S.phase==='playrun'||S.phase==='dying')){ctx.save();ctx.font='800 14px '+FONT;ctx.textAlign='center';const lines=wrapLines(S.banner.txt,560),w=Math.max(...lines.map(l=>ctx.measureText(l).width))+32,h=lines.length*19+14;
+    ctx.globalAlpha=Math.min(1,S.banner.t);ctx.fillStyle='#e8433a';ctx.beginPath();ctx.roundRect(W/2-w/2,64,w,h,10);ctx.fill();ctx.fillStyle='#fff';lines.forEach((l,i)=>ctx.fillText(l,W/2,64+21+i*19));ctx.restore();}
   if(S.trollFx){const k=S.trollFx.t;ctx.save();ctx.translate(W/2,200);ctx.rotate(-0.08);const sc=1+Math.max(0,k-0.7)*2;ctx.scale(sc,sc);
     ctx.font='800 64px '+FONT;ctx.textAlign='center';ctx.lineWidth=10;ctx.strokeStyle='#1d1b1f';ctx.globalAlpha=Math.min(1,k*2);ctx.strokeText(S.trollFx.txt,0,0);ctx.fillStyle='#ffd23f';ctx.fillText(S.trollFx.txt,0,0);ctx.restore();}
   if(S.darkT>0&&a){ctx.fillStyle='rgba(8,8,10,.94)';ctx.fillRect(0,56,W,GY-56+4);stick(a.x,Math.min(a.y,H),'#2f6fd6',a.anim,!a.ground,a.vx<0?-1:1,!!a.dead,'#e8433a');
@@ -1734,8 +1743,8 @@ function drawInner(){
   if(a&&a.dashT>0){ctx.strokeStyle='rgba(47,111,214,.6)';ctx.lineWidth=3;ctx.beginPath();for(const dy of [-34,-20,-6]){ctx.moveTo(a.x-14,a.y+dy);ctx.lineTo(a.x-60,a.y+dy);}ctx.stroke();}
   if(a&&a.lagT>0){ctx.fillStyle='#2f6fd6';ctx.font='800 16px '+FONT;ctx.textAlign='center';ctx.fillText('PING 999 🐢',a.x,a.y-62);}
   if(S.revT>0){ctx.fillStyle='#8a2be2';ctx.font='800 16px '+FONT;ctx.textAlign='center';ctx.fillText('⇄ TRÁI PHẢI BỊ ĐẢO: '+S.revT.toFixed(1)+' giây',W/2,80);}
-  if(S.flash){ctx.font='800 18px '+FONT;ctx.textAlign='center';const w=ctx.measureText(S.flash.txt).width+30;
-    ctx.fillStyle='rgba(29,27,31,.9)';ctx.beginPath();ctx.roundRect(W/2-w/2,72,w,38,10);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(S.flash.txt,W/2,97);}
+  if(S.flash){ctx.save();ctx.font='700 13px '+FONT;ctx.textAlign='left';const lines=wrapLines(S.flash.txt,400);const w=Math.max(...lines.map(l=>ctx.measureText(l).width))+24,h=lines.length*18+14;
+    ctx.globalAlpha=Math.min(1,S.flash.t*3);ctx.fillStyle='rgba(29,27,31,.88)';ctx.beginPath();ctx.roundRect(W-w-12,64,w,h,8);ctx.fill();ctx.fillStyle='#fff';lines.forEach((l,i)=>ctx.fillText(l,W-w,64+20+i*18));ctx.restore();}
   if(S.phase==='flip'){
     ctx.fillStyle='rgba(232,67,58,.92)';ctx.fillRect(0,170,W,150);
     ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='800 56px '+FONT;ctx.fillText('ĐẢO VAI!',W/2,245);
@@ -1847,7 +1856,7 @@ newGame();
 <p>ProGamer là streamer tự tin thái quá, đang livestream phá đảo 15 câu chuyện. Bạn là người làm map. Nhiệm vụ: làm hắn cay cú trên sóng.</p>
 <ul>
 <li>Mỗi màn là <b>một câu chuyện</b>, 5 khung là 5 cảnh của chuyện đó. Mỗi cảnh có một <b>bẫy tự nhiên</b> lấy từ tình tiết truyện (có nhãn ghi tên). Hắn biết bẫy tự nhiên, nên dùng nó để <b>ép đường đi của hắn</b> rồi ghép bẫy của bạn vào.</li>
-<li>Đặt bẫy <b>lần lượt từng khung</b>: số bẫy mỗi khung <b>bằng số máu của hắn</b> (màn 1 là 3), chỉ đặt 1 lần. <b>Chuột trái</b> chọn và đặt, <b>chuột phải</b> xoá (điện thoại: giữ lâu để xoá). Luật công bằng: phải chừa ít nhất 1 đường cho hắn.</li>
+<li>Đặt bẫy <b>lần lượt từng khung</b>: số bẫy mỗi khung <b>bằng số máu của hắn</b> (màn 1 là 3), chỉ đặt 1 lần. <b>Chuột trái</b> chọn và đặt, <b>chuột phải</b> xoá (điện thoại: giữ lâu để xoá). Bít kín đường cũng được, nhưng khi hết đường hắn sẽ <b>đập vỡ</b> một bẫy chắn đường rồi chạy tiếp.</li>
 <li>Hắn <b>học</b> mọi bẫy đã giết mình. Màn sau hắn có thêm mạng và buff phép thuật (Lướt, Hồi Sinh Phượng Hoàng, Tua Thời Gian…).</li>
 <li>Màn 1 bạn có 5 bẫy cơ bản; qua mỗi màn tự mở thêm 1 bẫy và chọn 1 trong 3 thẻ nâng cấp. Tiến trình <b>tự lưu</b> sau mỗi màn.</li>
 <li>Hạ hết mạng của hắn thì <b>ĐẢO VAI</b>: hắn đặt lại đúng những loại bẫy bạn đã dùng, cộng 1 bẫy ẩn chiêu tủ mỗi khung.</li>
