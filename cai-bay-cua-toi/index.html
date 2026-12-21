@@ -1845,18 +1845,23 @@ requestAnimationFrame(loop);
 const MUSIC=[["mus_01_jack", 4.2857, 72.8571], ["mus_02_thach_sanh", 5.2174, 88.6957], ["mus_03_son_tinh", 4.8, 81.6], ["mus_04_cay_khe", 5.7143, 97.1429], ["mus_05_ba_heo", 3.6364, 61.8182], ["mus_06_khan_do", 4.6154, 78.4615], ["mus_07_tam_cam", 6.3158, 107.3684], ["mus_08_alibaba", 4.4444, 75.5556], ["mus_09_thanh_giong", 4.0, 68.0], ["mus_10_mi_chau", 7.0588, 120.0], ["mus_11_alice", 2.4, 40.8], ["mus_12_lau_dai_ma", 5.4545, 92.7273], ["mus_13_tay_du", 3.4783, 59.1304], ["mus_14_giac_mo", 6.0, 102.0], ["mus_15_thap_rong", 3.2, 54.4]];
 const MUS={ac:null,src:null,gain:null,cur:-1,el:null,buf:{}};window.__mus=MUS;
 const prefNoMusic=()=>{try{return localStorage.getItem('caibay_nomusic')==='1';}catch(e){return false;}};
-function musicStop(){try{if(MUS.src){MUS.src.stop();MUS.src=null;}if(MUS.el){MUS.el.pause();}}catch(e){}}
-async function musicPlay(i){if(!window.__musReady||window.__autoRun||prefNoMusic()||!MUSIC[i])return;if(MUS.cur===i&&(MUS.src||(MUS.el&&!MUS.el.paused)))return;musicStop();MUS.cur=i;const [f,a,b]=MUSIC[i],url='music/'+f+'.mp3';
+let musTok=0;MUS.srcs=[];MUS.loading=-1;
+function musicStop(){musTok++;MUS.cur=-1;MUS.loading=-1;for(const x of MUS.srcs){try{x.stop();}catch(e){}}MUS.srcs=[];MUS.src=null;try{if(MUS.el)MUS.el.pause();}catch(e){}}
+async function musicPlay(i){if(!window.__musReady||window.__autoRun||prefNoMusic()||!MUSIC[i])return;
+  if(MUS.cur===i&&(MUS.src||MUS.loading===i||(MUS.el&&!MUS.el.paused)))return;   // đang phát hoặc đang tải đúng bài này thì thôi
+  musicStop();MUS.cur=i;MUS.loading=i;const my=musTok,[f,a,b]=MUSIC[i],url='music/'+f+'.mp3';
+  const stale=()=>my!==musTok||prefNoMusic();
   try{MUS.ac=MUS.ac||new (window.AudioContext||window.webkitAudioContext)();if(MUS.ac.state==='suspended')await MUS.ac.resume();
     if(!MUS.buf[f]){const r=await fetch(url);MUS.buf[f]=await MUS.ac.decodeAudioData(await r.arrayBuffer());}
-    if(MUS.cur!==i)return;const s=MUS.ac.createBufferSource();s.buffer=MUS.buf[f];s.loop=true;s.loopStart=a;s.loopEnd=b;
-    MUS.gain=MUS.gain||MUS.ac.createGain();MUS.gain.gain.value=0.55;MUS.gain.connect(MUS.ac.destination);s.connect(MUS.gain);s.start();MUS.src=s;}
+    if(stale())return;const s=MUS.ac.createBufferSource();s.buffer=MUS.buf[f];s.loop=true;s.loopStart=a;s.loopEnd=b;
+    MUS.gain=MUS.gain||MUS.ac.createGain();MUS.gain.gain.value=0.55;MUS.gain.connect(MUS.ac.destination);s.connect(MUS.gain);s.start();MUS.src=s;MUS.srcs.push(s);MUS.loading=-1;}
   catch(e){ // mở file trực tiếp (file://) không fetch được: dùng thẻ audio, nhảy về đầu vòng khi tới cuối
+    if(stale())return;MUS.loading=-1;
     if(!MUS.el){MUS.el=new Audio();MUS.el.volume=0.55;MUS.el.addEventListener('timeupdate',()=>{const m=MUSIC[MUS.cur];if(m&&MUS.el.currentTime>=m[2]-0.05)MUS.el.currentTime=m[1];});}
-    MUS.el.src=url;MUS.el.play().catch(()=>{});}}
+    MUS.el.src=url;MUS.el.play().then(()=>{if(stale())MUS.el.pause();}).catch(()=>{});}}
 {const mb=document.getElementById('musBtn');const lab=()=>{if(mb)mb.textContent='🎵 Nhạc: '+(prefNoMusic()?'tắt':'bật');};lab();
  if(mb&&mb.addEventListener)mb.addEventListener('click',()=>{try{localStorage.setItem('caibay_nomusic',prefNoMusic()?'0':'1');}catch(e){}lab();if(prefNoMusic())musicStop();else{MUS.cur=-1;musicPlay(S.level);}});
- if(document.addEventListener)document.addEventListener('pointerdown',()=>{if(S&&!prefNoMusic())musicPlay(S.level);},{passive:true});window.__musReady=true;}
+ if(document.addEventListener)document.addEventListener('pointerdown',e=>{if(e.target&&e.target.closest&&e.target.closest('#musBtn'))return;if(S&&!prefNoMusic())musicPlay(S.level);},{passive:true});window.__musReady=true;}
 window.__testShop=()=>trapShop();
 window.__game={draw,UNLOCK_AT,STORIES,solidBox,planRoute,get S(){return S;},update,tryPlace,startBotRun,startPlayRun,ACTS,mkTrap,TRAPS,LEVELS,natTraps,hazBox,NATK,TIMED,NAT75,canPlace,predictPath,revengeLayout};
 }
