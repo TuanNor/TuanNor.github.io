@@ -451,17 +451,20 @@ const cv=document.getElementById('c');let ctx=cv.getContext('2d');
 const ovEl=document.getElementById('ov'),panelEl=document.getElementById('panel');
 
 function newGame(){
-  S={level:0,troll:0,skillPts:0,unlocked:new Set(BASE_TRAPS),skills:new Set(),perks:new Set(),traps:[],
+  S={level:0,troll:0,skillPts:0,unlocked:new Set(BASE_TRAPS),skills:new Set(),perks:new Set(),carry:[],traps:[],
      sel:'gai',view:0,screen:0,phase:'place',lives:3,memory:new Set(),botStart:0,levelTroll:0,
      actor:null,speech:{t:0,txt:'',mood:'happy'},pops:[],flash:null,soiT:0,soiCd:0,dashT:0,dashCd:0,
      dayCharge:1,flipT:0,dieT:0,afterDie:null,keys:{},hover:-1,kills:0,deaths:0,hintQ:[],chatT:3,banner:null,revenge:[]};
   loadSave();startLevel();
 }
+const START_SAFE=5;
+const CARRY_K=[0,0,0,0,1,1,2,2,3,3,3,4,4,5,5];   // số loại bẫy ProGamer nhớ sẵn khi vào màn (rút kinh nghiệm từ các màn trước)   // 5 ô đầu khung: vùng xuất phát an toàn, không đặt bẫy
+const carryNames=()=>(S.carry||[]).filter(k=>TRAPS[k]).map(k=>TRAPS[k].name);
 function startLevel(){
-  S.traps=mkFrames();S.revenge=[];S.rewindUsed=false;S.lives=lv().lives;S.shieldUsed=false;S.memory=new Set();S.botStart=0;S.view=0;S.screen=0;S.phase='place';S.locked=new Set();
+  S.traps=mkFrames();S.revenge=[];S.rewindUsed=false;S.lives=lv().lives;S.shieldUsed=false;S.memory=new Set(S.carry||[]);S.killBy={};S.botStart=0;S.view=0;S.screen=0;S.phase='place';S.locked=new Set();   // ProGamer rút kinh nghiệm: nhớ các bẫy đã giết hắn ở màn trước
   S.levelTroll=S.troll;S.actor=null;deskTheme();if(typeof musicPlay==='function')musicPlay(S.level);
   say(pick(LINES.start),'happy',4);refreshPanel();
-  if(!window.__autoRun)overlay(`<h2>Màn ${S.level+1}: ${lv().story.t}</h2><p><small>${lv().story.k}</small></p><p class="an">💭 ${lv().story.an}</p><p>${lv().story.y||''}</p><div class="row"><button class="big" data-act="closeOv">Vào đặt bẫy</button></div>`);
+  if(!window.__autoRun)overlay(`<h2>Màn ${S.level+1}: ${lv().story.t}</h2><p><small>${lv().story.k}</small></p><p class="an">💭 ${lv().story.an}</p><p>${lv().story.y||''}</p>${carryNames().length?`<p>🧠 <b>ProGamer rút kinh nghiệm từ màn trước</b>: hắn nhớ những bẫy vừa giết hắn gần đây: <b>${carryNames().join(', ')}</b> và sẽ né chúng ngay từ đầu. Đổi bài đi!</p>`:''}<div class="row"><button class="big" data-act="closeOv">Vào đặt bẫy</button></div>`);
   setTimeout(()=>{chat(`màn ${S.level+1} rồi, ProGamer có ${lv().buffs.length} buff`);hintPhaseA();},400);
 }
 const lv=()=>LEVELS[S.level];
@@ -527,7 +530,7 @@ function canPlace(c){   // '' = đặt được; nếu không thì trả lý do
   const s=S.view,def=TRAPS[S.sel],list=S.traps[s];
   if(s!==S.botStart)return s<S.botStart?'ProGamer đã qua khung này':'Chưa tới khung này';
   if(S.locked.has(s))return 'Khung đã khóa';
-  if(c<3||c+def.w-1>22)return 'Quá sát chỗ xuất phát hoặc cuối khung';
+  if(c<START_SAFE||c+def.w-1>22)return 'Vùng xuất phát an toàn (5 ô đầu) hoặc cuối khung';
   if(def.layer==='g')for(let i=0;i<def.w;i++)if(pitsOf(s).includes(c+i))return 'Không đặt bẫy đất lên hố';
   if(list.some(t=>t.natural&&t.col<c+def.w&&c<t.col+t.w&&(t.layer===def.layer||t.type==='may'||NATK[t.type])))return 'Đây là bẫy tự nhiên của cảnh';
   const ex=list.find(t=>!t.natural&&t.layer===def.layer&&t.col<c+def.w&&c<t.col+t.w);
@@ -542,7 +545,7 @@ function tryPlace(c){
   const s=S.view,def=TRAPS[S.sel],list=S.traps[s];
   if(s!==S.botStart){flash(s<S.botStart?'ProGamer đã qua khung này rồi':'Chưa tới khung này: ProGamer qua khung trước thì mới được đặt');return;}
   if(S.locked.has(s)){flash('Khung này đã khóa: bẫy chỉ được đặt 1 lần');return;}
-  if(c<3||c+def.w-1>22){flash('Không đặt sát chỗ xuất phát hay cuối khung');return;}
+  if(c<START_SAFE||c+def.w-1>22){flash('5 ô đầu khung là vùng xuất phát an toàn, không đặt bẫy ở đó (cuối khung cũng vậy)');return;}
   if(def.layer==='g')for(let i=0;i<def.w;i++)if(pitsOf(s).includes(c+i)){flash('Không đặt bẫy đất lên hố');return;}
   if(list.some(t=>t.natural&&t.col<c+def.w&&c<t.col+t.w&&(t.layer===def.layer||t.type==='may'||NATK[t.type]))){flash('Chỗ này là bẫy tự nhiên của cảnh, không đặt đè lên được');return;}
   const ex=list.find(t=>!t.natural&&t.layer===def.layer&&t.col<c+def.w&&c<t.col+t.w);
@@ -992,6 +995,7 @@ function hitTrap(a){
   return null;
 }
 function die(a,cause){
+  if(a.bot){const ty=cause==='ho'?(a.lostOn?a.lostOn.type:'ho'):cause.type;S.killBy=S.killBy||{};S.killBy[ty]=(S.killBy[ty]||0)+1;}
   if(!a.bot&&cause&&cause!=='ho'&&cause.revenge)cause.marked=true;
   if(!a.bot&&cause==='ho'&&a.lostOn&&a.lostOn.revenge)a.lostOn.marked=true;
   S.phase='dying';S.dieT=1.1;a.dead=true;a.vx=0;fx('burst',a.x,Math.min(a.y,GY)-22);
@@ -1120,6 +1124,8 @@ function dealCards(){const pool=Object.keys(PERKS).filter(k=>!hasPerk(k)&&(!PERK
   const out=[];while(out.length<3&&pool.length)out.push(pool.splice(Math.floor(r()*pool.length),1)[0]);return out;}
 const TRAP_PRICE=40;
 function trapShop(){
+  {const kb=Object.entries(S.killBy||{}).filter(([k])=>TRAPS[k]&&!TRAPS[k].natural&&!TRAPS[k].revengeOnly).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+   S.killHist=[...kb,...(S.killHist||[]).filter(k=>!kb.includes(k))];S.carry=S.killHist.slice(0,CARRY_K[Math.min(S.level+1,CARRY_K.length-1)]);}   // màn sau hắn nhớ những bẫy vừa giết hắn gần đây nhất
   const id=UNLOCK_AT[S.level+1];if(id)S.unlocked.add(id);
   const nx=LEVELS[S.level+1],d=id&&TRAPS[id],nb=newBuffs(nx,lv());
   if(!S.cards||S.cardsFor!==S.level){S.cards=dealCards();S.cardsFor=S.level;S.picked=null;}
@@ -1142,10 +1148,10 @@ function trapShopOld(){
 // ===== LƯU TIẾN TRÌNH =====
 const SAVE_KEY='caibay_save_v2';
 function writeSave(nextLevel){try{const old=readSave();const best=Math.max(old?old.best:0,nextLevel);
-  localStorage.setItem(SAVE_KEY,JSON.stringify({level:Math.min(nextLevel,LEVELS.length-1),best,troll:S.troll,unlocked:[...S.unlocked],skills:[...S.skills],perks:[...(S.perks||[])],skillPts:S.skillPts,kills:S.kills,deaths:S.deaths}));}catch(e){}}
+  localStorage.setItem(SAVE_KEY,JSON.stringify({level:Math.min(nextLevel,LEVELS.length-1),best,troll:S.troll,unlocked:[...S.unlocked],skills:[...S.skills],perks:[...(S.perks||[])],carry:Object.assign({},old&&old.carry,{[nextLevel]:S.carry||[]}),killHist:S.killHist||[],skillPts:S.skillPts,kills:S.kills,deaths:S.deaths}));}catch(e){}}
 function readSave(){try{return JSON.parse(localStorage.getItem(SAVE_KEY)||'null');}catch(e){return null;}}
-function loadSave(){const v=readSave();if(!v||window.__autoRun)return;S.level=v.level;S.troll=v.troll;S.unlocked=new Set(v.unlocked);S.skills=new Set(v.skills);S.perks=new Set(v.perks||[]);S.skillPts=v.skillPts||0;S.kills=v.kills||0;S.deaths=v.deaths||0;}
-function goLevel(i){const v=readSave();S.level=i;S.unlocked=new Set(BASE_TRAPS);for(let k=1;k<=i;k++)if(UNLOCK_AT[k])S.unlocked.add(UNLOCK_AT[k]);if(v)for(const u of v.unlocked)S.unlocked.add(u);startLevel();}
+function loadSave(){const v=readSave();if(!v||window.__autoRun)return;S.level=v.level;S.troll=v.troll;S.unlocked=new Set(v.unlocked);S.skills=new Set(v.skills);S.perks=new Set(v.perks||[]);S.carry=(v.carry&&v.carry[v.level])||[];S.killHist=v.killHist||[];S.skillPts=v.skillPts||0;S.kills=v.kills||0;S.deaths=v.deaths||0;}
+function goLevel(i){const v=readSave();S.level=i;S.carry=(v&&v.carry&&v.carry[i])||[];S.unlocked=new Set(BASE_TRAPS);for(let k=1;k<=i;k++)if(UNLOCK_AT[k])S.unlocked.add(UNLOCK_AT[k]);if(v)for(const u of v.unlocked)S.unlocked.add(u);startLevel();}
 function levelSelect(){const v=readSave(),best=v?v.best:0;
   overlay(`<h2>Chọn màn</h2><div class="lvgrid">${LEVELS.map((L,i)=>`<button class="lvb" data-act="pickLevel" data-arg="${i}" ${i>best?'disabled':''}><b>${i+1}</b><span>${L.story.t}</span><small>${i>best?'🔒':L.story.k}</small></button>`).join('')}</div>
    <div class="row"><button data-act="closeOvRefresh">Đóng</button></div>`);}
@@ -1524,7 +1530,7 @@ function tutShow(k,force){if(window.__autoRun||(!force&&tutSeen(k)))return;TUT.s
 function tutRender(){let el=document.getElementById('tut');if(!el)return;const st=TUT.step;if(!st){el.style.display='none';TUT.cell=-1;return;}
   const it=TUTS[st.k][st.i];TUT.cell=it.cell?tutCell():-1;el.style.display='block';
   el.innerHTML=`<b class="tt">${it.t}</b><div>${it.b}</div><div class="row"><button data-act="tutNext">${st.i<TUTS[st.k].length-1?'Tiếp →':'Hiểu rồi'}</button><button class="ghost" data-act="tutSkip">Bỏ qua</button></div>`;}
-function tutCell(){const steps=predictPath(S.view,[]);for(const x of steps){if(!x)break;if(x[1]!=='walk'){const c=x[0]+ACT_LEN[x[1]];if(c>=3&&c<=21&&hasGround(S.view,c)&&!natBlock(S.view,c,2)&&hasGround(S.view,c+1))return c;}}return 8;}
+function tutCell(){const steps=predictPath(S.view,[]);for(const x of steps){if(!x)break;if(x[1]!=='walk'){const c=x[0]+ACT_LEN[x[1]];if(c>=START_SAFE&&c<=21&&hasGround(S.view,c)&&!natBlock(S.view,c,2)&&hasGround(S.view,c+1))return c;}}return 8;}
 function drawTrap(t,owner){
   if(NATK[t.type]){drawNatNew(t);return;}
   const x0=t.col*T,d=TRAPS[t.type];
@@ -1730,7 +1736,7 @@ const ACTS={
   view(i){S.view=+i;refreshPanel();},
   run(){startBotRun();},
   clearScreen(){if(S.view===S.botStart&&!S.locked.has(S.view)){S.traps[S.view]=S.traps[S.view].filter(t=>t.natural);refreshPanel();}},
-  retry(){closeOv();S.troll=S.levelTroll;S.lives=lv().lives;S.shieldUsed=false;S.memory=new Set();S.botStart=0;S.view=0;S.screen=0;S.actor=null;
+  retry(){closeOv();S.troll=S.levelTroll;S.lives=lv().lives;S.shieldUsed=false;S.memory=new Set(S.carry||[]);S.botStart=0;S.view=0;S.screen=0;S.actor=null;
     S.traps=mkFrames();S.rewindUsed=false;S.locked=new Set();S.phase='place';say('thua thì chơi lại đi em 😏','happy',3);refreshPanel();},
   buySkill(id){const k=SKILLS[id];if(S.skillPts>=k.cost&&!S.skills.has(id)){S.skillPts-=k.cost;S.skills.add(id);}
     if(ovEl.style.display==='flex')skillShop(S.phase==='shop'?false:S.shopStart);refreshPanel();},
@@ -1768,7 +1774,7 @@ function refreshPanel(){setTimeout(()=>{try{tutCheck();}catch(e){}},0);
         return `<details class="grp" data-g="${gk}" ${S.openG.has(gk)?'open':''}><summary><b style="color:${G.color}">${G.icon} ${G.name}</b> <small>${items.length}</small><span class="gs">${G.short}</span></summary><div class="chips">${items.map(chip).join('')}</div></details>`;}).join('')}
       ${locked.length?`<details class="grp" data-g="_lock" ${S.openG.has('_lock')?'open':''}><summary><b>🔒 Sắp mở</b> <small>${locked.length}</small></summary><div class="chips">${locked.map(([id,d])=>`<span class="chip lockc" title="${d.info[0]}">${GROUPS[d.g].icon} ${d.name} <em>màn ${UNLOCK_AT.indexOf(id)+1}</em></span>`).join('')}</div></details>`:''}
       <div class="lbl" style="margin-top:8px">Chuột trái: chọn bẫy và đặt · chuột phải: xoá bẫy (điện thoại: giữ lâu) · khung xanh là đặt được, đỏ là không</div></div>`;
-    const st=i=>i<S.botStart?'✓':i>S.botStart?'🔒':S.locked.has(i)?'khóa':userTraps(i).length+'/3';
+    const st=i=>i<S.botStart?'✓':i>S.botStart?'🔒':S.locked.has(i)?'khóa':userTraps(i).length+'/'+maxTraps();
     h+=`<div class="card"><div class="tabs">${[...Array(NF).keys()].map(i=>`<button class="tab ${S.view===i?'on':''}" data-act="view" data-arg="${i}" ${i>S.botStart?'disabled':''} title="${lv().screens[i].name}">${i+1}<br><small>${st(i)}</small></button>`).join('')}</div>
       <div class="scn"><b>${lv().screens[S.view].name}</b><br><small>${lv().screens[S.view].y}</small>${(()=>{const N=lv().screens[S.view].nat;return N?`<div class="natc"><span>${N.e||'🌿'}</span><div><b>Bẫy tự nhiên: ${N.n}</b><br><small>${NATRULE[N.k]||''}${TIMED.includes(N.k)?'. Bấm xem nhịp ở màn hình.':''}</small></div></div>`:'';})()}</div>
       <div class="cnt"><span>Bẫy <b>${nU}/${maxTraps()}</b></span><span>Búa <b>${S.traps[S.view].filter(t=>t.type==='bua'&&!t.natural).length}/${maxBua()}</b></span><span>Mạng hắn <b>${S.lives}</b></span></div>
