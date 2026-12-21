@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cái Bẫy Của Tôi – bản demo</title>
+<meta name="claude:search" content="Bản demo web chơi được của game troll Cái Bẫy Của Tôi. Người chơi đặt bẫy cho một streamer người que tên ProGamer chạy qua ba khung hình, rồi bị đảo vai và phải tự né chính những cái bẫy đó. Đồ họa người que 2D trên nền giấy, có khung webcam livestream và cửa hàng bẫy, kỹ năng. Thể loại platformer troll, đảo vai, giải đố đặt bẫy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efe9dc,#17151a);--card:light-dark(#fffaf0,#221f26);--ink:light-dark(#1d1b1f,#efe9dc);--dim:light-dark(#6b6560,#a8a1a8);--line:light-dark(#d8cfbf,#3a3540);--acc:#e8433a;--you:#2f6fd6;--gold:#e9a400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro","Segoe UI",Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.natc{display:flex;gap:8px;align-items:center;margin-top:8px;padding:6px 8px;background:#fff6e0;border:2px solid #1d1b1f;border-radius:10px}.natc span{font-size:22px}
+.card{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px;border:3px solid #1d1b1f;border-radius:14px;background:#fffaf0;cursor:pointer;flex:1;min-width:150px;box-shadow:3px 4px 0 #1d1b1f;font:inherit}.card .ci{font-size:28px}.card i{font-size:11px;color:#8a7f72;font-style:normal}.card.on{background:#ffe8a3;transform:translateY(-3px)}.card:disabled{opacity:.45;cursor:default}.cards{display:flex;gap:10px;flex-wrap:wrap}.duo{display:flex;gap:10px}.duo>div{flex:1;padding:8px;border:2px dashed #1d1b1f;border-radius:10px;font-size:13px}.an{font-style:italic;color:#5a4f45;border-left:4px solid #e8433a;padding-left:8px}
+#ov .box{max-height:94%;overflow:auto}
+</style>
+</head>
+<body>
+<style>
+header{max-width:1240px;margin:0 auto;padding:18px 16px 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+h1{font-size:34px;line-height:1.05;margin:0;font-weight:800}
+h1 b{color:var(--acc)}
+header p{margin:0;color:var(--dim);font-size:14px}
+</style>
+<header><h1>Cái Bẫy <b>Của Tôi</b></h1><p>Bản demo · 15 màn · mỗi màn 5 khung · mỗi màn một câu chuyện</p><div class="hbtn"><button class="ghost" data-act="levels">📚 Chọn màn</button><button class="ghost" id="musBtn">🎵 Nhạc: bật</button><button class="ghost" id="shakeBtn">📳 Rung: bật</button></div></header>
+
+<style>
+#wrap{position:relative;max-width:1240px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:14px;align-items:start}
+@media(max-width:900px){#wrap{grid-template-columns:minmax(0,1fr)}}
+#chat{background:#1d1b1f;color:#efe9dc;border-radius:14px;box-shadow:0 0 0 3px var(--ink);display:flex;flex-direction:column;height:100%;min-height:220px;max-height:560px}
+@media(max-width:900px){#chat{height:220px}}
+#chat .ch{padding:10px 12px;font-weight:800;font-size:14px;border-bottom:1px solid #3a3438;display:flex;justify-content:space-between}
+#chat .ch span{color:#e8433a;font-weight:600}
+#msgs{flex:1;overflow-y:auto;padding:8px 10px;font-size:13.5px;line-height:1.4;display:flex;flex-direction:column;gap:5px}
+#msgs .m b{font-weight:800}
+#msgs .mod{background:#2f2a10;border-left:3px solid #e9a400;padding:3px 6px;border-radius:4px}
+#msgs .mod i{font-style:normal;background:#e9a400;color:#1d1b1f;font-size:10px;font-weight:800;padding:0 4px;border-radius:3px;margin-right:4px}
+#stage{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 0 0 3px var(--ink),0 10px 0 3px var(--ink)}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#f4efe3;cursor:crosshair;touch-action:none}
+#ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(18,16,20,.66);padding:12px}
+#ov .box{background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:18px 22px;max-width:600px;width:100%;max-height:100%;overflow:auto}
+#ov h2{margin:0 0 6px;font-size:26px;line-height:1.1}
+#ov p,#ov li{font-size:15px;margin:6px 0}
+#ov ul{padding-left:20px;margin:6px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.big{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:800;min-height:44px}
+.ghost{background:none;border:2px solid var(--ink);border-radius:10px;padding:9px 14px;min-height:44px;font-weight:600}
+.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px;margin-top:10px}
+.item{border:2px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.item b{font-size:16px}.item small{color:var(--dim);font-size:13px}
+.item button{align-self:flex-start;border:2px solid var(--ink);background:var(--card);border-radius:8px;padding:6px 12px;min-height:40px;font-weight:600}
+.item button:disabled{opacity:.45;cursor:not-allowed}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--line)}
+#desk{--deskA:#c8a27a;--deskB:#b48c63;background:repeating-linear-gradient(90deg,var(--deskA) 0 46px,var(--deskB) 46px 48px);padding:22px 10px 30px;transition:background .6s}
+#laptop{max-width:1260px;margin:0 auto}
+#laptop .lid{position:relative;background:linear-gradient(#34343c,#22222a);border-radius:24px 24px 10px 10px;padding:26px 18px 18px;box-shadow:0 18px 30px rgba(0,0,0,.35)}
+#laptop .cam{position:absolute;top:10px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#555;box-shadow:0 0 0 2px #2c2c33}
+#laptop #wrap{background:#111016;border-radius:8px;padding:10px;margin:0;max-width:none}
+#laptop .base{height:26px;margin:0 -2%;background:linear-gradient(#d9d9df,#9a9aa3);border-radius:0 0 26px 26px;position:relative;box-shadow:0 10px 18px rgba(0,0,0,.3)}
+#laptop .base span{position:absolute;left:50%;top:0;width:18%;height:9px;margin-left:-9%;background:#b8b8c0;border-radius:0 0 10px 10px}
+.hbtn{display:flex;gap:8px;margin-left:auto}.hbtn .ghost{min-height:38px;padding:5px 12px;font-size:14px}
+.lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.lvb{border:2px solid var(--ink);background:var(--card);border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:86px}
+.lvb b{font-size:20px}.lvb span{font-weight:700;font-size:14px;line-height:1.2}.lvb small{color:var(--dim);font-size:12px}.lvb:disabled{opacity:.45}
+#panel .card:first-child{border-top:28px solid var(--ink);position:relative}
+#panel .card:first-child::before{content:'● ● ●   Bảng đặt bẫy';position:absolute;top:-22px;left:12px;color:var(--bg);font-size:12px;letter-spacing:1px}
+</style>
+<div id="desk"><div id="laptop"><div class="lid"><div class="cam"></div><div id="wrap"><div id="stage"><canvas id="c" width="960" height="540"></canvas><div id="ov"></div></div>
+<aside id="chat" aria-label="Khung bình luận livestream"><div class="ch">💬 Trò chuyện trực tiếp <span>● LIVE</span></div><div id="msgs" aria-live="polite"></div></aside></div></div><div class="base"><span></span></div></div></div>
+
+<style>
+#panel{max-width:1240px;margin:18px auto 36px;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:14px}
+@media(max-width:760px){#panel{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px}
+.lbl{font-size:13px;color:var(--dim);margin-bottom:8px}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.tb{text-align:left;border:2px solid var(--line);background:none;border-radius:10px;padding:8px 10px;min-height:56px;display:flex;flex-direction:column}
+.tb small{color:var(--dim);font-size:12px}
+.tb.on{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.tb:disabled{opacity:.45;cursor:not-allowed}
+.desc{margin-top:10px;font-size:14px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tab{flex:1;border:2px solid var(--line);background:none;border-radius:10px;padding:4px 2px;min-height:44px;font-weight:700;font-size:13px;line-height:1.2}
+.tab.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.tab:disabled{opacity:.4}
+.run{width:100%;background:var(--acc);color:#fff;border:0;border-radius:10px;min-height:50px;font-weight:800;font-size:17px}
+.mem{font-size:14px;margin-top:10px}
+.keys{font-size:14px}
+kbd{border:2px solid var(--ink);border-bottom-width:3px;border-radius:6px;padding:0 6px;font:600 13px/1.6 inherit}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pick{border-left:6px solid var(--gc);background:color-mix(in srgb,var(--gc) 8%,transparent);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.gtag{display:inline-block;background:var(--gc);color:#fff;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px}
+.pn{font-size:18px}.pd{font-size:14px;margin-top:4px}.pt{font-size:13px;color:var(--dim);margin-top:4px}.warn{color:var(--acc);font-size:13px;font-weight:700}
+.grp{border-top:1px solid var(--line);padding:6px 0}.grp summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;min-height:32px}
+.grp summary::before{content:'▸';transition:transform .15s}.grp[open] summary::before{transform:rotate(90deg)}
+.grp summary small{background:var(--line);border-radius:99px;padding:0 7px;font-size:12px}.gs{font-size:12px;color:var(--dim);flex-basis:100%;padding-left:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px 14px}
+.chip{display:inline-flex;align-items:center;gap:5px;border:2px solid var(--line);border-left:5px solid var(--gc,var(--line));background:var(--card);border-radius:999px;padding:5px 11px;font-size:14px;font-weight:600;min-height:36px}
+.chip.on{border-color:var(--gc);box-shadow:0 0 0 2px var(--gc) inset;background:color-mix(in srgb,var(--gc) 12%,var(--card))}
+.chip em{font-style:normal;font-size:11px;color:var(--dim);font-weight:600}.chip i{font-style:normal;font-size:12px}.ci{color:var(--gc)}
+.lockc{opacity:.7;font-weight:500;min-height:30px;padding:3px 10px}
+.scn{font-size:14px;margin:4px 0 8px}.scn small{color:var(--dim)}
+.cnt{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;margin-bottom:8px}.cnt span{background:var(--line);border-radius:8px;padding:2px 8px}
+.tgl{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:8px;cursor:pointer}.bf{font-size:13px;margin:4px 0 0 14px}
+</style>
+<div id="panel"></div>
+
+<script>
+{
+// ===== HẰNG SỐ =====
+const T=40,COLS=24,GY=440,W=960,H=540,G=1800,JV=620,DJV=520,SPD=200;
+const FONT='"Be Vietnam Pro","Segoe UI",Arial,sans-serif';
+
+const TRAPS={
+  ho:{name:'Hố',natural:true,hidden:false,layer:'g',w:1,desc:'Đào một ô hố. ProGamer thấy và nhảy qua, nhưng hố đổi chỗ hắn cất cánh và chỗ hắn đáp. Đặt 2 hố liền nhau thành hố rộng.'},
+  gai:{name:'Gai',hidden:false,layer:'g',w:1,desc:'Gai lộ thiên, ai chạm là chết. ProGamer thấy rõ và nhảy qua.'},
+  sap:{name:'Sàn sập',hidden:true,layer:'g',w:2,desc:'Bẫy ẩn rộng 2 ô. Giẫm lên là sập sau 0,15 giây.'},
+  bua:{name:'Búa',hidden:false,layer:'c',w:1,desc:'Treo trên trần. Lúc ProGamer chạy, bấm SPACE để thả (rơi mất khoảng 1/3 giây). Mỗi khung hình tối đa 1 búa.'},
+  bat:{retired:true,name:'Gai bật',hidden:true,layer:'g',w:1,cost:60,desc:'Bẫy ẩn. Gai cao bật lên khi có người bước vào ô đó. Nhảy qua thì không sao.'},
+  da:{name:'Đá rơi',hidden:false,layer:'c',w:1,cost:60,desc:'Treo trên trần, tự rơi khi có người chạy tới ô ngay trước nó. Chạy đều tốc độ là trúng.'},
+  tran:{retired:true,name:'Gai trần tụt',hidden:false,botIgnores:true,layer:'c',w:1,cost:60,desc:''},
+  // ===== BẪY TROLL: lợi dụng điều người ta tin là an toàn =====
+  khoi:{name:'Khối vô hình',troll:true,hidden:true,layer:'c',w:1,desc:'Khối tàng hình lơ lửng giữa không trung. Ai nhảy lên dưới nó là cụng đầu, rơi thẳng xuống. Đặt ngay trên hố là đẹp.'},
+  co:{name:'Cờ đích giả',troll:true,hidden:false,botIgnores:true,layer:'g',w:1,desc:'Trông y hệt cờ về đích. ProGamer tin là đích nên cứ thế chạy tới, chạm vào là cờ đổ đè chết.'},
+  moi:{name:'Hố ảo ảnh',troll:true,hidden:false,layer:'g',w:1,desc:'Bẫy ẩn GIẢ, chỉ để ProGamer "phát hiện" rồi nhảy qua, đáp đúng chỗ bạn muốn. Khi đảo vai, bẫy mồi lại thành sàn sập THẬT.'},
+  truot:{retired:true,name:'Đất trượt',troll:true,hidden:true,layer:'g',w:1,desc:'Trông như đất thường. Có người đang nhảy tới gần là ô đất trượt mất, chỗ đáp thành hố. Đi bộ qua thì không sao.'},
+  loxo:{name:'Lò xo phản chủ',troll:true,hidden:false,botIgnores:true,layer:'g',w:1,desc:'ProGamer tưởng là lò xo giúp nhảy. Giẫm lên là bị hất NGƯỢC về sau khoảng 2 ô. Đặt ngay sau hố là hắn bay ngược vào hố.'},
+  duoi:{name:'Gai đuổi',troll:true,hidden:false,layer:'g',w:1,desc:'Gai đứng yên, ai nhảy qua là nó trượt theo 2 ô, tới đúng chỗ người đó đáp.'},
+  trannha:{name:'Trần sập',troll:true,hidden:false,botIgnores:true,layer:'c',w:1,desc:'Trông như trần nhà bình thường. Có người nhảy tới dưới là trần sập xuống. Đi bộ thì lọt qua, nhảy thì dính.'},
+  sap2:{name:'Sàn hai lớp',troll:true,hidden:true,layer:'g',w:2,desc:''},
+  lun:{name:'Cát lún',troll:true,hidden:true,layer:'g',w:2,desc:''},
+  xu:{name:'Bóng ma kỷ lục',troll:true,hidden:false,botIgnores:true,layer:'c',w:1,desc:''},
+  may:{name:'Đầu rồng',troll:true,hidden:false,botIgnores:true,layer:'c',w:1,desc:''},
+  bang:{name:'Băng trơn',troll:true,hidden:false,botIgnores:true,layer:'g',w:2,desc:''},
+  toc:{name:'Cổng dịch chuyển',troll:true,hidden:false,botIgnores:true,layer:'g',w:1,desc:''},
+  daotl:{name:'Đảo trọng lực',troll:true,hidden:true,layer:'g',w:1,desc:''},
+  lag:{name:'Dây leo trói chân',troll:true,hidden:true,layer:'g',w:1,desc:''},
+  den:{name:'Cúp điện',troll:true,hidden:true,layer:'g',w:1,revengeOnly:true,desc:''},
+  dao:{name:'Đảo phím',troll:true,hidden:true,layer:'g',w:1,revengeOnly:true,desc:'Chỉ ProGamer dùng khi trả thù: giẫm lên là trái phải bị đảo ngược trong 3 giây.'},
+};
+// Mô tả rõ: [tác dụng, ProGamer phản ứng, mẹo dùng]
+const INFO={
+  ho:['Đào 1 ô thành hố, rơi xuống là chết.','Luôn nhìn thấy và tính đường nhảy qua.','Dùng để dời chỗ hắn cất cánh và chỗ hắn đáp. Hố nối hố, gai sau hố là cắt đường đáp.'],
+  gai:['Gai trên mặt đất, chạm là chết.','Luôn nhìn thấy và tính đường nhảy qua.','Xếp gai, hố liền nhau cho hắn hết chỗ đáp.'],
+  sap:['Bẫy ẩn rộng 2 ô. Giẫm lên 0,15 giây là sập thành hố.','Không thấy. Mắt Diều Hâu thấy trong 2 ô trước mặt, Cẩn Thận dò ra trước khi nhảy.','Đặt ở chỗ hắn đáp sau khi nhảy qua hố hoặc gai.'],
+  bua:['Treo trên trần. Lúc hắn chạy, bạn bấm SPACE để thả, búa rơi mất gần nửa giây.','Không đề phòng. Dính rồi thì đứng nhử rồi chạy vọt qua.','Thả khi hắn còn cách cột búa khoảng 2 ô.'],
+  bat:['Bẫy ẩn. Ai bước vào ô đó là gai cao bật lên, dựng gần 1 giây rồi thụt xuống.','Không thấy. Nhảy qua thì không sao.','Đặt trên đất bằng, xa những chỗ hắn phải nhảy.'],
+  da:['Treo trên trần, tự rơi khi có người tới cách nó 2 ô. Đi đều tốc độ là trúng đầu.','Không để ý trần. Dính rồi thì đứng cách 2 ô nhử cho đá rơi trước rồi mới đi.','Đặt trên đoạn đất bằng hắn đi bộ qua. Đã học rồi thì đặt cát lún hoặc mây sấm ở chỗ hắn đứng nhử (cách đá 2 ô).'],
+  tran:['Gai treo cao trên trần, trông vô hại. Ai ĐI BỘ ngang qua bên dưới là gai tụt xuống đâm. Nhảy qua thì không sao.','Tưởng gai treo cao không với tới nên cứ đi bộ qua. Học rồi thì nhảy qua.','Đặt trên đất bằng, chỗ hắn đi bộ. Trần sập bắt người nhảy, gai trần tụt bắt người đi bộ.'],
+  khoi:['Khối tàng hình lơ lửng thấp, là vật đặc: nhảy lên dưới nó thì cụng đầu rơi xuống, nhảy ngang thì đâm vào, rơi từ trên xuống thì đứng được.','Không thấy. Dính rồi thì nhảy ngắn chui dưới.','Đặt ngay trên hố.'],
+  co:['Trông y hệt cờ về đích. Chạm vào là cờ đổ đè chết.','Tưởng là đích nên cứ thế chạy vào.','Đặt trên đất bằng, chỗ hắn chạy thẳng tới.'],
+  moi:['Đất bằng trông y như một cái hố. Bẫy lộ thiên nên qua mặt được cả ba buff dò bẫy. Khi đảo vai, nó thành sàn sập thật.','Tưởng là hố thật nên nhảy qua, đáp đúng chỗ bạn tính. Chết ngay sau đó thì hắn học ra là hố giả.','Đặt cách bẫy ẩn của bạn 2 ô về phía trước: hắn nhảy qua hố giả là đáp trúng bẫy.'],
+  truot:['Trông như đất thường. Có người đang nhảy tới gần (trong 3 ô) là ô đất trượt mất.','Không biết. Đi bộ qua thì không sao.','Đặt ở chỗ hắn đáp.'],
+  loxo:['Lò xo. Giẫm lên là bị hất NGƯỢC về sau đúng 2 ô. Dép rơi vào chỉ bị bật ra, lò xo vẫn còn.','Tưởng là đồ hỗ trợ nên cứ giẫm. Dép bị bật ra càng làm hắn tin là đồ tốt.','Đặt ngay sau hố để hắn bay ngược vào hố, hoặc đặt cát lún ngay sau lưng lò xo.'],
+  duoi:['Gai nhìn thấy được. Ai nhảy qua là nó trượt theo 2 ô, tới đúng chỗ người đó đáp.','Thấy gai nhưng không biết nó đuổi. Dính rồi thì nhảy ngắn trước, đợi gai trượt rồi mới nhảy.','Đặt trên đất bằng.'],
+  trannha:['Trông như trần nhà. Ai nhảy tới gần là trần sập đè xuống. Ai đi bộ vào ngay dưới thì trần cũng sập nhưng dừng trên đầu, thành trần thấp chặn mọi cú nhảy qua đó.','Không để ý trần. Dính rồi thì nhảy ngắn chui qua.','Treo trên hố hoặc ngay trước hố: trần thấp chặn cú nhảy, hắn cụng đầu rơi xuống hố.'],
+  sap2:['Bẫy ẩn rộng 2 ô, có 2 lớp. Lần đè đầu chỉ nứt. Sau đó ai đáp xuống từ trên cao, hoặc đứng trên nó quá 1/3 giây, là sập.','Dép và cú dò của Cẩn Thận chỉ làm nứt, hắn tưởng an toàn rồi đáp xuống là sập. Mắt Diều Hâu không nhận ra.','Mạnh từ màn 2. Đặt ở chỗ đáp sau hố: qua mặt được cả ba buff dò bẫy.'],
+  lun:['Bẫy ẩn rộng 2 ô, trông y như đất thường. Ai ĐỨNG YÊN trên đó quá 0,3 giây là lún chết; đáp xuống từ trên cao thì bị lún chân, khựng lại rồi lún luôn. Đi bộ qua thì không sao.','Mắt Diều Hâu và Cẩn Thận đều không nhận ra. Hắn hay dừng ở mép hố để dò, ném dép, nhử búa: đúng lúc lún. Dép rơi vào thì chìm nên hắn biết. Học rồi thì không dừng chân trên đó.','Đặt ở chỗ hắn đáp, ngay sau lưng lò xo (bị hất về là đáp trúng), hoặc ngay trước hố, chỗ hắn dừng lại dò hay ném dép.'],
+  xu:['Bóng ma của kỷ lục speedrun lơ lửng giữa không trung. ProGamer muốn phá kỷ lục nên nhảy đúng chỗ bóng ma nhảy, quên cả dò bẫy và ném dép. Hắn cất cánh ở ô ngay trước bóng ma và đáp cách bóng ma 2 ô.','Nhảy theo bóng ma, trừ khi chỗ đáp có bẫy hắn đã biết. Chết ngay sau đó thì học luôn, lần sau mặc kệ bóng ma.','Đặt bẫy ẩn ở chỗ đáp (cách bóng ma 2 ô). Khắc chế Cẩn Thận và Ném Dép.'],
+  may:['Đầu rồng gắn trên trần. Ai đi bộ trên mặt đất bên dưới quá 0,2 giây là rồng phun lửa xuống. Chạy vọt hoặc nhảy qua thì thoát.','Không để ý. Học rồi thì chạy vọt hoặc nhảy qua, không bao giờ dừng hay đáp dưới đầu rồng.','Đặt trên đường hắn đi bộ, hoặc ngay chỗ hắn dừng lại dò, ném dép.'],
+  bang:['Băng rộng 2 ô. Đang đứng trên băng thì không nhảy được.','Tưởng là đất thường, tới mép hố mới biết không nhảy được. Học rồi thì nhảy trước khi tới băng.','Đặt ngay trước hố.'],
+  toc:['Một cặp cổng: chạm cổng xanh là bị đưa ra cổng cam, cách đúng 4 ô về phía trước. Đặt 1 lần ra cả cặp.','Tưởng là đồ trang trí nên cứ đi qua. Học rồi thì nhảy qua cổng.','Đặt sao cho cổng cam rơi đúng trên hố, hoặc đặt bẫy ẩn chờ ở cổng cam.'],
+  lag:['Bẫy ẩn. Giẫm lên là dây leo quấn chân, đứng im 0,6 giây.','Không thấy. Học rồi thì nhảy qua.','Ghép với đá rơi, đầu rồng hoặc cát lún: đứng im là dính.'],
+  daotl:['Bẫy ẩn. Giẫm lên là trọng lực đảo ngược: bay vọt lên trần nửa giây rồi rơi xuống xa khoảng 5 ô về phía trước.','Không thấy. Học rồi thì nhảy qua.','Đặt cách hố hoặc gai khoảng 5 ô; trên trần có khối vô hình thì càng đau.'],
+  den:['Giẫm lên là màn hình tối om 1,5 giây.','Chỉ ProGamer dùng khi trả thù bạn.',''],
+  dao:['Giẫm lên là trái phải bị đảo ngược trong 3 giây.','Chỉ ProGamer dùng khi trả thù bạn.',''],
+};
+for(const k in INFO){TRAPS[k].info=INFO[k];TRAPS[k].desc=INFO[k][0]+' '+INFO[k][1];}
+// Phân nhóm để dễ nhận diện: mỗi nhóm một màu, một dấu, và buff nào của ProGamer khắc chế nó
+const GROUPS={
+  chan:{name:'Chặn đường',icon:'▲',color:'#6b7280',short:'Lộ thiên, hắn luôn thấy và tính đường né. Dùng để ép hắn nhảy đúng chỗ bạn muốn.'},
+  an:{name:'Ẩn dưới đất',icon:'▼',color:'#c0392b',short:'Hắn không thấy. Bị khắc chế bởi Mắt Diều Hâu, Cẩn Thận, Ném Dép (trừ Sàn hai lớp và Cát lún).'},
+  tren:{name:'Trên đầu',icon:'◆',color:'#2f6fd6',short:'Không buff dò bẫy nào nhìn lên trần. Hắn chỉ né được sau khi đã dính.'},
+  lot:{name:'Đội lốt',icon:'★',color:'#d18a00',short:'Trông vô hại hoặc như đồ tốt nên hắn cứ dùng. Chỉ né sau khi đã dính một lần.'},
+  moi:{name:'Mồi nhử',icon:'●',color:'#2f8f5b',short:'Tự nó ít khi giết. Làm hắn phí dép, đứng hình, nhảy sai chỗ cho bẫy khác ra tay.'},
+};
+const GROUP_OF={daotl:'an',ho:'chan',gai:'chan',duoi:'chan',sap:'an',bat:'an',truot:'an',sap2:'an',lun:'an',den:'an',dao:'an',
+  bua:'tren',da:'tren',tran:'tren',khoi:'tren',trannha:'tren',may:'tren',co:'lot',loxo:'lot',bang:'lot',toc:'lot',moi:'moi',lag:'moi',xu:'moi'};
+const NATK={beam:'Cột chết theo nhịp',pend:'Con lắc',hot:'Đất nóng theo nhịp',spikeP:'Gai mọc theo nhịp',boulder:'Vật lăn ngược',proj:'Vật bay ngang',flood:'Nước dâng',wind:'Gió đẩy lùi',belt:'Băng chuyền',rot:'Ván mục'};
+const NATRULE={beam:'bật tắt theo nhịp, ai đứng trong cột lúc bật là chết, cả khi đang nhảy',pend:'quét qua lại theo nhịp, lúc ở đáy là chém trúng người đứng dưới',hot:'nóng rực theo nhịp, chỉ đi qua được lúc tắt',spikeP:'gai trồi lên theo nhịp, chỉ đi qua được lúc gai thụt',boulder:'lăn ngược về phía người chạy theo nhịp, phải chờ lăn qua rồi chạy',proj:'bay ngang ngang đầu theo nhịp, phải chờ bay qua rồi chạy',flood:'nước dâng cuốn người theo nhịp, chỉ qua lúc nước rút',wind:'đẩy lùi người đi bộ, không cất cánh được trong gió',belt:'đẩy tới người đi bộ, không cất cánh được trên băng chuyền',rot:'đứng lâu hoặc nhảy đáp xuống là gãy thành hố, chỉ được đi bộ qua',
+  gai:'chạm là chết, phải nhảy qua',lag:'trói chân 0,6 giây',moi:'trông như hố nhưng là đất thật',khoi:'chặn cú nhảy cao',da:'rơi khi có người tới cách 2 ô',bua:'gõ xuống theo nhịp',loxo:'hất người lùi 2 ô',lun:'không được dừng chân',xu:'dụ nhảy theo',trannha:'sập khi có người nhảy dưới',toc:'đưa người lên trước 4 ô',daotl:'hất người lên trời',co:'trông như cờ đích, chạm là đổ đè',sap2:'chặn đường đi bộ',bang:'trơn, không cất cánh được',may:'phun lửa xuống người đi bộ bên dưới'};
+for(const k in NATK)TRAPS[k]={name:NATK[k],natural:true,hidden:false,layer:k==='rot'?'g':'n',w:1,desc:NATRULE[k]};
+const TIMED=['beam','pend','hot','spikeP','boulder','proj','flood'];
+for(const k in TRAPS)TRAPS[k].g=GROUP_OF[k]||'an';
+const TROLLS=Object.keys(TRAPS).filter(k=>TRAPS[k].troll&&!TRAPS[k].revengeOnly&&!TRAPS[k].retired);
+const HOLE_TYPES=['sap','truot','moi','sap2','rot'];
+const nearCloud=(s,a)=>S.traps[s].some(t=>t.type==='may'&&memK(s,'may')&&(t.col===colAt(a.x-10)||t.col===colAt(a.x+10)));   // nửa người còn dưới đầu rồng đã biết
+const lunKnown=(s,c)=>{const t=trapAt(s,c,'g');if(t&&t.type==='rot'&&!t.collapsed)return true;if(S.traps[s]&&S.traps[s].some(q=>q.type==='belt'&&c>=q.col&&c<q.col+q.w))return true;return !!(t&&t.type==='lun'&&(t.revealed||t.natural||S.memory.has('lun')));};   // chỗ không được dừng chân
+const BUFFS={
+  eagle:{name:'Mắt Diều Hâu',short:'thấy bẫy ẩn dưới đất trong 2 ô trước mặt khi đứng trên đất; đang nhảy thì không thấy gì, không nhìn lên trần'},
+  careful:{name:'Cẩn Thận',short:'trước mỗi cú nhảy dừng lại dò 6 ô phía trước rồi nhảy xa nếu cần; không dò trần, không dò đất bằng xa chỗ nguy hiểm'},
+  double:{name:'Nhảy Đôi',short:'chỗ đáp không an toàn thì nhảy đôi, bay cao gấp rưỡi và xa gấp đôi'},
+  shield:{name:'Bất Tử 1 Lần',short:'lần dính bẫy đầu tiên trong màn không mất máu (nhưng vẫn học được loại bẫy đó)'},
+  fly:{name:'Lượn',short:'nhảy rồi lượn chậm, bay xa tới 6 ô; ở trên không lâu nên dễ dính bẫy trên cao như đá rơi, trần sập'},
+  eye:{name:'Thiên Nhãn',short:'nâng cấp của Mắt Diều Hâu: thấy bẫy ẩn dưới đất trong 3 ô trước mặt, kể cả khi đang bay'},
+  phoenix:{name:'Hồi Sinh Phượng Hoàng',short:'nâng cấp của Bất Tử 1 Lần: lần chết đầu tiên trong màn thì bốc cháy rồi hồi sinh ngay tại chỗ an toàn gần nhất, vẫn học được bẫy'},
+  clone:{name:'Phân Thân',short:'nâng cấp của Ném Dép: 3 lần mỗi mạng, phân thân chạy trước dò chỗ đáp'},
+  blink:{name:'Dịch Chuyển Tức Thời',short:'nâng cấp của Lướt: mỗi mạng 1 lần biến mất rồi hiện ra cách 4 ô, xuyên qua cả bẫy cao'},
+  rewind:{name:'Tua Thời Gian',short:'mỗi màn 1 lần: chết thì tua ngược 2 giây và học luôn cái bẫy vừa giết mình'},
+  dash:{name:'Lướt',short:'mỗi mạng 1 lần lướt ngang 4 ô sát mặt đất (lướt được trên băng, qua hố, chui dưới khối); chỉ dùng khi hết đường an toàn'},
+  bait:{name:'Ném Dép',short:'trước mỗi cú nhảy, dừng lại ném dép vào chỗ sắp đáp để dò bẫy (màn 2: 1 dép, màn 3: 2 dép mỗi lần chạy); dép chỉ dò đúng ô nó rơi xuống'},
+};
+// càng về sau ProGamer càng dùng nhiều buff cùng lúc
+// ===== 15 MÀN × 5 KHUNG: MỖI MÀN MƯỢN MỘT CÂU CHUYỆN =====
+// Mỗi khung: n = tên cảnh, p = các cột hố, nat = [loại bẫy, cột, tên trong truyện, nhịp tự động (giây)] (bẫy tự nhiên),
+// y = ý đồ thiết kế, bg = kiểu cảnh nền.
+// Bẫy tự nhiên luôn lộ thiên, ProGamer biết luật của nó, nên nó không tự hạ được hắn: nó ép đường đi của hắn,
+// để bạn ghép bẫy của mình vào đúng chỗ. Riêng bẫy "mồi" (Bóng ma, Hố ảo ảnh) vẫn lừa được hắn.
+const STORIES=[
+ {t:'Jack và cây đậu thần',an:'Kẻ leo lên bằng của người khác thì sớm muộn cũng phải chạy xuống: ProGamer càng tự tin, cái thang càng cao.',k:'Cổ tích Anh',pal:['#bfe3ff','#eaf6ff','#6b4f2a','#3f9b3f'],nhac:'Dân ca Anh vui tươi: sáo tin whistle, đàn fiddle, đàn accordion, trống bodhrán, nhịp 6/8',
+  y:'Dạy luật: truyện ai cũng biết, mỗi khung dạy một ý cơ bản.',
+  f:[{n:'Vườn nhà Jack',p:[9],nat:null,bg:'garden',y:'Làm quen: đặt bẫy, thấy hắn né bẫy lộ, hiểu chỗ hắn đáp sau hố.'},
+     {n:'Mầm đậu vươn lên',p:[11],nat:['gai',14,'Mầm đậu nhọn'],bg:'vine',y:'Mầm đậu nhọn chiếm chỗ đáp quen thuộc, hắn phải cất cánh sớm hơn: đoán đúng chỗ hắn đáp mới là bí quyết.'},
+     {n:'Trên mây',p:[7,15],nat:['may',11,'Mây giông'],bg:'cloud',y:'Đi bộ dưới mây giông là bị sét: hắn phải chạy vọt hoặc nhảy qua, chỗ hắn đáp là chỗ bạn chờ.'},
+     {n:'Bàn ăn khổng lồ',p:[12],nat:['bua',7,'Ngón tay khổng lồ gõ bàn',1.6],bg:'castle',y:'Ngón tay gõ theo nhịp: hắn phải đứng canh nhịp, đặt bẫy ngay sau chỗ hắn đứng chờ.'},
+     {n:'Chạy trốn, chặt cây đậu',p:[6,7,17],nat:['da',13,'Cành đậu gãy'],bg:'vine',y:'Khung trùm: hố rộng 2 ô và cành gãy buộc hắn dừng chờ, gom mọi thứ đã học.'}]},
+ {t:'Thạch Sanh',an:'Kẻ khéo miệng cướp công người hiền: mọi thứ trông như cửa miếu, như vàng, đều có thể là cái bẫy dựng sẵn.',k:'Cổ tích Việt Nam',pal:['#cfe8c6','#f3f8e9','#5a4630','#2f7a3a'],nhac:'Đàn bầu và sáo trúc dẫn giai điệu, đàn tranh rải hợp âm, trống cơm giữ nhịp, xen tiếng mõ',
+  y:'Lừa lọc: Lý Thông lừa Thạch Sanh hết lần này tới lần khác, nên đây là màn của bẫy đánh lừa.',
+  f:[{n:'Túp lều gốc đa',p:[10],nat:['lag',7,'Rễ đa trói chân'],bg:'forest',y:'Rễ đa giữ chân nên hắn phải nhảy qua rễ: cú nhảy bị ép này có chỗ đáp đoán trước được.'},
+     {n:'Lý Thông bày mưu',p:[13],nat:['moi',7,'Cửa miếu giả'],bg:'temple',y:'Cửa miếu trông như hố: hắn nhảy qua cái hố giả và đáp đúng chỗ bạn chờ.'},
+     {n:'Hang chằn tinh',p:[9,16],nat:['khoi',12,'Tảng đá trần hang'],bg:'cave',y:'Trần hang thấp chặn cú nhảy cao: hắn phải nhảy ngắn chui qua, bạn biết trước chỗ đáp.'},
+     {n:'Hang đại bàng',p:[8,15],nat:['da',11,'Thạch nhũ'],bg:'cave',y:'Thạch nhũ buộc hắn đứng chờ cách 2 ô: chỗ đứng chờ đó chính là chỗ đặt bẫy.'},
+     {n:'Thủy cung',p:[11,12],nat:['bang',8,'Rêu đá trơn'],bg:'sea',y:'Khung trùm: rêu trơn trước hố rộng cấm hắn cất cánh sớm, chỉ còn một chỗ cất cánh.'}]},
+ {t:'Sơn Tinh Thủy Tinh',an:'Thắng không nằm ở người mạnh nhất mà ở người đến trước và đúng lúc: canh nhịp là bài học của cả màn.',k:'Truyền thuyết Việt Nam',pal:['#d7ecf5','#f6fbff','#4e5d3a','#1f6fa8'],nhac:'Trống đồng và trống chiến mở đầu, đàn nguyệt và sáo, dàn dây kiểu điện ảnh dâng dần như nước lũ',
+  y:'Hai thế lực đánh nhau: núi (đẩy, chặn) và nước (trơn, dâng).',
+  f:[{n:'Lễ kén rể',p:[11],nat:['bua',7,'Trống đồng',1.6],bg:'palace',y:'Trống đồng gõ theo nhịp: canh nhịp mà đặt bẫy.'},
+     {n:'Voi chín ngà',p:[9],nat:['da',13,'Đá lở chân núi'],bg:'mountain',y:'Đá lở buộc hắn dừng lại sau khi qua hố: bẫy đặt ở khoảng giữa hố và đá.'},
+     {n:'Gà chín cựa',p:[14],nat:['lag',8,'Gà chín cựa quặp chân'],bg:'village',y:'Gà quặp chân ở đầu khung: hắn phải nhảy qua, cú nhảy bị ép có chỗ đáp đoán trước.'},
+     {n:'Nước dâng',p:[7,8,15,16],nat:['bang',11,'Sóng tràn trơn'],bg:'sea',y:'Giữa hai hố rộng là bãi trơn: chỉ đáp được, không cất cánh được.'},
+     {n:'Núi mọc cao',p:[10,17],nat:['loxo',13,'Núi bật lên'],bg:'mountain',y:'Khung trùm: núi bật hất người về sau, dạy luôn lò xo vừa mở.'}]},
+ {t:'Sự tích cây khế',an:'Lòng tham may túi to hơn ba gang: chỗ nhiều vàng nhất là chỗ nguy hiểm nhất.',k:'Cổ tích Việt Nam',pal:['#fff1c9','#fffaf0','#6b5a2e','#d9a400'],nhac:'Đàn tranh và đàn nhị, nhịp vừa phải kể chuyện, đoạn bay ra đảo có sáo và tiếng sóng',
+  y:'Lòng tham: vàng bạc dụ người ta làm liều.',
+  f:[{n:'Gốc khế ngọt',p:[10],nat:['da',6,'Khế chín rụng'],bg:'garden',y:'Khế rụng ở đầu khung: hắn đứng chờ, đặt bẫy ở chỗ hắn đứng.'},
+     {n:'Chim thần đáp xuống',p:[8,15],nat:['loxo',12,'Gió cánh chim'],bg:'garden',y:'Gió cánh chim hất người về sau: hắn phải nhảy qua, chỗ đáp lộ ra.'},
+     {n:'Bay qua biển',p:[6,7,14,15],nat:['may',11,'Mây biển'],bg:'sea',y:'Mây giữa biển: không được đứng hay đáp dưới mây, chỉ còn ít chỗ đáp.'},
+     {n:'Đảo vàng',p:[13],nat:['xu',8,'Vàng bạc châu báu'],bg:'island',y:'Châu báu dụ hắn nhảy lấy: đặt bẫy ẩn ở chỗ hắn đáp (cách 2 ô).'},
+     {n:'Túi ba gang',p:[9,16],nat:['sap2',12,'Túi vàng nặng trĩu'],bg:'sea',y:'Khung trùm: túi vàng chiếm 2 ô giữa khung, chặn đường đi bộ.'}]},
+ {t:'Ba chú heo con',an:'Nhà dựng vội thì đổ vội: cái gì làm cẩu thả (rơm, ván mục) đều phản bội người đứng lên nó.',k:'Cổ tích Anh',pal:['#ffe0e6','#fff6f8','#7a5a3a','#e46a8a'],nhac:'Swing vui nhộn: kèn clarinet, tuba nhún nhảy, piano honky-tonk, chũm chọe chổi',
+  y:'Ba ngôi nhà, ba vật liệu: rơm sập, gỗ đổ, gạch rơi.',
+  f:[{n:'Nhà rơm',p:[10],nat:['sap',13,'Nhà rơm xiêu vẹo'],bg:'village',y:'Mái rơm sập chiếm chỗ đáp: hắn phải cất cánh sớm hoặc lướt.'},
+     {n:'Nhà gỗ',p:[8,16],nat:['trannha',12,'Mái gỗ mục'],bg:'village',y:'Mái gỗ sập khi có người nhảy dưới: hắn chỉ được đi bộ qua đó.'},
+     {n:'Sói thổi',p:[11],nat:['loxo',7,'Hơi thổi của sói'],bg:'forest',y:'Hơi thổi hất người về sau: hắn né, bạn đặt bẫy ở chỗ hắn né tới.'},
+     {n:'Nhà gạch',p:[9,15],nat:['khoi',12,'Viên gạch lơ lửng'],bg:'village',y:'Gạch lơ lửng chặn cú nhảy cao giữa hai hố.'},
+     {n:'Ống khói nồi nước sôi',p:[7,8,16],nat:['lun',12,'Nồi nước sôi'],bg:'kitchen',y:'Khung trùm: nồi nước sôi không cho dừng chân, cấm hắn dò bẫy và ném dép ở đó.'}]},
+ {t:'Cô bé quàng khăn đỏ',an:'Đường tắt và lời ngọt là bẫy của sói: người lạ chỉ đường là người dắt vào miệng.',k:'Cổ tích Pháp',pal:['#e9f3e0','#f8fbf3','#4a3a2a','#c62828'],nhac:'Dàn dây pizzicato rón rén, oboe và bassoon kể chuyện, đoạn sói xuất hiện có kèn horn trầm',
+  y:'Đi đường vòng: lời dụ dỗ và cái bẫy giả dạng người thân.',
+  f:[{n:'Nhà mẹ',p:[11],nat:['co',15,'Biển chỉ đường giả'],bg:'village',y:'Biển giả chặn đường ở cuối khung: hắn phải nhảy qua.'},
+     {n:'Đường rừng',p:[9,16],nat:['lag',13,'Bụi gai móc áo'],bg:'forest',y:'Bụi gai giữa hai hố ép hắn nhảy qua, chỗ đáp đoán được.'},
+     {n:'Vườn hoa ven đường',p:[13],nat:['xu',8,'Bông hoa đẹp'],bg:'garden',y:'Bông hoa dụ hắn nhảy hái: bẫy chờ ở chỗ đáp.'},
+     {n:'Nhà bà ngoại',p:[8,15],nat:['moi',11,'Cửa giả'],bg:'house',y:'Cửa giả trông như hố: hắn nhảy qua cái không có.'},
+     {n:'Giường sói',p:[10,11,17],nat:['trannha',14,'Màn giường sập'],bg:'house',y:'Khung trùm: màn giường sập chặn cú nhảy giữa hai hố.'}]},
+ {t:'Tấm Cám',an:'Thứ đẹp đẽ nhất (chiếc hài, quả thị) là thứ người ta đem ra dụ: thật thà không có nghĩa là cả tin.',k:'Cổ tích Việt Nam',pal:['#e2f1ec','#f5fbf8','#5d4a2f','#2e8b7a'],nhac:'Đàn tranh, đàn bầu, sáo, hát ru ngân không lời; nhịp chậm rồi nhanh dần ở cảnh lễ hội',
+  y:'Hóa thân: Tấm chết đi sống lại nhiều lần, ProGamer có Hồi Sinh Phượng Hoàng.',
+  f:[{n:'Bờ ao bắt tép',p:[10],nat:['lun',6,'Bùn ao'],bg:'river',y:'Bùn ao ở đầu khung: hắn không được dừng ở đó.'},
+     {n:'Giếng cá bống',p:[8,15],nat:['bang',11,'Thành giếng trơn'],bg:'village',y:'Thành giếng trơn giữa hai hố: chỉ đáp, không cất cánh.'},
+     {n:'Lễ hội, chiếc hài',p:[13],nat:['xu',8,'Chiếc hài thêu'],bg:'festival',y:'Chiếc hài dụ hắn nhảy nhặt: bẫy ẩn ở chỗ đáp.'},
+     {n:'Cây xoan đào',p:[9,16],nat:['da',13,'Xoan đào rụng'],bg:'garden',y:'Xoan đào rụng sau hố: hắn đứng chờ ở chỗ bạn đoán được.'},
+     {n:'Quả thị',p:[7,8,15],nat:['khoi',11,'Quả thị treo'],bg:'garden',y:'Khung trùm: quả thị treo thấp chặn cú nhảy cao giữa hai hố.'}]},
+ {t:'Alibaba và bốn mươi tên cướp',an:'Câu thần chú mở cửa cũng là câu thần chú đóng cửa: biết mật khẩu chưa chắc đã biết đường ra.',k:'Nghìn lẻ một đêm',pal:['#ffe4b5','#fff7e6','#a0703a','#c0392b'],nhac:'Đàn oud, sáo ney, trống darbuka nhịp maqsum, thang âm Hijaz',
+  y:'Sa mạc và kho báu: cát lún, cửa đá, chum dầu.',
+  f:[{n:'Sa mạc',p:[11],nat:['lun',7,'Cát lún sa mạc'],bg:'desert',y:'Cát lún ở đầu khung: cấm dừng chân, chỗ dừng duy nhất là chỗ bạn chờ.'},
+     {n:'Vừng ơi mở ra',p:[9,16],nat:['trannha',13,'Cửa đá'],bg:'cave',y:'Cửa đá sập khi nhảy dưới: đoạn giữa phải đi bộ.'},
+     {n:'Kho báu',p:[13],nat:['xu',8,'Đồng tiền vàng'],bg:'cave',y:'Đồng tiền dụ hắn nhảy: bẫy ẩn ở chỗ đáp.'},
+     {n:'Chum dầu',p:[8,15],nat:['sap2',11,'Chum dầu'],bg:'market',y:'Chum dầu chiếm giữa khung: chặn đường đi bộ.'},
+     {n:'Chợ phiên',p:[10,11,17],nat:['bang',14,'Dầu loang'],bg:'market',y:'Khung trùm: dầu loang trước hố cấm cất cánh sớm.'}]},
+ {t:'Thánh Gióng',an:'Sức mạnh thật lớn lên từ cơm của cả làng: một mình ProGamer lướt giỏi đến đâu cũng phải canh nhịp với đất trời.',k:'Truyền thuyết Việt Nam',pal:['#e8f0d8','#f7faef','#55482e','#b8860b'],nhac:'Trống trận, chiêng, sáo; nhịp hành quân rồi bùng nổ orchestral rock khi Gióng vươn vai',
+  y:'Lớn nhanh như thổi: mỗi khung một bước Gióng lớn lên ra trận.',
+  f:[{n:'Làng Phù Đổng',p:[10],nat:['bua',6,'Chày giã gạo',1.6],bg:'village',y:'Chày giã gạo theo nhịp: canh nhịp mà đặt bẫy.'},
+     {n:'Bảy nong cơm',p:[8,15],nat:['khoi',12,'Nong cơm treo'],bg:'village',y:'Nong cơm treo chặn cú nhảy cao giữa hai hố.'},
+     {n:'Ngựa sắt phun lửa',p:[13],nat:['may',8,'Lửa ngựa sắt'],bg:'battle',y:'Lửa ngựa sắt đốt ai đi bộ bên dưới: hắn chạy vọt hoặc nhảy, chỗ đáp lộ ra.'},
+     {n:'Bụi tre ngà',p:[9,16],nat:['bua',12,'Tre ngà quật',1.6],bg:'bamboo',y:'Tre ngà quật theo nhịp giữa hai hố: hắn phải canh nhịp, đứng chờ ở chỗ bạn đoán được.'},
+     {n:'Bay về trời',p:[7,8,15,16],nat:['loxo',11,'Gió cuốn lên trời'],bg:'mountain',y:'Khung trùm: gió hất ngược giữa hai hố rộng.'}]},
+ {t:'Mị Châu Trọng Thủy',an:'Tin nhầm người là mất cả thành: lông ngỗng dẫn đường cũng là dấu vết dẫn kẻ thù tới.',k:'Truyền thuyết Việt Nam',pal:['#f0e6f6','#fbf7fd','#4f4033','#8e44ad'],nhac:'Đàn nguyệt và đàn tỳ bà buồn, sáo dọc, nhịp chậm; đoạn cuối có tiếng sóng biển',
+  y:'Phản bội: lông ngỗng dẫn đường kẻ thù tới đúng chỗ.',
+  f:[{n:'Thành Cổ Loa',p:[11],nat:['trannha',8,'Cổng thành'],bg:'palace',y:'Cổng thành sập khi nhảy dưới: đi bộ qua cổng rồi mới nhảy.'},
+     {n:'Nỏ thần',p:[9,15],nat:['da',12,'Mũi tên nỏ thần'],bg:'palace',y:'Mũi tên rơi giữa hai hố: hắn đứng chờ ở chỗ đoán được.'},
+     {n:'Lông ngỗng dẫn đường',p:[13],nat:['xu',7,'Lông ngỗng trắng'],bg:'forest',y:'Lông ngỗng dụ hắn nhảy theo: bẫy chờ ở chỗ đáp.'},
+     {n:'Đường chạy trốn',p:[8,16],nat:['lag',12,'Cỏ dại quấn chân'],bg:'forest',y:'Cỏ quấn chân giữa khung ép hắn nhảy qua.'},
+     {n:'Bờ biển, rùa vàng',p:[10,11,17],nat:['bang',14,'Cát ướt'],bg:'sea',y:'Khung trùm: cát ướt trơn trước hố cuối.'}]},
+ {t:'Alice ở xứ sở thần tiên',an:'Ở thế giới ngược đời, cái gì trông như hố có khi là đất, cái gì trông như đất có khi là hố: đừng tin mắt mình.',k:'Truyện Anh',pal:['#e6e9ff','#f7f8ff','#5b4b6b','#6c5ce7'],nhac:'Hộp nhạc, celesta, kèn bassoon lém lỉnh, nhịp waltz lệch phách',
+  y:'Ảo giác: thứ trông như hố lại là đất, thứ trông như đất lại là bẫy.',
+  f:[{n:'Hang thỏ',p:[10],nat:['moi',6,'Hang thỏ giả'],bg:'garden',y:'Hang thỏ giả ở đầu khung: hắn nhảy qua cái không có, đáp vào chỗ bạn muốn.'},
+     {n:'Thuốc thu nhỏ',p:[8,15],nat:['khoi',12,'Chai thuốc lơ lửng'],bg:'house',y:'Chai thuốc lơ lửng chặn cú nhảy cao.'},
+     {n:'Tiệc trà điên',p:[13],nat:['bua',8,'Ấm trà gõ bàn',1.6],bg:'garden',y:'Ấm trà gõ theo nhịp: canh nhịp mà đặt bẫy.'},
+     {n:'Mèo Cheshire',p:[9,16],nat:['moi',13,'Nụ cười tàng hình'],bg:'forest',y:'Hố giả ngay sau hố thật: hắn nhảy xa hơn cần thiết.'},
+     {n:'Vườn Nữ hoàng Cơ',p:[5,6,17],nat:['co',12,'Quân bài lính gác'],bg:'palace',y:'Khung trùm: lính gác chặn giữa hai hố.'}]},
+ {t:'Lâu đài ma',an:'Ngôi nhà nhớ hết những người đã chết trong nó: bẫy ở đây là ký ức của những lần thua trước.',k:'Truyện tự sáng tác',pal:['#d9d4e6','#efeaf6','#3b3346','#5e3a87'],nhac:'Đàn organ nhà thờ, đàn harpsichord, dàn dây tremolo, giọng hợp xướng ma mị',
+  y:'Hồn ma: những thứ chuyển động một mình và dẫn đường sai.',
+  f:[{n:'Cổng sắt',p:[11],nat:['trannha',8,'Song sắt rơi'],bg:'castle',y:'Song sắt rơi khi nhảy dưới: đi bộ qua cổng.'},
+     {n:'Hành lang tranh',p:[9,16],nat:['xu',6,'Bóng ma trong tranh'],bg:'castle',y:'Bóng ma dụ hắn nhảy theo: bẫy chờ ở chỗ đáp.'},
+     {n:'Phòng khiêu vũ ma',p:[13],nat:['lag',9,'Tay ma kéo chân'],bg:'castle',y:'Tay ma ép hắn nhảy qua trước hố.'},
+     {n:'Thư viện',p:[8,15],nat:['da',12,'Sách rơi'],bg:'library',y:'Sách rơi giữa hai hố: chỗ đứng chờ là chỗ đặt bẫy.'},
+     {n:'Tháp chuông',p:[10,11,17],nat:['bua',14,'Quả chuông',1.6],bg:'tower',y:'Khung trùm: quả chuông gõ theo nhịp sau hố rộng.'}]},
+ {t:'Tây Du Ký',an:'Mỗi kiếp nạn là một bài học: ProGamer càng nhiều phép biến hóa thì càng cần tỉnh táo.',k:'Tiểu thuyết cổ Trung Hoa',pal:['#ffe9d6','#fff8f0','#6d4c32','#e67e22'],nhac:'Đàn nhị, đàn tranh, kèn suona, trống chiêng kinh kịch, nhịp nhanh dần',
+  y:'Phép biến hóa: cân đẩu vân, lửa, tơ nhện.',
+  f:[{n:'Núi Hoa Quả',p:[10],nat:['loxo',6,'Cành đào đàn hồi'],bg:'mountain',y:'Cành đào hất ngược ở đầu khung: hắn nhảy qua, chỗ đáp lộ ra.'},
+     {n:'Hỏa Diệm Sơn',p:[8,15],nat:['may',12,'Núi lửa phun'],bg:'volcano',y:'Núi lửa đốt ai đi bộ bên dưới giữa hai hố.'},
+     {n:'Động Bàn Tơ',p:[13],nat:['lag',8,'Tơ nhện'],bg:'cave',y:'Tơ nhện ép hắn nhảy qua.'},
+     {n:'Cân đẩu vân',p:[9,10,17],nat:['toc',13,'Mây cân đẩu'],bg:'cloud',y:'Mây cân đẩu đưa người lên trước 4 ô: hắn tránh nó, bạn dùng cổng của mình.'},
+     {n:'Sông Thông Thiên',p:[7,8,15,16],nat:['bang',11,'Băng sông'],bg:'snow',y:'Khung trùm: băng giữa hai hố rộng.'}]},
+ {t:'Giấc mơ ngược',an:'Ngủ quên trong chiến thắng thì tỉnh dậy trong ác mộng: thời gian, trọng lực, cánh cửa đều quay lưng với kẻ kiêu ngạo.',k:'Truyện tự sáng tác',pal:['#e0f7fa','#f6fdfe','#455a64','#00acc1'],nhac:'Synth mơ màng, piano ngược, nhịp lofi hip-hop, tiếng đồng hồ tích tắc',
+  y:'Thế giới lộn ngược: trọng lực, cửa và đồng hồ đều không đáng tin.',
+  f:[{n:'Phòng ngủ',p:[11],nat:['trannha',8,'Trần phòng ngủ'],bg:'house',y:'Trần sập khi nhảy dưới: đi bộ qua.'},
+     {n:'Cầu thang vô tận',p:[9,16],nat:['toc',4,'Cánh cửa dịch chuyển'],bg:'dream',y:'Cánh cửa đưa người lên trước 4 ô: hắn né cửa.'},
+     {n:'Thành phố lộn ngược',p:[13],nat:['daotl',7,'Đường phố lộn ngược'],bg:'city',y:'Đường lộn ngược hất người lên trời: hắn nhảy qua, dạy luôn bẫy đảo trọng lực vừa mở.'},
+     {n:'Đồng hồ tan chảy',p:[8,15],nat:['lun',11,'Đồng hồ chảy'],bg:'dream',y:'Đồng hồ chảy giữa hai hố: cấm dừng chân.'},
+     {n:'Tỉnh giấc',p:[10,11,17],nat:['da',14,'Chuông báo thức'],bg:'house',y:'Khung trùm: chuông rơi sau hố rộng.'}]},
+ {t:'Tháp Rồng',an:'Phó bản cuối là tấm gương: mọi bẫy bạn từng đặt đều quay lại thử chính bạn.',k:'Truyện tự sáng tác: phó bản cuối của game ProGamer đang livestream',pal:['#ffd9cc','#fff3ee','#4a2c2a','#c0392b'],nhac:'Orchestral rock: trống dồn, guitar điện, dàn kèn đồng, hợp xướng; đoạn cao trào đổi nhịp',
+  y:'Phó bản cuối: mọi luật lạ cùng lúc, hạ một ProGamer đủ mọi buff.',
+  f:[{n:'Cổng tháp',p:[11],nat:['toc',6,'Cổng phép'],bg:'tower',y:'Cổng phép ở đầu khung: ôn lại dịch chuyển.'},
+     {n:'Phòng trọng lực',p:[9,16],nat:['daotl',12,'Vòng phép'],bg:'tower',y:'Vòng phép đảo trọng lực giữa hai hố.'},
+     {n:'Thư viện bóng ma',p:[12,13],nat:['xu',7,'Bóng ma người chơi cũ'],bg:'library',y:'Bóng ma dụ hắn nhảy trước hố rộng: bẫy chờ ở chỗ đáp.'},
+     {n:'Cầu treo trên vực',p:[7,8,15,16],nat:['sap',11,'Ván cầu mục'],bg:'mountain',y:'Ván cầu mục giữa hai vực: mặt cầu ít chỗ đứng.'},
+     {n:'Hang rồng',p:[10,17,18],nat:['may',13,'Đầu rồng'],bg:'dragon',y:'Khung trùm cuối game: đầu rồng phun lửa giữa hai hố.'}]},
+];
+// Lộ trình: màn 1 có 5 bẫy cơ bản, mỗi màn mở thêm 1 bẫy (mua ở cửa hàng sau màn trước)
+// ===== 75 BẪY TỰ NHIÊN: mỗi khung một bẫy riêng (tên, hình, vị trí, nhịp, cơ chế) =====
+// k = cơ chế: beam (cột chết người bật/tắt theo nhịp), pend (con lắc quét), hot (đất nóng theo nhịp), spikeP (gai mọc theo nhịp),
+//   boulder (vật lăn ngược theo nhịp), proj (vật bay ngang ngang đầu theo nhịp), flood (nước dâng: đất thành hố theo nhịp),
+//   wind (gió đẩy lùi), belt (băng chuyền đẩy tới), rot (ván mục: đứng lâu là sập), hoặc mã bẫy có sẵn (lag, moi, khoi, da, bua...).
+// c = cột, w = số ô, on/off = giây bật/tắt, ph = lệch nhịp, e = hình (biểu tượng sticker), n = tên trong truyện, y = ý đồ thiết kế.
+const NAT75=[
+ [null,
+  {k:"gai",c:14,n:"Mầm đậu nhọn",e:"🌱",y:"Mầm đậu chiếm chỗ đáp quen thuộc: hắn phải cất cánh sớm, đoán đúng chỗ đáp là bí quyết."},
+  {k:"beam",c:11,on:0.7,off:1.6,n:"Tia sét trên mây",e:"⚡",y:"Tia sét bật tắt theo nhịp: hắn đứng chờ trước cột sét, chỗ đứng chờ là chỗ đặt bẫy."},
+  {k:"pend",c:7,amp:1,per:2.4,n:"Ngón tay khổng lồ gõ bàn",e:"👆",y:"Ngón tay quét qua lại: hắn canh lúc ngón tay ở xa mới đi, bạn đặt bẫy ngay sau đó."},
+  {k:"boulder",b:11,e2:15,per:3,spd:170,n:"Hạt đậu khổng lồ lăn",e:"🫘",y:"Khung trùm: hạt đậu lăn ngược về phía hắn sau hố rộng, phải canh nhịp mà nhảy."}],
+ [{k:"lag",c:7,n:"Rễ đa trói chân",e:"🌳",y:"Rễ đa ép hắn nhảy qua: cú nhảy bị ép có chỗ đáp đoán trước."},
+  {k:"moi",c:7,n:"Cửa miếu giả",e:"⛩️",y:"Cửa miếu trông như hố: hắn nhảy qua hố giả, đáp đúng chỗ bạn chờ."},
+  {k:"proj",b:4,e2:7,per:2.6,spd:220,n:"Lửa chằn tinh phun ngang",e:"👹",y:"Lửa bay ngang ngang đầu: hắn chờ lửa bay qua, chỗ chờ là chỗ đặt bẫy."},
+  {k:"da",c:11,n:"Thạch nhũ hang đại bàng",e:"🦅",y:"Thạch nhũ buộc hắn đứng chờ cách 2 ô."},
+  {k:"flood",c:16,w:1,on:1.2,off:1.8,n:"Sóng thủy cung",e:"🌊",y:"Khung trùm: sóng dâng làm hố rộng thêm theo nhịp, hắn phải chờ nước rút."}],
+ [{k:"bua",c:7,auto:1.6,n:"Trống đồng",e:"🥁",y:"Trống đồng gõ theo nhịp: canh nhịp mà đặt bẫy."},
+  {k:"boulder",b:4,e2:7,per:2.8,spd:150,n:"Voi chín ngà húc đá",e:"🐘",y:"Đá lăn ngược ở đầu khung: hắn chờ đá lăn qua."},
+  {k:"lag",c:8,n:"Gà chín cựa quặp chân",e:"🐓",y:"Gà quặp chân ép hắn nhảy qua."},
+  {k:"flood",c:12,w:1,on:1.4,off:1.6,n:"Nước dâng",e:"🌊",y:"Nước dâng giữa hai hố rộng: chỉ qua được lúc nước rút."},
+  {k:"loxo",c:13,n:"Núi bật lên",e:"⛰️",y:"Khung trùm: núi bật hất người về sau."}],
+ [{k:"da",c:6,n:"Khế chín rụng",e:"⭐",y:"Khế rụng ở đầu khung: hắn đứng chờ, đặt bẫy ở chỗ hắn đứng."},
+  {k:"wind",c:11,w:3,n:"Gió cánh chim thần",e:"🪶",y:"Gió cánh chim đẩy lùi: hắn đi chậm lại giữa hai hố, bẫy theo nhịp dễ trúng hơn."},
+  {k:"beam",c:11,on:0.6,off:1.8,n:"Cột nước biển phun",e:"⛲",y:"Cột nước phun theo nhịp giữa biển: chỉ còn ít chỗ đáp an toàn."},
+  {k:"xu",c:8,n:"Vàng bạc châu báu",e:"💰",y:"Châu báu dụ hắn nhảy lấy: đặt bẫy ẩn ở chỗ đáp (cách 2 ô)."},
+  {k:"rot",c:12,n:"Túi ba gang rách",e:"👝",y:"Khung trùm: túi rách giữa khung, đứng lâu là thủng thành hố."}],
+ [{k:"rot",c:13,n:"Sàn nhà rơm",e:"🌾",y:"Sàn rơm đứng lâu là sập: hắn không được dừng ở đó."},
+  {k:"trannha",c:12,n:"Mái gỗ mục",e:"🪵",y:"Mái gỗ sập khi nhảy dưới: đoạn giữa phải đi bộ."},
+  {k:"wind",c:6,w:3,n:"Hơi thổi của sói",e:"🐺",y:"Sói thổi đẩy lùi ở đầu khung: hắn tới hố chậm hơn."},
+  {k:"khoi",c:12,n:"Viên gạch lơ lửng",e:"🧱",y:"Gạch lơ lửng chặn cú nhảy cao giữa hai hố."},
+  {k:"hot",c:12,w:2,on:1,off:1.6,n:"Lửa dưới nồi nước sôi",e:"🍲",y:"Khung trùm: đất nóng theo nhịp, hắn phải canh lúc lửa tắt."}],
+ [{k:"co",c:15,n:"Biển chỉ đường giả",e:"🪧",y:"Biển giả chặn cuối khung: hắn phải nhảy qua."},
+  {k:"spikeP",c:13,w:1,on:0.7,off:1.7,n:"Bụi gai mọc",e:"🌿",y:"Bụi gai mọc theo nhịp giữa hai hố: hắn canh nhịp."},
+  {k:"xu",c:8,n:"Bông hoa đẹp",e:"🌷",y:"Bông hoa dụ hắn nhảy hái: bẫy chờ ở chỗ đáp."},
+  {k:"moi",c:11,n:"Cửa giả nhà bà",e:"🚪",y:"Cửa giả trông như hố: hắn nhảy qua cái không có."},
+  {k:"pend",c:15,amp:1,per:2.2,n:"Cái đuôi sói quét",e:"🦊",y:"Khung trùm: đuôi sói quét sau hố rộng."}],
+ [{k:"lun",c:6,n:"Bùn ao",e:"🪷",y:"Bùn ao ở đầu khung: cấm dừng chân."},
+  {k:"belt",c:11,w:3,n:"Dòng nước giếng",e:"🐟",y:"Dòng nước đẩy tới giữa hai hố: cất cánh trên đó là bay quá đà, hắn phải đi hết dòng mới nhảy."},
+  {k:"xu",c:8,n:"Chiếc hài thêu",e:"👠",y:"Chiếc hài dụ hắn nhảy nhặt: bẫy ẩn ở chỗ đáp."},
+  {k:"proj",b:4,e2:7,per:2.4,spd:200,n:"Chim vàng anh bay ngang",e:"🐦",y:"Chim bay ngang ngay đầu khung: hắn đứng chờ chim bay qua, chỗ đứng chờ là chỗ đặt bẫy."},
+  {k:"da",c:11,n:"Quả thị rơi",e:"🍑",y:"Khung trùm: quả thị rơi giữa hai hố."}],
+ [{k:"lun",c:7,n:"Cát lún sa mạc",e:"🏜️",y:"Cát lún ở đầu khung: chỗ dừng duy nhất là chỗ bạn chờ."},
+  {k:"trannha",c:13,n:"Cửa đá Vừng ơi",e:"🪨",y:"Cửa đá sập khi nhảy dưới: đoạn giữa phải đi bộ."},
+  {k:"xu",c:8,n:"Đồng tiền vàng",e:"🪙",y:"Đồng tiền dụ hắn nhảy: bẫy ẩn ở chỗ đáp."},
+  {k:"spikeP",c:12,w:2,on:0.8,off:1.6,n:"Kiếm bốn mươi tên cướp",e:"🗡️",y:"Kiếm đâm lên theo nhịp từ chum: hắn canh nhịp giữa hai hố."},
+  {k:"belt",c:6,w:3,n:"Thảm bay chở hàng",e:"🧞",y:"Khung trùm: thảm bay đẩy tới trước hố rộng, cấm cất cánh trên thảm nên hắn phải đi hết thảm rồi mới nhảy."}],
+ [{k:"bua",c:6,auto:1.6,n:"Chày giã gạo",e:"🍚",y:"Chày giã gạo theo nhịp: canh nhịp mà đặt bẫy."},
+  {k:"khoi",c:12,n:"Nong cơm treo",e:"🍙",y:"Nong cơm treo chặn cú nhảy cao giữa hai hố."},
+  {k:"beam",c:8,on:0.8,off:1.5,n:"Lửa ngựa sắt",e:"🐎",y:"Lửa ngựa sắt phun theo nhịp: hắn chờ lửa tắt."},
+  {k:"pend",c:13,amp:1,per:2,n:"Tre ngà quật",e:"🎋",y:"Tre ngà quật qua lại giữa hai hố: canh nhịp."},
+  {k:"wind",c:11,w:3,n:"Gió cuốn lên trời",e:"🌪️",y:"Khung trùm: gió đẩy lùi giữa hai hố rộng."}],
+ [{k:"trannha",c:8,n:"Cổng thành Cổ Loa",e:"🏯",y:"Cổng thành sập khi nhảy dưới: đi bộ qua cổng."},
+  {k:"proj",b:4,e2:7,per:2.2,spd:260,n:"Mũi tên nỏ thần",e:"🏹",y:"Mũi tên bay ngang ở đầu khung: hắn đứng chờ tên bay qua, bạn đặt bẫy ngay chỗ hắn đứng."},
+  {k:"xu",c:7,n:"Lông ngỗng dẫn đường",e:"🪽",y:"Lông ngỗng dụ hắn nhảy theo: bẫy chờ ở chỗ đáp."},
+  {k:"rot",c:12,n:"Cầu tre đường chạy trốn",e:"🌉",y:"Cầu tre mục giữa khung: không được dừng chân."},
+  {k:"flood",c:15,w:1,on:1.3,off:1.7,n:"Sóng biển rùa vàng",e:"🐢",y:"Khung trùm: sóng làm hố rộng thêm theo nhịp."}],
+ [{k:"moi",c:6,n:"Hang thỏ giả",e:"🐇",y:"Hang thỏ giả ở đầu khung: hắn nhảy qua cái không có."},
+  {k:"khoi",c:12,n:"Chai thuốc lơ lửng",e:"🧪",y:"Chai thuốc lơ lửng chặn cú nhảy cao."},
+  {k:"pend",c:8,amp:1,per:2,n:"Ấm trà đung đưa",e:"🫖",y:"Ấm trà đung đưa: canh nhịp mà đặt bẫy."},
+  {k:"moi",c:13,n:"Nụ cười mèo Cheshire",e:"😸",y:"Hố giả ngay sau hố thật: hắn nhảy xa hơn cần thiết."},
+  {k:"boulder",b:10,e2:15,per:2.8,spd:180,n:"Quả cầu cờ vua lăn",e:"♟️",y:"Khung trùm: quân cờ lăn ngược giữa hai hố."}],
+ [{k:"trannha",c:8,n:"Song sắt rơi",e:"⛓️",y:"Song sắt rơi khi nhảy dưới: đi bộ qua cổng."},
+  {k:"xu",c:6,n:"Bóng ma trong tranh",e:"🖼️",y:"Bóng ma dụ hắn nhảy theo: bẫy chờ ở chỗ đáp."},
+  {k:"proj",b:4,e2:11,per:2.4,spd:200,n:"Hồn ma bay ngang",e:"👻",y:"Hồn ma bay ngang trong phòng khiêu vũ: chờ ma bay qua."},
+  {k:"beam",c:12,on:0.7,off:1.6,n:"Ánh nến ma",e:"🕯️",y:"Ánh nến ma bật tắt giữa hai hố."},
+  {k:"pend",c:15,amp:1,per:2.4,n:"Quả chuông tháp",e:"🔔",y:"Khung trùm: quả chuông đung đưa sau hố rộng."}],
+ [{k:"loxo",c:6,n:"Cành đào đàn hồi",e:"🍑",y:"Cành đào hất ngược ở đầu khung."},
+  {k:"hot",c:12,w:2,on:0.9,off:1.6,n:"Hỏa Diệm Sơn",e:"🌋",y:"Đất nóng theo nhịp giữa hai hố."},
+  {k:"lag",c:8,n:"Tơ nhện Bàn Tơ",e:"🕸️",y:"Tơ nhện ép hắn nhảy qua."},
+  {k:"toc",c:13,n:"Mây cân đẩu",e:"☁️",y:"Mây cân đẩu đưa người lên trước 4 ô: hắn tránh nó."},
+  {k:"spikeP",c:12,w:2,on:0.8,off:1.6,n:"Băng nhọn sông Thông Thiên",e:"🧊",y:"Khung trùm: băng nhọn mọc theo nhịp giữa hai hố rộng."}],
+ [{k:"pend",c:8,amp:1,per:2.2,n:"Con lắc đồng hồ",e:"🕰️",y:"Con lắc quét trong phòng ngủ: canh nhịp."},
+  {k:"toc",c:4,n:"Cánh cửa dịch chuyển",e:"🚪",y:"Cánh cửa đưa người lên trước 4 ô: hắn né cửa."},
+  {k:"daotl",c:7,n:"Đường phố lộn ngược",e:"🏙️",y:"Đường lộn ngược hất người lên trời: hắn nhảy qua."},
+  {k:"rot",c:11,n:"Đồng hồ tan chảy",e:"⏳",y:"Đồng hồ chảy giữa hai hố: không được dừng chân."},
+  {k:"beam",c:15,on:0.6,off:1.4,n:"Chuông báo thức reo",e:"⏰",y:"Khung trùm: tiếng chuông bật tắt sau hố rộng."}],
+ [{k:"toc",c:6,n:"Cổng phép",e:"🌀",y:"Cổng phép ở đầu khung: ôn lại dịch chuyển."},
+  {k:"daotl",c:12,n:"Vòng phép trọng lực",e:"🔮",y:"Vòng phép đảo trọng lực giữa hai hố."},
+  {k:"xu",c:7,n:"Bóng ma người chơi cũ",e:"💀",y:"Bóng ma dụ hắn nhảy trước hố rộng."},
+  {k:"rot",c:11,n:"Ván cầu treo mục",e:"🪢",y:"Ván cầu mục giữa hai vực: không được dừng chân."},
+  {k:"beam",c:14,on:0.8,off:1.4,n:"Hơi thở rồng",e:"🐉",y:"Khung trùm cuối game: rồng thở lửa theo nhịp giữa hai hố."}]
+];
+
+STORIES.forEach((st,i)=>st.f.forEach((f,j)=>{const N=NAT75[i]&&NAT75[i][j];f.nat=N||null;if(N)f.y=N.y;}));
+const BASE_TRAPS=['gai','sap','bua','da','co'];
+const UNLOCK_AT=[null,'khoi','loxo','duoi','bang','trannha','lun','sap2','may','lag','moi','xu','toc','daotl',null];
+// Buff của ProGamer theo màn (buff nâng cấp thay buff cũ)
+const BUFF_AT=[['dash'],['dash','eagle'],['dash','eagle','shield'],['dash','eagle','shield','careful'],['dash','eagle','shield','careful','bait'],
+ ['dash','eagle','shield','careful','bait','double'],['dash','eagle','phoenix','careful','bait','double'],['dash','eagle','phoenix','careful','bait','double','fly'],
+ ['dash','eye','phoenix','careful','bait','double','fly'],['dash','eye','phoenix','careful','clone','double','fly'],['dash','eye','phoenix','careful','clone','double','fly','rewind'],
+ ['blink','eye','phoenix','careful','clone','double','fly','rewind'],['blink','eye','phoenix','careful','clone','double','fly','rewind'],
+ ['blink','eye','phoenix','careful','clone','double','fly','rewind'],['blink','eye','phoenix','careful','clone','double','fly','rewind']];
+const LIVES_AT=[3,3,3,4,4,4,4,5,5,5,5,6,6,6,6];
+const BAITS_AT=[0,0,0,0,1,1,2,2,2,3,3,3,3,3,3];
+const UPGRADE_OF={eye:'eagle',phoenix:'shield',clone:'bait',blink:'dash'};
+const NF=5;
+const LEVELS=STORIES.map((st,i)=>{const show=BUFF_AT[i];const buffs=[...show];for(const b of show)if(UPGRADE_OF[b])buffs.push(UPGRADE_OF[b]);
+  return {lives:LIVES_AT[i],baits:BAITS_AT[i],buffs,show,story:st,screens:st.f.map(f=>({pits:f.p,nat:f.nat,name:f.n,bg:f.bg,y:f.y}))};});
+
+const buffNames=L=>L.show.map(b=>BUFFS[b].name).join(' + ');
+const newBuff=L=>BUFFS[L.show[L.show.length-1]];
+const newBuffs=(L,P)=>L.show.filter(b=>!(P&&P.show.includes(b))).map(b=>BUFFS[b]);
+const SKILLS={
+  nhe:{name:'Chân Nhẹ',kind:'Bị động',cost:20,desc:'Sàn sập chậm hơn: 0,6 giây mới sập, đủ để chạy qua.'},
+  day:{name:'Da Dày',kind:'Bị động',cost:30,desc:'Mỗi khung hình chịu được 1 lần dính gai hoặc gai bật.'},
+  luot:{name:'Lướt',kind:'Chủ động · phím Shift',cost:20,desc:'Lao nhanh một đoạn ngắn, kể cả trên không. Hồi 1,5 giây.'},
+  soi:{name:'Soi Bẫy',kind:'Chủ động · phím E',cost:20,desc:'Hiện mọi bẫy ẩn trong 2 giây. Hồi 8 giây.'},
+};
+const LINES={
+  start:['ez màn này, chat xem tôi speedrun nè 😎','map của newbie à? 5 phút xong 😏','chat đặt cược đi, tôi không chết đâu'],
+  resume:['lần này nghiêm túc nhé chat','vừa rồi là lag thôi 😤','được rồi, giờ mới chơi thật'],
+  spike:['gai lộ thiên vậy mà cũng đặt 🤣','thấy hết rồi nha','bẫy gì mà như đặt cho mèo'],
+  probe:['dò cái đã, tôi đâu có ngu…','hmm… chỗ này đáng ngờ 🤔','gõ gõ… ổn chưa ta'],
+  sprint:['đá à? nhanh hơn đá nhé 🏃','chạy lẹ qua!'],
+  dbl:['NHẢY ĐÔI! 🕊️','bay nè chat!'],
+  die:['CÁI GÌ VẬY TRỜI?!','lag! lag mà! 😡','chat đừng cười!!','không tính! không tính!','ai đặt cái này vậy?!'],
+  clear:['GG EZ. Về học làm map lại đi 😏','qua rồi! map gì dễ ợt'],
+  laugh:['HAHAHA gậy ông đập lưng ông 🤣','bẫy của mày mà mày cũng dính?','chat ơi clip lại đi!!'],
+  revenge:['quà của tôi đó 🎁','bất ngờ chưa? 😈'],
+  pass:['may thôi…','hên thôi nha 😒','né được à… hừ'],
+  taunt:['lại {x} à? tao nhớ rồi nha 😏','chiêu cũ rồi em ơi, đổi bài đi','dính 1 lần là bài học, dính 2 lần là ngu 🤓','{x} hả? xem tao né nè chat','học rồi nhé, newbie 😎','ủa {x} nữa? hết ý tưởng rồi à 🥱'],
+  trolled:['CÁI ĐÓ MÀ CŨNG LÀ BẪY Á?!','ai làm map kiểu này vậy trời 😭','chat ơi tôi bị lừa!!','đồ troll! ĐỒ TROLL!'],
+};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+// ===== TRẠNG THÁI =====
+let S,uid=1;
+const cv=document.getElementById('c');let ctx=cv.getContext('2d');
+const ovEl=document.getElementById('ov'),panelEl=document.getElementById('panel');
+
+function newGame(){
+  S={level:0,troll:0,skillPts:0,unlocked:new Set(BASE_TRAPS),skills:new Set(),perks:new Set(),traps:[],
+     sel:'gai',view:0,screen:0,phase:'place',lives:3,memory:new Set(),botStart:0,levelTroll:0,
+     actor:null,speech:{t:0,txt:'',mood:'happy'},pops:[],flash:null,soiT:0,soiCd:0,dashT:0,dashCd:0,
+     dayCharge:1,flipT:0,dieT:0,afterDie:null,keys:{},hover:-1,kills:0,deaths:0,hintQ:[],chatT:3,banner:null,revenge:[]};
+  loadSave();startLevel();
+}
+function startLevel(){
+  S.traps=mkFrames();S.revenge=[];S.rewindUsed=false;S.lives=lv().lives;S.shieldUsed=false;S.memory=new Set();S.botStart=0;S.view=0;S.screen=0;S.phase='place';S.locked=new Set();
+  S.levelTroll=S.troll;S.actor=null;deskTheme();if(typeof musicPlay==='function')musicPlay(S.level);
+  say(pick(LINES.start),'happy',4);refreshPanel();
+  if(!window.__autoRun)overlay(`<h2>Màn ${S.level+1}: ${lv().story.t}</h2><p><small>${lv().story.k}</small></p><p class="an">💭 ${lv().story.an}</p><p>${lv().story.y||''}</p><div class="row"><button class="big" data-act="closeOv">Vào đặt bẫy</button></div>`);
+  setTimeout(()=>{chat(`màn ${S.level+1} rồi, ProGamer có ${lv().buffs.length} buff`);hintPhaseA();},400);
+}
+const lv=()=>LEVELS[S.level];
+function deskTheme(){const d=document.getElementById('desk');if(!d||!d.style||!d.style.setProperty)return;const p=lv().story.pal;
+  const mix=(a,b,k)=>{const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16);const ch=sh=>Math.round(((A>>sh)&255)*(1-k)+((B>>sh)&255)*k);return '#'+((1<<24)|(ch(16)<<16)|(ch(8)<<8)|ch(0)).toString(16).slice(1);};
+  const w=mix('#b4875a',p[3],0.22);d.style.setProperty('--deskA',w);d.style.setProperty('--deskB',shadeHex(w,-0.18));}
+function shadeHex(hex,k){const n=parseInt(hex.slice(1),16);const f=v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)));return 'rgb('+f(n>>16)+','+f((n>>8)&255)+','+f(n&255)+')';}
+function natTraps(s){const N=lv().screens[s].nat;if(!N)return [];let t;
+  if(NATK[N.k]){const seg=N.k==='boulder'||N.k==='proj';t={id:uid++,type:N.k,col:seg?N.b:N.c,w:seg?N.e2-N.b+1:(N.w||1),s,layer:TRAPS[N.k].layer,revenge:false,revealed:false,awarded:false,seen:true,tOn:N.on||1,tOff:N.off||1.5,ph:N.ph||0,per:N.per||2.4,spd:N.spd||180};}
+  else t=mkTrap(N.k,N.c,s);
+  t.natural=true;t.skin=N.n;t.emoji=N.e||'';t.auto=N.auto||0;resetTrap(t);return [t];}
+// ===== BẪY TỰ NHIÊN THEO NHỊP: hộp sát thương tại thời điểm tm (đồng hồ riêng của bẫy) =====
+function natBlock(s,c,w){return S.traps[s].some(t=>t.natural&&NATK[t.type]&&t.col<c+w&&c<t.col+t.w);}
+function pendK(t,tm){const ph=((tm+t.ph)%t.per+t.per)%t.per;return Math.abs(Math.cos(2*Math.PI*ph/t.per));}   // 1 = lưỡi ở đáy
+function hazBox(t,tm){const x0=t.col*T,x1=(t.col+t.w)*T;
+  if(t.type==='beam'||t.type==='hot'||t.type==='spikeP'||t.type==='flood'){const P=t.tOn+t.tOff,ph=((tm+t.ph)%P+P)%P;if(ph>=t.tOn)return null;
+    if(t.type==='beam')return [x0+8,40,x1-8,GY];if(t.type==='spikeP')return [x0+4,GY-24,x1-4,GY];return [x0+2,GY-22,x1-2,GY];}
+  if(t.type==='pend')return pendK(t,tm)<0.72?null:[x0+4,GY-46,x1-4,GY-2];
+  if(t.type==='boulder'||t.type==='proj'){const ph=((tm+t.ph)%t.per+t.per)%t.per,r=t.type==='boulder'?18:13,run=(x1-x0-2*r)/t.spd;if(ph>run)return null;const cx=x1-r-ph*t.spd;
+    return t.type==='boulder'?[cx-r,GY-2*r,cx+r,GY]:[cx-r,GY-44,cx+r,GY-22];}
+  return null;}
+const natWarn=t=>TIMED.includes(t.type)&&!hazBox(t,t.clk||0)&&!!hazBox(t,(t.clk||0)+0.45);
+// ProGamer canh nhịp: chỉ bước vào vùng khi chạy vọt qua hết mà không trúng
+function natGate(a,s){if(!a.ground||a.onBlock)return null;
+  for(const t of S.traps[s]){if(!t.natural||!TIMED.includes(t.type))continue;
+    const zx0=t.col*T,zx1=(t.col+t.w)*T,front=a.x+9;
+    if(zx0-front>48||a.x-9>=zx1)continue;
+    if(front>zx0+2&&a.gateGo===t.id)continue;
+    const v=SPD*1.9,tEnd=(zx1+14-(a.x-9))/v;let hit=false;
+    for(let k=0;k<=tEnd&&!hit;k+=0.015){const x=a.x+v*k,b=hazBox(t,(t.clk||0)+k);if(b&&x+12>b[0]&&x-12<b[2]&&GY>b[1]&&GY-47<b[3])hit=true;}
+    if(hit&&front<=zx0+2)return 'wait';
+    a.mul=1.9;a.mulT=tEnd+0.05;a.sprintMay=true;a.gateGo=t.id;a.vx=SPD*a.mul;return 'go';}
+  return null;}
+function mkFrames(){return [...Array(NF).keys()].map(s=>natTraps(s));}
+const userTraps=s=>S.traps[s].filter(t=>!t.natural);
+// bẫy tự nhiên dạy ProGamer loại bẫy đó trong khung này (trừ bẫy mồi: vẫn lừa được hắn)
+const natKnown=(s,k)=>k!=='xu'&&k!=='moi'&&!!(S.traps[s]&&S.traps[s].some(t=>t.natural&&t.type===k));
+const memK=(s,k)=>S.memory.has(k)||natKnown(s,k);
+const pitsOf=s=>lv().screens[s].pits;
+function mkTrap(type,col,s,revenge){
+  const d=TRAPS[type];const t={id:uid++,type,col,s,layer:d.layer,w:d.w,revenge:!!revenge,revealed:false,awarded:false,seen:false};
+  resetTrap(t);return t;
+}
+function resetTrap(t){t.popped=false;t.popT=0;t.trig=false;t.fallY=60;t.landT=0;t.used=false;t.colT=-1;t.collapsed=false;t.off=0;t.slabY=56;t.shown=false;t.chargeT=0;t.zap=0;t.cool=0;t.fx=false;t.cracked=false;t.upT=0;t.stand=0;t.sink=0;t.taken=false;t.tdrop=false;t.dropT=0;t.dropY=GY-200;t.downT=0;t.clk=0;if(t.moved){t.col-=2;t.moved=false;}}
+function resetScreen(s){S.traps[s].forEach(resetTrap);}
+function trapAt(s,c,layer){return S.traps[s].find(t=>t.layer===layer&&c>=t.col&&c<t.col+t.w);}
+function hasGround(s,c){
+  if(c<0||c>=COLS)return true;
+  if(pitsOf(s).includes(c))return false;
+  const t=trapAt(s,c,'g');return !(t&&((HOLE_TYPES.includes(t.type)&&t.collapsed)||t.type==='ho'));
+}
+const colAt=x=>Math.floor(x/T);
+function mkActor(bot){return {id:uid++,baits:bot?(lv().baits||0):0,baited:new Set(),bot,knockT:0,knockVx:0,blame:null,x:24,y:GY,vx:0,vy:0,ground:true,jumps:0,face:1,pauseT:0,after:null,mul:1,mulT:0,airMul:1,plan:null,probed:new Set(),waited:new Set(),anim:0,coyote:0,inv:0,lostOn:null};}
+
+// ===== LỜI THOẠI, CHỮ NỔI =====
+function say(txt,mood,dur){S.speech={txt,mood:mood||'happy',t:dur||2};}
+function pop(x,y,txt,col){S.pops.push({x,y,txt,col:col||'#e8433a',t:1.4});}
+function flash(txt){S.flash={txt,t:2.2};}
+
+// ===== ĐẶT BẪY =====
+function canPlace(c){   // '' = đặt được; nếu không thì trả lý do
+  if(S.phase!=='place')return 'Chưa tới lúc đặt bẫy';
+  const s=S.view,def=TRAPS[S.sel],list=S.traps[s];
+  if(s!==S.botStart)return s<S.botStart?'ProGamer đã qua khung này':'Chưa tới khung này';
+  if(S.locked.has(s))return 'Khung đã khóa';
+  if(c<3||c+def.w-1>22)return 'Quá sát chỗ xuất phát hoặc cuối khung';
+  if(def.layer==='g')for(let i=0;i<def.w;i++)if(pitsOf(s).includes(c+i))return 'Không đặt bẫy đất lên hố';
+  if(list.some(t=>t.natural&&t.col<c+def.w&&c<t.col+t.w&&(t.layer===def.layer||t.type==='may'||NATK[t.type])))return 'Đây là bẫy tự nhiên của cảnh';
+  const ex=list.find(t=>!t.natural&&t.layer===def.layer&&t.col<c+def.w&&c<t.col+t.w);
+  if(ex&&ex.type===S.sel&&ex.col===c)return 'Bấm để gỡ bẫy này';
+  if(!ex&&userTraps(s).length>=maxTraps())return 'Đã đủ '+maxTraps()+' bẫy';
+  if(S.sel==='bua'&&list.filter(t=>t.type==='bua'&&!t.natural&&t!==ex).length>=maxBua())return 'Mỗi khung chỉ '+maxBua()+' búa';
+  if(ex)list.splice(list.indexOf(ex),1);const nt=mkTrap(S.sel,c,s);list.push(nt);const fair=!!planRoute(s,0,false,true);list.pop();if(ex)list.push(ex);
+  return fair?'':'Luật công bằng: hắn sẽ hết đường';
+}
+function tryPlace(c){
+  if(S.phase!=='place')return;
+  const s=S.view,def=TRAPS[S.sel],list=S.traps[s];
+  if(s!==S.botStart){flash(s<S.botStart?'ProGamer đã qua khung này rồi':'Chưa tới khung này: ProGamer qua khung trước thì mới được đặt');return;}
+  if(S.locked.has(s)){flash('Khung này đã khóa: bẫy chỉ được đặt 1 lần');return;}
+  if(c<3||c+def.w-1>22){flash('Không đặt sát chỗ xuất phát hay cuối khung');return;}
+  if(def.layer==='g')for(let i=0;i<def.w;i++)if(pitsOf(s).includes(c+i)){flash('Không đặt bẫy đất lên hố');return;}
+  if(list.some(t=>t.natural&&t.col<c+def.w&&c<t.col+t.w&&(t.layer===def.layer||t.type==='may'||NATK[t.type]))){flash('Chỗ này là bẫy tự nhiên của cảnh, không đặt đè lên được');return;}
+  const ex=list.find(t=>!t.natural&&t.layer===def.layer&&t.col<c+def.w&&c<t.col+t.w);
+  if(ex){list.splice(list.indexOf(ex),1);if(ex.type===S.sel&&ex.col===c){refreshPanel();return;}}
+  if(userTraps(s).length>=maxTraps()){flash('Mỗi khung hình tối đa '+maxTraps()+' bẫy (không tính bẫy tự nhiên)');refreshPanel();return;}
+  if(S.sel==='bua'&&list.filter(t=>t.type==='bua'&&!t.natural).length>=maxBua()){flash('Mỗi khung hình chỉ '+maxBua()+' búa');refreshPanel();return;}
+  const nt=mkTrap(S.sel,c,s);list.push(nt);
+  if(!planRoute(s,0,false,true)){list.pop();if(ex)list.push(ex);
+    flash('Luật công bằng: đặt bẫy này thì ProGamer hết đường qua, kể cả khi biết hết bẫy và dùng Lướt. Phải chừa 1 đường.');refreshPanel();return;}
+  refreshPanel();
+}
+function removeAt(c){
+  if(S.phase!=='place'||S.view!==S.botStart||S.locked.has(S.view))return;
+  const list=S.traps[S.view];
+  const t=list.find(t=>!t.natural&&t.layer==='g'&&c>=t.col&&c<t.col+t.w)||list.find(t=>!t.natural&&t.layer==='c'&&t.col===c);
+  if(t){list.splice(list.indexOf(t),1);refreshPanel();}
+}
+
+// ===== PROGAMER (BOT) =====
+const botKnowsG=t=>{const d=TRAPS[t.type];
+  if(t.natural&&t.type!=='xu'&&t.type!=='moi')return true;   // bẫy tự nhiên: ai cũng thấy, hắn biết luật
+  if(t.type==='moi')return !S.memory.has('moi');   // hố ảo ảnh: hắn tưởng là hố thật cho tới khi học ra                       // mồi chỉ "lộ" khi buff phát hiện
+  if(d.botIgnores)return S.memory.has(t.type);               // trông vô hại: chỉ né khi đã từng dính
+  return !d.hidden||t.popped||S.memory.has(t.type)||t.revealed;};
+const botKnows=botKnowsG;
+function dangerAt(s,c){if(c>=COLS)return false;if(!hasGround(s,c))return true;const t=trapAt(s,c,'g');return !!(t&&botKnows(t));}
+const unsafeLand=(s,c)=>dangerAt(s,c);
+function ceilingNear(s,a,b){return S.traps[s].some(t=>t.type==='tran'&&t.col>=a&&t.col<=b);}
+
+// ProGamer tính trước đường đi tới cờ, tránh mọi bẫy hắn biết.
+// Từ ô u, các cách di chuyển: đi bộ (u+1), nhảy ngắn (đáp u+2, đầu thấp, chỉ biết sau khi đã từng dính bẫy),
+// nhảy thường (u+3), nhảy đôi hoặc nhảy xa (u+5, tùy buff).
+function planRoute(s,c0,pl,full){
+  // pl = kiểm tra cho NGƯỜI CHƠI: coi như biết hết bẫy, chỉ đi bộ / nhảy ngắn / nhảy thường
+  // full = luật công bằng: ProGamer coi như biết hết bẫy, dùng đủ buff và 1 lần Lướt
+  const know=pl||full;
+  const B=pl?[]:lv().buffs,has=b=>B.includes(b);
+  const botKnows=t=>know||botKnowsG(t);const S_mem=k=>know||memK(s,k);
+  const known=c=>{
+    if(c>=COLS)return false;if(!hasGround(s,c))return true;
+    if(S.traps[s].some(t=>t.layer==='g'&&c>=t.col&&c<t.col+t.w&&botKnows(t)&&t.type!=='bang'&&t.type!=='lun'&&t.type!=='rot'))return true;   // xét mọi bẫy ở ô đó (gai đuổi có thể trượt chồng lên băng)
+    if(S.traps[s].some(q=>q.type==='tran'&&q.col===c&&!q.used&&S_mem('tran')))return true;   // gai trần tụt: không đứng dưới, nhảy qua
+    return S.traps[s].some(q=>q.type==='duoi'&&!q.trig&&S_mem('duoi')&&q.col+2===c);
+  };
+  const ceil=(a0,b0,types)=>S.traps[s].some(t=>t.layer==='c'&&t.col>=a0&&t.col<=b0&&types.includes(t.type)&&S_mem(t.type));
+  // bẫy "cao" (gai bật, cờ giả): lúc hạ cánh xuống thấp ngay cạnh là đụng
+  const tall=c=>{const t=trapAt(s,c,'g');return !!(t&&(t.type==='bat'||t.type==='co')&&botKnows(t));};
+  // nhảy ngắn chỉ an toàn khi bay qua hố hoặc bẫy sát đất, không qua được thứ có gai
+  const spiky=c=>S.traps[s].some(t=>t.layer==='g'&&c>=t.col&&c<t.col+t.w&&botKnows(t)&&(t.type==='gai'||t.type==='co'||t.type==='bat'||(t.type==='duoi'&&t.trig)));
+  // trần sập rơi khi có người bay qua ô ngay trước nó hoặc ngay dưới nó
+  const iceAt=c=>S.traps[s].some(t=>t.type==='bang'&&c>=t.col&&c<t.col+t.w&&S_mem('bang'));
+  const lunAt=c=>{const t=trapAt(s,c,'g');return !!(t&&((t.type==='lun'&&(know||t.revealed||S.memory.has('lun')))||t.type==='rot'));};
+  const zc=new Set();for(const t of S.traps[s])if(t.natural&&NATK[t.type]&&t.type!=='rot')for(let i=0;i<t.w;i++)zc.add(t.col+i);
+  const zoneHit=(u,v)=>{for(let x=u;x<=v;x++)if(zc.has(x))return true;return false;};   // vùng theo nhịp, gió, băng chuyền: chỉ đi bộ qua
+  // đá rơi đã học mà chưa rơi xong: không đáp vào 2 ô sát đá, không bay qua cột đá (phải đứng cách 2 ô nhử cho đá rơi trước)
+  const rockHit=(u,v)=>S.traps[s].some(t=>(t.type==='da'||(t.type==='bua'&&!t.auto))&&!t.used&&S_mem(t.type)&&((v>=t.col-1&&v<=t.col)||(u<t.col&&v>t.col)));   // đá và búa đã học: không đáp sát, không bay qua; đứng cách 2 ô nhử
+  const cloudIn=(u,v)=>S.traps[s].some(t=>t.type==='may'&&S_mem('may')&&(t.col===u||t.col===v));   // không cất cánh hay đáp ngay dưới mây
+  const solid=(a0,b0)=>S.traps[s].some(t=>t.col>=a0&&t.col<=b0&&((t.type==='khoi'&&(S_mem('khoi')||t.shown))||(t.type==='trannha'&&t.trig)));
+  const slab=(a0,b0)=>S.traps[s].some(t=>t.type==='trannha'&&S_mem('trannha')&&!t.trig&&t.col>=a0&&t.col<=b0);
+  // gai đuổi đã học: nếu cú nhảy bay qua vùng kích hoạt của nó thì chỗ nó trượt qua cũng không đáp được
+  const chaseHit=(u,v)=>S.traps[s].some(t=>t.type==='duoi'&&!t.trig&&S_mem('duoi')&&t.col-2<=v-1&&t.col>=u&&v>=t.col&&v<=t.col+3);
+  const acts=[['walk',1,1]];
+  if(know||S.memory.size>0)acts.push(['hop',2,2.6]);
+  acts.push(['jump',3,3.6]);
+  if(has('double'))acts.push(['double',5,5.8]);
+  if(has('careful'))acts.push(['long',5,5.9]);
+  if(has('fly'))acts.push(['glide',6,6.8]);
+  const dashOK=!pl&&has('dash')&&(full||S.canDash);
+  if(dashOK)acts.push(['dash',4,12]);   // đắt: chỉ dùng khi không còn cách khác
+  // nút = (cột, đã lướt chưa): lướt tối đa 1 lần trên mỗi đường
+  const N=COLS+1,M=2*N,dist=new Array(M).fill(Infinity),first=new Array(M).fill(null),done=new Array(M).fill(false);
+  dist[c0]=0;
+  for(;;){
+    let id=-1,best=Infinity;for(let i=0;i<M;i++)if(!done[i]&&dist[i]<best){best=dist[i];id=i;}
+    if(id<0)return null;const used=id>=N?1:0,u=id-used*N;
+    if(u>=COLS)return first[id];done[id]=true;
+    for(const [type,len,cost] of acts){
+      if(type==='dash'&&used)continue;
+      const v=u+len;
+      if(type==='dash'){   // lướt sát đất: không cần đất ở giữa, không bị băng chặn, nhưng không qua được bẫy cao hay trần sập
+        if(v<COLS&&(known(v)||lunAt(v))||zoneHit(u,v))continue;
+        if(chaseHit(u,v)||cloudIn(u,v)||rockHit(u,v)||(!has('blink')&&(tall(u+1)||tall(u+2)||tall(u+3)||slab(u,u+4))))continue;
+        const w=Math.min(v,COLS)+N,nd=dist[id]+cost;
+        if(nd<dist[w]){dist[w]=nd;first[w]=u===c0?type:first[id];}
+        continue;
+      }
+      if(v<COLS&&known(v))continue;
+      if(type!=='walk'&&(zoneHit(u,v)||chaseHit(u,v)||iceAt(u)||lunAt(v)||cloudIn(u,v)||rockHit(u,v)))continue;
+      if(type==='hop'&&spiky(u+1))continue;
+      if(type==='jump'&&(tall(u+2)||solid(u,u+3)||slab(u,u+4)))continue;
+      if((type==='double'||type==='long')&&spiky(v-1))continue;   // bay ngang xa thì lúc hạ thấp sẽ quệt gai ngay trước chỗ đáp
+      if(type==='double'&&(tall(u+4)||solid(u,u+5)||slab(u,u+6)))continue;
+      if((type==='long'||type==='double'||type==='glide')&&tall(u+1))continue;   // cất cánh sát bẫy cao mà bay ngang nhanh thì quệt vào nó
+      if(type==='long'&&(tall(u+4)||solid(u,u+5)||slab(u,u+6)))continue;
+      if(type==='glide'&&(tall(u+3)||tall(u+4)||tall(u+5)||spiky(v-1)||solid(u,u+6)||slab(u,u+7)))continue;
+      const w=Math.min(v,COLS)+used*N,nd=dist[id]+cost-(type==='walk'?0:u*0.001); // bằng nhau thì ưu tiên nhảy sát mép
+      if(nd<dist[w]){dist[w]=nd;first[w]=u===c0?type:first[id];}
+    }
+  }
+}
+function onIce(a){if(!a.ground||a.onBlock)return null;const t=trapAt(S.screen,colAt(a.x),'g');return t&&t.type==='bang'?t:null;}
+// Ném dép: dép rơi xuống ô c và "đè" lên đó như một người, kích hoạt bẫy ở ô đó
+const DEP_ID=-1;
+function baitTile(s,c){
+  const g=trapAt(s,c,'g'),out=[];
+  if(g&&!g.collapsed){
+    if(g.type==='sap'){g.collapsed=true;out.push('sàn sập');}
+    else if(g.type==='sap2'){if(!g.cracked){g.cracked=true;g.lastStep=DEP_ID;out.push('… chỉ nứt nhẹ');}else{g.collapsed=true;out.push('sàn hai lớp');}}
+    else if(g.type==='bat'){g.popped=true;g.popT=0;out.push('gai bật');}
+    else if(g.type==='lag'&&!g.used){g.used=true;g.seen=true;out.push('ô lag');}
+    else if(g.type==='loxo'&&!g.used){out.push('… lò xo bật dép ra');}
+    else if(g.type==='lun'){g.revealed=true;out.push('cát lún (dép chìm nghỉm)');}
+    else if(g.type==='co'&&!g.used){g.used=true;out.push('cờ giả');}
+    else if(g.type==='truot'){g.collapsed=true;out.push('đất trượt');}
+    else if(g.type==='moi'){g.revealed=true;out.push('bẫy mồi');}
+    else if(g.type==='duoi'&&!g.trig){g.trig=true;out.push('gai đuổi');}
+  }
+  for(const t of S.traps[s]){
+    if(t.layer!=='c')continue;
+    if((t.type==='da'||t.type==='trannha')&&(t.col===c||t.col===c+1)&&!t.trig){t.trig=true;out.push(t.type==='da'?'đá rơi':'trần sập');}
+    if(t.type==='may'&&t.col===c&&t.cool<=0&&t.chargeT<=0)t.chargeT=0.45;
+  }
+  return out;
+}
+function throwBait(a,c){
+  a.baits--;a.baited.add(c);a.pauseT=0.55;a.vx=0;
+  S.proj={x0:a.x,y0:a.y-30,x1:c*T+20,t:0,T:0.45,c,s:S.screen};
+  say(pick(['ném dép dò cái đã 👡','khoan, thử dép trước 😏','dép ơi đi đi!']),'happy',1.6);chat('ổng ném dép dò bẫy kìa 👡');
+}
+function botJump(a,mode){
+  const ice=onIce(a);if(ice){if(!a.slipped){a.slipped=true;fx('ice',a.x,GY);trollFx('TRƯỢT!');say('ơ ơ… sao không nhảy được?!','angry',1.6);}a.blame=ice;addAssist(a,{type:'bang',at:S.time});return;}
+  if(onIce(a)){botJump(a,mode);return;}
+  if(a.sprintMay){a.mul=1;a.mulT=0;a.sprintMay=false;}
+  a.ground=false;a.onBlock=null;a.jumps=1;a.vy=mode==='hop'?-360:-JV;
+  if(mode==='hop')a.airMul=1.2;
+  if(mode==='double')a.plan='double';
+  if(mode==='long')a.airMul=1.5;
+  if(mode==='glide'){a.glide=true;say('LƯỢN NÈ CHAT 🪂','happy',1.4);}
+}
+function startBotRun(){
+  closeOv();
+  S.locked.add(S.botStart);                 // bẫy chỉ đặt 1 lần: bấm chạy là khóa khung này
+  resetScreen(S.botStart);
+  S.screen=S.botStart;S.view=S.screen;S.actor=mkActor(true);S.phase='botrun';
+  say(pick(S.lives<3?LINES.resume:LINES.start),'happy',2.5);refreshPanel();
+}
+function botThink(a,dt){
+  const s=S.screen,c=colAt(a.x),B=lv().buffs,has=b=>B.includes(b);
+  if(a.dashT>0){a.vx=520;return;}
+  if(a.knockT>0){a.knockT-=dt;a.vx=a.knockVx;return;}
+  if(a.lagT>0){a.lagT-=dt;a.vx=0;if(a.lagT<=0)lagBack(a);return;}
+  if(a.stuckT>0){a.stuckT-=dt;a.vx=0;return;}
+  if(a.pauseT>0){a.pauseT-=dt;a.vx=0;a.mul=1;a.mulT=0;a.sprintMay=false;if(a.pauseT<=0&&a.after){const f=a.after;a.after=null;f();}return;}
+  if(a.mulT>0){a.mulT-=dt;if(a.mulT<=0){a.mul=1;a.sprintMay=false;}}
+  a.vx=SPD*a.mul*(a.ground?1:a.airMul);
+  if(!a.ground){
+    if(has('eye'))for(let k=1;k<=3;k++){const t=trapAt(s,c+k,'g');if(t&&TRAPS[t.type].hidden&&t.type!=='sap2'&&t.type!=='lun'&&!t.revealed&&!memK(s,t.type)){t.revealed=true;fx('eye',a.x,a.y-60);}}
+    if(a.plan==='double'&&a.jumps===1&&a.vy>-40){a.vy=-DJV;a.jumps=2;a.plan=null;say(pick(LINES.dbl),'happy',1.5);}
+    return;
+  }
+  if(has('eagle'))for(let k=1;k<=(has('eye')?3:2);k++){const t=trapAt(s,c+k,'g');if(t&&TRAPS[t.type].hidden&&t.type!=='sap2'&&t.type!=='lun'&&!t.revealed&&!memK(s,t.type)){t.revealed=true;say('👁 thấy rồi nhé, có '+TRAPS[t.type].name.toLowerCase()+' kìa','happy',2);}}
+  for(const t of S.traps[s]){
+    // đá rơi đã học: đứng cách 2 ô nhử cho đá rơi xuống trước rồi mới đi
+    if(t.type==='da'&&!t.used&&(!t.trig||t.fallY<200)&&memK(s,'da')&&t.col-c===2&&lunKnown(s,c)&&a.mul<1.5){a.mul=1.9;a.mulT=0.8;a.sprintMay=true;say('đứng đây thì lún, chạy vọt luôn 🏃','happy',1.4);}   // chỗ nhử là cát lún: chạy vọt qua
+    if(t.type==='da'&&!t.used&&memK(s,'da')&&t.col-c===2&&!a.waited.has(t.id)&&!lunKnown(s,c)&&!nearCloud(s,a)){a.waited.add(t.id);a.pauseT=0.75;a.vx=0;say('đá à? đứng đây chờ nó rơi trước 😏','happy',1.6);return;}
+    if(t.type==='may'&&memK(s,'may')&&t.col-c>=0&&t.col-c<=2&&a.mul<1.5){a.mul=1.9;a.mulT=0.5;a.sprintMay=true;a.vx=SPD*a.mul;say(pick(LINES.sprint),'happy',1.5);}
+    if((t.type==='bua'||t.type==='da')&&t.trig&&!t.used&&(memK(s,t.type)||t.auto)&&t.col-c>=1&&t.col-c<=2){if(lunKnown(s,c)||nearCloud(s,a)){if(a.mul<1.5){a.mul=1.9;a.mulT=0.8;a.sprintMay=true;}}else{a.pauseT=0.05;a.vx=0;return;}}   // vật đang rơi phía trước: đứng chờ nó chạm đất
+    if(t.type==='bua'&&t.auto&&t.col-c>=1&&t.col-c<=2&&!nearCloud(s,a)&&!lunKnown(s,c)){if(!t.used){a.pauseT=0.05;a.vx=0;return;}if(a.mul<1.5){a.mul=1.9;a.mulT=0.8;a.sprintMay=true;}}
+    if(t.type==='bua'&&!t.auto&&!t.trig&&!t.used&&memK(s,'bua')&&!a.waited.has(t.id)&&t.col-c===2&&!lunKnown(s,c)&&!S.traps[s].some(q=>q.type==='may'&&q.col===c&&memK(s,'may'))){
+      a.waited.add(t.id);a.pauseT=0.7;a.vx=0;a.after=()=>{a.mul=1.9;a.mulT=1.0;a.sprintMay=true;};say('búa à? đứng đây nhử cái đã 🤨','happy',1.6);return;}
+  }
+  {const g=natGate(a,s);if(g==='wait'){a.vx=0;a.mul=1;a.mulT=0;a.sprintMay=false;if(!a.gateSaid){a.gateSaid=true;say(pick(['canh nhịp cái đã ⏱','đợi nó qua rồi chạy 😏','từ từ… chờ thời cơ 🤨']),'happy',1.4);}return;}if(g==='go')a.gateSaid=false;}
+  // Đồng xu mồi: thấy xu ở ô kế tiếp là nhảy lấy ngay, quên dò bẫy (trừ khi chỗ đáp có bẫy hắn đã biết)
+  {const coin=S.traps[s].find(t=>t.type==='xu'&&!t.taken&&!memK(s,'xu')&&t.col===c+1);
+   const headBlocked=S.traps[s].some(t=>t.layer==='c'&&t.col>=c&&t.col<=c+3&&((t.type==='khoi'&&(memK(s,'khoi')||t.shown))||(t.type==='trannha'&&(t.trig||memK(s,'trannha')))||(t.type==='da'&&!t.used&&memK(s,'da'))));
+   if(coin&&!headBlocked&&(c+1)*T-(a.x+9)<=25&&!dangerAt(s,c+3)&&!onIce(a)){say(pick(['ố ồ xu kìa 🤑','xu! của tao!! 🤑','tiền rơi kìa chat 💰']),'happy',1.4);addAssist(a,{type:'xu',at:S.time});botJump(a,'jump');return;}}
+  // đã giẫm lên sàn đang sập thì quá muộn: không kịp phản ứng nữa
+  const standOn=trapAt(s,c,'g');
+  if(standOn&&(standOn.type==='sap'||standOn.type==='moi')&&standOn.colT>=0)return;
+  // --- có đường an toàn thì đi theo đường đó
+  S.canDash=!a.dashUsed;
+  const route=planRoute(s,c);
+  if(route){
+    if(route==='walk')return;
+    if((c+1)*T-(a.x+9)>25)return;
+    if(route==='dash'&&has('blink')){a.dashUsed=true;fx('blink',a.x,a.y-22);a.x+=4*T;a.y=GY;a.ground=true;a.vy=0;fx('blink',a.x,a.y-22);say(pick(['DỊCH CHUYỂN! ✨','tao ở đây nè 😎']),'happy',1.4);chat('ổng biến mất rồi hiện ra kìa ✨');return;}
+    if(route==='dash'){fx('poof',a.x,a.y-10);a.dashUsed=true;a.dashT=0.31;a.ground=false;a.onBlock=null;a.vy=0;a.y=Math.min(a.y,GY-20);say(pick(['LƯỚT! 💨','hết đường à? tao lướt 💨','né cái này dễ ợt 💨']),'happy',1.4);chat('ổng LƯỚT kìa 💨');return;}
+    if(onIce(a)){botJump(a,route);return;}   // trên băng: không nhảy được, không lùi được, cứ thế trượt tới
+    {const land=c+({hop:2,jump:3,double:5,long:5,glide:6}[route]||3);
+     const cloudHere=S.traps[s].some(t=>t.type==='may'&&t.col===c&&memK(s,'may'));
+     if(a.baits>0&&land<COLS&&!a.baited.has(land)&&!S.proj&&!cloudHere&&!lunKnown(s,c)){throwBait(a,land);return;}}
+    // đứng quá sát mép (vừa đáp xuống đã phải nhảy tiếp): lùi lại lấy đà cho cú nhảy chuẩn
+    const ideal=(c+1)*T-34;
+    if(a.x>ideal+4){a.vx=-SPD*0.8;a.face=-1;if(!a.backSaid){a.backSaid=true;if(Math.random()<.5)say('lùi lại lấy đà cái đã 😤','happy',1.4);}return;}
+    a.backSaid=false;
+    const underCloud=S.traps[s].some(t=>t.type==='may'&&t.col===c&&memK(s,'may'));
+    if(has('careful')&&!a.probed.has(c+1)&&!underCloud&&!lunKnown(s,c)){
+      a.probed.add(c+1);a.pauseT=0.5;a.vx=0;
+      for(const t of S.traps[s])if(t.layer==='g'&&TRAPS[t.type].hidden&&t.col+t.w-1>=c+1&&t.col<=c+6){if(t.type==='sap2')t.cracked=true;else if(t.type!=='lun')t.revealed=true;}
+      say(pick(LINES.probe),'happy',1.6);return;
+    }
+    const lk=[...S.memory].find(k=>k!=='ho'&&S.traps[s].some(t=>t.type===k&&t.col>=c&&t.col<=c+5));
+    if(lk&&(!a.taunted||a.taunted<performance.now()-2500)){a.taunted=performance.now();say(pick(LINES.taunt).replace('{x}',TRAPS[lk].name.toLowerCase()),'happy',2.2);chat(pick(CHAT.dodge));}
+    else if(route==='long')say('nhảy xa nè! 🦘','happy',1.3);
+    botJump(a,route);
+    const t=trapAt(s,c+1,'g');if(t&&t.type==='gai'&&!lk&&Math.random()<.3)say(pick(LINES.spike),'happy',1.6);
+    return;
+  }
+  // đứng chỗ này hết đường: lùi lại 1–2 ô xem có chỗ cất cánh khác không
+  {const back=[1,2].map(k=>c-k).find(cc=>cc>=0&&hasGround(s,cc)&&!dangerAt(s,cc)&&!lunKnown(s,cc)&&(()=>{const r=planRoute(s,cc);return r&&r!=='walk';})());
+   if(back!==undefined){a.vx=-SPD*0.8;a.face=-1;if(!a.backSaid){a.backSaid=true;say('khoan, lùi lại tính đường khác 🤔','happy',1.4);}return;}}
+  // gai bật đang dựng chắn đường: đứng chờ nó thụt xuống thay vì liều
+  if(S.traps[s].some(t=>t.type==='bat'&&t.popped&&t.col>=c+1&&t.col<=c+4)&&!lunKnown(s,c)){a.pauseT=0.15;a.vx=0;return;}
+  // --- hết đường an toàn: liều theo phản xạ (lúc này mới có thể dính lại bẫy cũ)
+  // bẫy đang đứng lên rồi thì đã muộn: không tính là "chỗ nguy hiểm phía trước"
+  const under=trapAt(s,c,'g');
+  let d=-1;for(let k=1;k<=5;k++){if(under&&trapAt(s,c+k,'g')===under)continue;if(dangerAt(s,c+k)){d=c+k;break;}}
+  if(d<0)return;
+  if(d*T-(a.x+9)>25)return;
+  if(has('careful')&&!a.probed.has(d)&&!lunKnown(s,c)){
+    a.probed.add(d);a.pauseT=0.5;a.vx=0;
+    for(const t of S.traps[s])if(t.layer==='g'&&TRAPS[t.type].hidden&&t.col+t.w-1>=d&&t.col<=d+5){if(t.type==='sap2')t.cracked=true;else if(t.type!=='lun')t.revealed=true;}
+    say(pick(LINES.probe),'happy',1.6);return;
+  }
+  // --- chọn cú nhảy: nhảy thường (đáp ô d+2), nhảy ngắn (đáp d+1, đầu thấp), nhảy đôi / nhảy xa (đáp d+4)
+  const td=trapAt(s,d,'g');
+  const memAt=c0=>{const t=trapAt(s,c0,'g');return !!(t&&memK(s,t.type))||(!hasGround(s,c0)&&memK(s,'ho'));};
+  const ceilMem=(a0,b0,types)=>S.traps[s].some(t=>t.layer==='c'&&t.col>=a0&&t.col<=b0&&types.includes(t.type)&&memK(s,t.type));
+  const chase=!!(td&&td.type==='duoi'&&!td.trig&&memK(s,'duoi'));     // nhảy qua là gai đuổi tới ô d+2
+  const lowCeil=ceilMem(d-1,d+2,['khoi','trannha']);                        // nhảy cao là cụng đầu
+  const jumpOK=!unsafeLand(s,d+2)&&!chase&&!lowCeil;
+  const whyMem=memAt(d+2)||chase||lowCeil;                                   // lý do không nhảy thường là do bẫy đã học
+  const hopOK=whyMem&&!dangerAt(s,d+1)&&!unsafeLand(s,d+1)&&!(td&&td.type==='bat');
+  const farOK=!unsafeLand(s,d+4)&&!ceilMem(d-1,d+3,['khoi','trannha']);
+  let mode='single';
+  if(jumpOK)mode='single';
+  else if(hopOK)mode='hop';
+  else if(has('double')&&farOK)mode='double';
+  else if(has('careful')&&farOK)mode='long';
+  a.ground=false;a.onBlock=null;a.jumps=1;a.vy=mode==='hop'?-360:-JV;
+  if(mode==='double')a.plan='double';
+  if(mode==='long'){a.airMul=1.5;if(!whyMem)say('nhảy xa nè! 🦘','happy',1.3);}
+  // khịa khi né được nhờ đã học
+  const learnedNear=[...S.memory].find(k=>k!=='ho'&&S.traps[s].some(t=>t.type===k&&t.col>=d-1&&t.col<=d+4));
+  if((whyMem&&mode!=='single')||learnedNear){
+    if(!a.taunted||a.taunted<performance.now()-2500){a.taunted=performance.now();
+      const k=learnedNear||[...S.memory][0];say(pick(LINES.taunt).replace('{x}',TRAPS[k]?TRAPS[k].name.toLowerCase():'cái đó'),'happy',2.2);}
+  }
+  const t=trapAt(s,d,'g');if(t&&t.type==='gai'&&Math.random()<.4)say(pick(LINES.spike),'happy',1.6);
+}
+
+// ===== NGƯỜI CHƠI (ĐẢO VAI) =====
+// ProGamer đặt lại đúng những loại bẫy bạn đã dùng ở khung này, theo "tính cách":
+// bẫy đất ưu tiên chỗ bạn sẽ đáp sau hố, bẫy trên cao ưu tiên chỗ bạn phải nhảy. Luôn chừa ít nhất 1 đường qua.
+function revengeLayout(s,pool){
+  // mỗi khung 3 bẫy, lấy xoay vòng từ những loại bạn đã dùng trong màn
+  const kinds=[];for(let i=0;i<3&&pool.length;i++)kinds.push(pool[(s*3+i)%pool.length]);
+  kinds.push(S.level<5?'dao':S.level<10?'den':(Math.random()<.5?'dao':'den'));   // 1 bẫy ẩn chiêu tủ của hắn mỗi khung
+  S.traps[s]=natTraps(s);
+  const pits=pitsOf(s),landing=new Set();
+  for(const p of pits)if(!pits.includes(p-1)){let e=p;while(pits.includes(e+1))e++;landing.add(e+1);landing.add(e+2);}
+  const placed=[];
+  for(const type of kinds){
+    const d=TRAPS[type],cands=[];
+    for(let c=3;c+d.w-1<=22;c++){
+      let sc=Math.random()*1.2;
+      if(d.layer==='g'){
+        let bad=false;for(let i=0;i<d.w;i++)if(pits.includes(c+i))bad=true;if(bad)continue;
+        if(type==='bang')sc+=(pits.includes(c+2)||pits.includes(c+1))?3.5:0.5;
+        else if(type==='toc')sc+=pits.includes(c+4)?3.5:0.5;
+        else if(type==='lun')sc+=(pits.includes(c+2)||landing.has(c)||landing.has(c+1))?3:0.6;
+        else if(type==='co'||type==='duoi')sc+=landing.has(c)?0.5:(landing.has(c-2)||landing.has(c-3))?2:1;
+        else sc+=landing.has(c)?3:landing.has(c-1)?2:1;
+      }else{
+        if(type==='khoi'||type==='trannha')sc+=pits.includes(c)?3:pits.includes(c+1)?2:0.5;
+        else if(type==='tran')sc+=(pits.includes(c)||pits.includes(c-1)||pits.includes(c+1))?0:2;
+        else sc+=pits.includes(c)?0:1.5;
+      }
+      cands.push([sc,c]);
+    }
+    cands.sort((a,b)=>b[0]-a[0]);
+    for(const [,c] of cands){
+      const t=mkTrap(type,c,s,true);
+      if(S.traps[s].some(q=>q.layer===t.layer&&q.col<c+t.w&&c<q.col+q.w)||natBlock(s,c,t.w))continue;
+      S.traps[s].push(t);
+      if(planRoute(s,0,true)){placed.push(type);break;}
+      S.traps[s].pop();
+    }
+  }
+  return placed;
+}
+function announceScreen(){
+  const kinds=S.revenge[S.screen]||[];const names=[...new Set(kinds)].map(k=>TRAPS[k].name);
+  S.banner={txt:names.length?'ProGamer đặt lại: '+names.join(' · '):'Khung này ProGamer không đặt được bẫy nào',t:4.5};
+  if(kinds.length)say(`trả mày ${TRAPS[kinds[0]].name.toLowerCase()} nè, chỗ mới nha 😈`,'angry',2.8);
+  S.hintQ=[];queueHints();
+}
+function startPlayRun(){
+  const used=new Set();for(const l of S.traps)for(const t of l)if(!t.revenge&&!t.natural)used.add(t.type);
+  for(const k of S.memory)if(TRAPS[k]&&!TRAPS[k].natural)used.add(k);
+  used.delete('xu');   // đồng xu chỉ để lừa ProGamer tham tiền, không dùng khi trả thù
+  const pool=[...used].sort(()=>Math.random()-0.5);S.revPool=pool;
+  for(let s=0;s<NF;s++){S.revenge[s]=revengeLayout(s,pool);resetScreen(s);}
+  S.screen=0;S.view=0;S.actor=mkActor(false);S.phase='playrun';S.dayCharge=1;S.soiT=0;S.dashT=0;S.revT=0;S.php=S.phpMax=hasPerk('hp1')?6:5;
+  S.skillPts+=20;
+  refreshPanel();skillShop(true);announceScreen();
+}
+function playerCtl(a,dt){
+  const k=S.keys;let dir=((k.ArrowRight||k.KeyD)?1:0)-((k.ArrowLeft||k.KeyA)?1:0);if(S.revT>0)dir=-dir;
+  if(dir)a.face=dir;
+  if(S.boostT>0)S.boostT-=dt;if(S.darkT>0)S.darkT-=dt;
+  if(a.lagT>0){a.lagT-=dt;a.vx=0;if(a.lagT<=0)lagBack(a);}else if(a.stuckT>0){a.stuckT-=dt;a.vx=0;}else if(a.knockT>0){a.knockT-=dt;a.vx=a.knockVx;}else if(S.dashT>0){S.dashT-=dt;a.vx=a.face*520;}else a.vx=dir*SPD*(S.boostT>0?1.8:1);
+  if(S.revT>0)S.revT-=dt;
+  if(a.coyote>0)a.coyote-=dt;
+  if(S.dashCd>0)S.dashCd-=dt;if(S.soiCd>0)S.soiCd-=dt;if(S.soiT>0)S.soiT-=dt;if(a.inv>0)a.inv-=dt;
+}
+function playerJump(){const a=S.actor;if(a&&a.lagT>0)return;if(a&&onIce(a)){trollFx('TRƯỢT!');return;}if(a&&(a.ground||a.coyote>0)){a.vy=-JV;a.ground=false;a.onBlock=null;a.coyote=0;a.jumps=1;}else if(a&&hasPerk('djump')&&a.jumps===1){a.vy=-DJV;a.jumps=2;fx('poof',a.x,a.y);}}
+function awardPass(a){
+  for(const t of S.traps[S.screen]){
+    if(!t.awarded&&a.x>(t.col+t.w)*T+10){t.awarded=true;S.skillPts+=10;refreshPanel();pop(a.x,a.y-60,'+10 điểm kỹ năng','#2f6fd6');if(Math.random()<.35)say(pick(LINES.pass),'angry',1.6);}
+  }
+}
+
+// ===== VẬT LÝ & BẪY =====
+function physics(a,dt){
+  const s=S.screen,prevY=a.y;a.prevY=a.y;a.justLanded=false;
+  (a.hist=a.hist||[]).push({x:a.x,y:a.y,g:a.ground,t:S.time});while(a.hist.length&&a.hist[0].t<S.time-2.5)a.hist.shift();
+  if(a.gflipT>0){a.gflipT-=dt;a.vy=Math.max(a.vy-2600*dt,-760);if(a.y<150){a.y=150;a.vy=Math.max(a.vy,0);}}   // trọng lực đảo: bị hút lên trần
+  else if(a.dashT>0){a.dashT-=dt;a.vy=0;if(a.dashT<=0&&hasGround(S.screen,colAt(a.x))){a.y=GY;a.ground=true;a.jumps=0;a.justLanded=true;}}   // hết lướt là chạm đất ngay, không trôi thêm
+  else if(!a.ground)a.vy+=G*dt;
+  if(a.glide&&!a.ground&&a.vy>120)a.vy=120;
+  a.x+=a.vx*dt;a.y+=a.vy*dt;
+  if(a.x<10)a.x=10;
+  const c=colAt(a.x);
+  if(a.ground&&a.onBlock){
+    const b=a.onBlock;if(a.x+9>b[0]&&a.x-9<b[2])a.y=b[1];else{a.ground=false;a.onBlock=null;a.coyote=0.08;}
+  }else if(a.ground){
+    if(!hasGround(s,c)){a.ground=false;a.coyote=0.08;const t=trapAt(s,c,'g');a.lostOn=(t&&HOLE_TYPES.includes(t.type)&&t.collapsed)?t:null;}
+    else a.y=GY;
+  }else if(a.vy>=0&&prevY<=GY+1&&a.y>=GY&&hasGround(s,c)){a.y=GY;a.vy=0;a.ground=true;a.jumps=0;a.plan=null;a.airMul=1;a.glide=false;a.onBlock=null;a.justLanded=true;}
+  if(a.ground&&!a.onBlock){let t=trapAt(s,c,'g');if(t&&immune(a,t))t=null;
+    if(t&&(t.type==='sap'||(t.type==='moi'&&!a.bot))&&t.colT<0&&!t.collapsed){t.colT=(!a.bot&&S.skills.has('nhe'))?0.6:(t.type==='moi'?0.04:0.15);if(t.type==='moi')trollFx('MỒI THẬT ĐẤY!');}
+    if(t&&t.type==='sap2'&&!t.collapsed&&t.colT<0){
+      t.stand+=dt;t.onIt=S.time;
+      if(!t.cracked){t.cracked=true;t.stand=0;trollFx('RẮC…');}
+      else if(a.justLanded||t.stand>=0.35){t.colT=(!a.bot&&S.skills.has('nhe'))?0.6:(a.justLanded?0.06:0.12);trollFx('2 LỚP ĐÓ!');}
+    }
+    if(t&&t.type==='loxo'&&!t.used){t.used=true;a.ground=false;a.vy=-650;a.knockT=0.72;a.knockVx=-90;a.blame=t;fx('spring',a.x,a.y-50);addAssist(a,{type:'loxo',at:S.time});trollFx('BOING!');}   // bị hất vào bẫy khác mà chết thì học luôn lò xo   // hất ngược đúng 2 ô
+    if(t&&t.type==='dao'&&!a.bot&&!t.used){t.used=true;t.seen=true;S.revT=3;trollFx('ĐẢO PHÍM!');}
+    if(t&&t.type==='den'&&!a.bot&&!t.used){t.used=true;t.seen=true;S.darkT=1.5;trollFx('CÚP ĐIỆN!');}
+    if(t&&t.type==='lag'&&!t.used){t.used=true;t.seen=true;a.stuckT=0.6;a.vx=0;a.blame=t;addAssist(a,{type:'lag',at:S.time});trollFx('DÂY LEO QUẤN CHÂN!');fx('vine',a.x,GY);}
+    {const z=S.traps[s].find(q=>(q.type==='wind'||q.type==='belt')&&c>=q.col&&c<q.col+q.w);if(z)a.x+=(z.type==='wind'?-90:110)*dt;}
+    if(t&&t.type==='lun'&&a.justLanded){a.stuckT=0.45;trollFx('LÚN CHÂN!');}
+    if(t&&t.type==='toc'&&a.lastPortal!==t.id+':'+S.time.toFixed(0)){fx('portal',a.x,GY-22);a.lastPortal=t.id+':'+S.time.toFixed(0);a.x=Math.min(W-14,a.x+4*T);a.blame=t;addAssist(a,{type:'toc',at:S.time});fx('portal2',a.x,GY-22);trollFx('VÈO! DỊCH CHUYỂN');
+      if(!hasGround(S.screen,colAt(a.x))){a.ground=false;a.coyote=0;}if(a.bot)say('ơ… tôi đang ở đâu đây?!','angry',1.4);}
+    if(t&&t.type==='daotl'&&!t.used){t.used=true;t.seen=true;a.ground=false;a.onBlock=null;a.vy=-420;a.gflipT=0.5;a.blame=t;addAssist(a,{type:'daotl',at:S.time});trollFx('ĐẢO TRỌNG LỰC!');fx('rune',a.x,GY);}
+  }
+  a.anim+=Math.abs(a.vx)*dt;
+}
+function lagBack(a){const r=a.rb;a.rb=null;if(!r)return;
+  a.x=r.x;a.y=r.y;a.vy=0;a.onBlock=null;a.ground=r.g&&hasGround(S.screen,colAt(r.x));
+  if(!a.ground){a.knockT=0.5;a.knockVx=0;a.blame=r.t;}   // giật về giữa không trung: rơi thẳng xuống
+  trollFx('GIẬT LAG!');}
+function trig(t){if(!t.trig&&!t.used){t.trig=true;t.fallY=60;t.fallV=0;}}
+function updTraps(dt,a){
+  const c=colAt(a.x);
+  for(const t of S.traps[S.screen]){
+    if(immune(a,t))continue;
+    if((t.type==='sap'||t.type==='moi'||t.type==='sap2')&&t.colT>=0&&!t.collapsed){t.colT-=dt;if(t.colT<=0)t.collapsed=true;}
+    if(t.type==='sap2'&&t.onIt!==S.time)t.stand=0;
+    if(t.type==='moi'&&!a.ground&&c===t.col&&a.bot&&!(a.moiAt>S.time-1)){a.moiAt=S.time;addAssist(a,{type:'moi',at:S.time});}
+    if(NATK[t.type])t.clk=(t.clk||0)+dt;
+    if(t.type==='rot'&&!t.collapsed){const on=a.ground&&!a.onBlock&&c>=t.col&&c<t.col+t.w;if(on){t.stand+=dt;if(a.justLanded||t.stand>0.45){t.collapsed=true;a.lostOn=t;trollFx('VÁN MỤC GÃY!');fx('dust',t.col*T+20,GY);}}else t.stand=0;}
+    if(t.type==='lun'){const on=a.ground&&!a.onBlock&&c>=t.col&&c<t.col+t.w;if(on&&Math.abs(a.vx)<40){t.sink+=dt;if(t.sink>0.08&&!t.fx){t.fx=true;trollFx('LÚN…');}}else t.sink=0;}
+    if(t.type==='xu'&&!t.taken&&a.x+9>t.col*T+8&&a.x-9<t.col*T+32&&a.y-44<GY-76){t.taken=true;fx('coin',t.col*T+20,GY-80);pop(t.col*T+20,GY-100,'+1 xu','#d18a00');}
+    if(t.type==='tran'&&!t.tdrop&&!t.used&&a.ground&&!a.onBlock&&c===t.col){t.tdrop=true;t.dropT=0.12;trollFx('GAI TỤT!');}
+    if(t.type==='tran'&&t.tdrop&&!t.used){if(t.dropT>0)t.dropT-=dt;else{t.dropY=Math.min(GY,t.dropY+2400*dt);t.downT+=dt;if(t.downT>0.7)t.used=true;}}
+    if(t.type==='sap'&&!t.collapsed&&t.colT<0&&!a.ground&&a.vy>0&&c>=t.col-2&&c<t.col&&!t.natural){t.collapsed=true;a.lostOn=t;trollFx('SÀN SẬP!');fx('dust',t.col*T+40,GY);}   // nhảy tới gần cũng sập
+    if(t.type==='truot'&&!t.collapsed&&!a.ground&&c>=t.col-3&&c<t.col){t.collapsed=true;a.lostOn=t;trollFx('ĐẤT TRƯỢT!');}
+    if(t.type==='duoi'&&!t.trig&&!a.ground&&c>=t.col-2&&c<=t.col){t.trig=true;trollFx('GAI ĐUỔI!');}
+    if(t.type==='duoi'&&t.trig&&!t.moved&&t.off<80){t.off=Math.min(80,t.off+270*dt);if(t.off>=80&&!t.moved){t.moved=true;t.col+=2;t.off=0;}}
+    if(t.type==='trannha'&&!t.trig&&((!a.ground&&c>=t.col-1&&c<=t.col)||(a.ground&&c===t.col))){t.trig=true;trollFx('TRẦN SẬP!');}   // nhảy tới gần là sập đè; đi bộ vào ngay dưới thì trần sập, dừng trên đầu thành trần thấp
+    if(t.type==='may'){
+      if(t.cool>0)t.cool-=dt;if(t.zap>0)t.zap-=dt;
+      if(t.zap>0)fx('fire',t.col*T+20,GY-4);
+      if(t.chargeT>0){t.chargeT-=dt;if(t.chargeT<=0){t.zap=0.12;t.cool=0.9;trollFx('RỒNG PHUN LỬA!');}}
+      else if(t.cool<=0&&t.zap<=0&&c===t.col&&a.ground)t.chargeT=0.2;   // chỉ tích điện khi có người đi trên mặt đất bên dưới
+    }
+    if(t.type==='trannha'&&t.trig&&t.slabY<GY-92)t.slabY=Math.min(GY-92,t.slabY+1400*dt);
+    if(t.type==='bat'&&!t.popped&&a.x+9>=t.col*T&&a.x-9<=t.col*T+T&&a.y>GY-70){t.popped=true;t.popT=0.05;}
+    if(t.popped&&t.popT>0)t.popT-=dt;
+    if(t.type==='bat'&&t.popped&&t.popT<=0){t.upT=(t.upT||0)+dt;if(t.upT>0.9&&!(a.x+9>=t.col*T&&a.x-9<=t.col*T+T&&a.y>GY-70)){t.popped=false;t.upT=0;t.revealed=true;}}   // gai bật dựng 0,9 giây rồi thụt xuống, giẫm lại thì bật lại
+    if(t.type==='da'&&c>=t.col-2&&c<=t.col)trig(t);   // còn cách 2 ô là rơi: đi đều tốc độ thì trúng đầu
+    if(t.type==='bua'&&!a.bot&&!t.auto&&a.x>=(t.col-2)*T+20&&a.x<(t.col+1)*T)trig(t);
+    if(t.type==='bua'&&t.auto){if(t.used){t.safeT=(t.safeT??1.0)-dt;if(t.safeT<=0){t.used=false;t.trig=false;t.fallY=60;t.safeT=1.0;t.hangT=t.auto;}}
+      else if(!t.trig){t.hangT=(t.hangT??t.auto)-dt;if(t.hangT<=0)trig(t);}}
+    if(t.trig&&!t.used){
+      if(t.fallY<GY){t.fallV=(t.fallV||0)+3400*dt;t.fallY+=t.fallV*dt;if(t.fallY>=GY){t.fallY=GY;t.landT=0.25;fx('dust',t.col*T+20,GY);}}   // rơi có gia tốc như thật
+      else{t.landT-=dt;if(t.landT<=0)t.used=true;}
+    }
+  }
+}
+// Vật đặc: khối vô hình (luôn có) và trần sập (sau khi đã sập xuống)
+function solidBox(t){
+  const x0=t.col*T;
+  if(t.type==='khoi')return [x0+2,GY-118,x0+38,GY-82];
+  if(t.type==='trannha'&&t.trig&&t.slabY>=GY-92)return [x0,t.slabY-30,x0+40,t.slabY];
+  return null;
+}
+function bonk(a){
+  const py=a.prevY??a.y;
+  for(const t of S.traps[S.screen]){
+    const b=solidBox(t);if(!b)continue;
+    const ax1=a.x-9,ax2=a.x+9,head=a.y-44,feet=a.y;
+    if(!(ax2>b[0]&&ax1<b[2]&&head<b[3]&&feet>b[1]))continue;
+    const first=!t.shown;t.shown=true;t.seen=true;a.blame=t;if(first)fx('star',a.x,a.y-44);addAssist(a,{type:t.type,at:S.time});   // cụng vào khối rồi rơi chết vì bẫy khác thì học luôn khối
+    if(a.vy<0&&py-44>=b[3]-12){a.vy=220;a.y=b[3]+45;if(first||t.type==='khoi')trollFx('CỘP!');}   // nhảy lên cụng đầu
+    else if(a.vy>=0&&py<=b[1]+8){a.y=b[1];a.vy=0;a.ground=true;a.onBlock=b;a.jumps=0;a.plan=null;a.airMul=1;a.glide=false;} // đứng lên trên
+    else{a.x=a.x<(b[0]+b[2])/2?b[0]-10:b[2]+10;if(first)trollFx('CỘP!');}                       // đâm ngang
+  }
+}
+// ProGamer học hỏi: loại bẫy đã từng dính thì cả màn vô dụng với hắn
+const immune=(a,t)=>false; // đã đổi: ProGamer không miễn nhiễm mà học cách né
+function fx(kind,x,y){if(window.__fx)window.__fx(kind,x,y);}
+function addAssist(a,x){(a.assists=a.assists||[]).push(x);a.assist=x;}
+function trollFx(txt){S.trollFx={txt,t:0.9};}
+function hitTrap(a){
+  const ax1=a.x-9,ax2=a.x+9,ay1=a.y-44,ay2=a.y;
+  for(const t of S.traps[S.screen]){
+    if(immune(a,t))continue;
+    const x0=t.col*T;let b=null;
+    if(TIMED.includes(t.type)){const hb=hazBox(t,t.clk||0);if(hb&&ax2>hb[0]&&ax1<hb[2]&&ay2>hb[1]+2&&ay1<hb[3])return t;continue;}
+    if(t.type==='gai')b=[x0+6,GY-16,x0+34,GY];
+    else if(t.type==='duoi')b=[x0+6+t.off,GY-16,x0+34+t.off,GY];
+    else if(t.type==='may'&&t.zap>0)b=[x0+4,56,x0+36,GY];
+    else if(t.type==='co')b=[x0+12,GY-62,x0+30,GY];
+    else if(t.type==='trannha'&&t.trig&&t.slabY<GY-92)b=[x0,t.slabY-30,x0+40,t.slabY];
+    else if(t.type==='bat'&&t.popped&&t.popT<=0)b=[x0+4,GY-60,x0+36,GY];
+    else if((t.type==='da'||t.type==='bua')&&t.trig&&!t.used&&t.fallY<GY)b=[x0+4,t.fallY-34,x0+36,t.fallY];
+    else if(t.type==='tran'&&t.tdrop&&t.dropT<=0&&!t.used)b=[x0+4,t.dropY-40,x0+36,t.dropY];
+    else if(t.type==='lun'&&t.sink>=0.3)return t;
+    if(b&&ax2>b[0]&&ax1<b[2]&&ay2>b[1]+2&&ay1<b[3])return t;
+  }
+  return null;
+}
+function die(a,cause){
+  S.phase='dying';S.dieT=1.1;a.dead=true;a.vx=0;fx('burst',a.x,Math.min(a.y,GY)-22);
+  const name=cause==='ho'?'hố':(cause.skin||TRAPS[cause.type].name).toLowerCase();
+  const B=lv().buffs;
+  if(a.bot&&((B.includes('phoenix')&&!S.shieldUsed)||(B.includes('rewind')&&!S.rewindUsed))){
+    const type=cause==='ho'?'ho':cause.type,ph=B.includes('phoenix')&&!S.shieldUsed;
+    if(ph)S.shieldUsed=true;else S.rewindUsed=true;
+    S.troll+=20;const learned=!S.memory.has(type);S.memory.add(type);
+    for(const x of (a.assists||[]))if(S.time-x.at<2.5&&TRAPS[x.type])S.memory.add(x.type);
+    // chỗ hồi sinh: phượng hoàng = chỗ đứng an toàn gần nhất; tua thời gian = chỗ của khoảng 2 giây trước
+    const hs=(a.hist||[]).filter(h=>h.g&&hasGround(S.screen,colAt(h.x))&&!dangerAt(S.screen,colAt(h.x)));
+    const pos=ph?(hs[hs.length-1]||{x:24}):(hs.find(h=>h.t>=S.time-2.2)||hs[0]||{x:24});
+    fx(ph?'phoenix':'rewind',a.x,Math.min(a.y,GY)-20);
+    pop(Math.min(a.x,880),Math.min(a.y,GY)-70,(ph?'Hồi sinh!':'Tua thời gian!')+' +20 điểm troll','#e9a400');trollFx(ph?'HỒI SINH PHƯỢNG HOÀNG!':'TUA THỜI GIAN!');
+    say(ph?'tưởng tao chết à? phượng hoàng nhé 🔥':'khoan, tua lại cái đã ⏪','happy',2.4);chat(ph?'ổng HỒI SINH kìa 🔥🔥':'ổng tua thời gian?! hack à ⏪');
+    if(learned)setTimeout(()=>chat(`ProGamer đã học ${TRAPS[type]?TRAPS[type].name.toLowerCase():'cái hố'} rồi đó`,'mod_hiền',true),900);
+    S.dieT=0.8;S.afterDie=()=>{a.dead=false;a.x=pos.x;a.y=GY;a.ground=true;a.vy=0;a.vx=0;a.onBlock=null;a.knockT=0;a.stuckT=0;a.lagT=0;a.gflipT=0;a.dashT=0;a.pauseT=0.5;a.hist=[];a.assists=[];
+      fx(ph?'phoenix':'rewind',a.x,GY-22);S.phase='botrun';};
+    return;
+  }
+  if(a.bot&&B.includes('shield')&&!B.includes('phoenix')&&!S.shieldUsed){
+    const type=cause==='ho'?'ho':cause.type;S.shieldUsed=true;S.troll+=20;
+    const learned=!S.memory.has(type);S.memory.add(type);
+    fx('shield',a.x,Math.min(a.y,GY)-22);pop(Math.min(a.x,880),Math.min(a.y,GY)-70,'Khiên vỡ! +20 điểm troll','#e9a400');trollFx('KHIÊN VỠ!');
+    say('hên có khiên 😮‍💨 lần sau đừng hòng','angry',2.6);chat('KHIÊN VỠ RỒI 🛡💥');chat('ổng hết bất tử rồi nha');
+    S.afterDie=()=>{S.phase='place';S.botStart=S.screen;S.view=S.screen;resetScreen(S.screen);
+      overlay(`<h2>Khiên bất tử của ProGamer vỡ! 🛡💥</h2><p>Hắn không mất máu lần này (+20 điểm troll), nhưng ${learned?`đã học loại bẫy "${TRAPS[type].name}"`:'vẫn nhớ loại bẫy đó'}. Từ giờ dính bẫy là mất máu thật.</p>
+        <p>Bẫy khung ${S.screen+1} giữ nguyên, hắn chạy lại khung này.</p>
+        <div class="row"><button class="big" data-act="run">▶ Cho chạy tiếp</button></div>`);refreshPanel();};
+    return;
+  }
+  if(a.bot){
+    const type=cause==='ho'?'ho':cause.type;
+    const old=S.memory.has(type);
+    const gain=Math.round((old?10:40)*(hasPerk('crowd')?1.5:1));
+    S.lives--;S.troll+=gain;S.kills++;
+    pop(Math.min(a.x,880),Math.min(a.y,GY)-70,(old?'Câu đùa cũ: ':'')+'+'+gain+' điểm troll','#e9a400');
+    let learned=false;
+    if(!old){S.memory.add(type);learned=true;}
+    for(const x of (a.assists||[]))if(S.time-x.at<2.5&&x.type!==type&&TRAPS[x.type]&&!S.memory.has(x.type)){S.memory.add(x.type);const nm=TRAPS[x.type].name.toLowerCase();setTimeout(()=>chat(`ProGamer cũng học luôn ${nm} rồi đó`,'mod_hiền',true),1300);}   // học mọi bẫy góp phần trong 1,6 giây cuối
+    say(cause!=='ho'&&TRAPS[cause.type].troll?pick(LINES.trolled):pick(LINES.die),'angry',2.6);
+    chat(pick(CHAT.botdie));setTimeout(()=>chat(pick(CHAT.botdie)),350);
+    if(learned)setTimeout(()=>chat(`ProGamer đã học ${TRAPS[type].name.toLowerCase()}, lần sau ổng né đó`,'mod_hiền',true),900);
+    S.afterDie=()=>{
+      if(S.lives<=0){S.troll+=60;S.phase='flip';S.flipT=2.6;say('ĐỦ RỒI! GIỜ TỚI LƯỢT MÀY! 😡','angry',3);chat(pick(CHAT.flip));chat(pick(CHAT.flip));refreshPanel();return;}
+      setTimeout(hintPhaseA,1200);
+      S.phase='place';S.botStart=S.screen;S.view=S.screen;resetScreen(S.screen);
+      overlay(`<h2>ProGamer dính ${name}! 🎉</h2><p>+${gain} điểm troll${old?' (loại bẫy hắn đã nhớ nên chỉ được ít điểm, lần sau đổi kiểu bẫy nhé)':''}. Hắn còn <b>${S.lives}</b> mạng.</p>
+        ${learned?`<p>Hắn đã <b>học được</b> loại bẫy "${TRAPS[type].name}": cả màn này hắn biết mọi chỗ có loại đó và sẽ tìm cách né (nhảy ngắn rồi mới nhảy, chờ thời cơ, chạy vọt). Chỉ khi bạn bày ra chỗ không thể né thì hắn mới dính lại, và khi đó bạn chỉ được +10.</p>`:''}
+        <p>Bẫy chỉ đặt 1 lần nên khung ${S.screen+1} giữ nguyên. Hắn chạy lại từ đầu khung này, lần này đã biết bẫy vừa dính. Còn bẫy nào hắn chưa biết thì vẫn có cơ hội.</p>
+        <div class="row"><button class="big" data-act="run">▶ Cho chạy tiếp</button></div>`);
+      refreshPanel();
+    };
+  }else{
+    S.deaths++;
+    if(cause!=='ho'){cause.seen=true;}
+    say(cause!=='ho'&&cause.revenge?pick(LINES.revenge):pick(LINES.laugh),'happy',2.4);
+    chat(pick(CHAT.youdie));
+    S.php=Math.max(0,(S.php??5)-1);
+    S.afterDie=()=>{
+      if(S.php<=0){S.phase='shop';
+        overlay(`<h2>Bạn hết máu! 😵</h2><p>ProGamer thắng ván trả thù và cười vào mặt bạn trên sóng. Bạn chạy lại nửa sau từ <b>khung 1</b> với đủ ${S.phpMax} máu, bẫy giữ nguyên chỗ cũ (giờ bạn đã biết vài chỗ rồi đấy).</p>
+          <div class="row"><button class="big" data-act="retryB">Chạy lại nửa sau</button></div>`);
+        say('HAHAHA hết máu rồi kìa chat ơi 🤣','happy',3);chat('GG streamer 🤣');return;}
+      resetScreen(S.screen);S.actor=mkActor(false);S.dayCharge=1;S.revT=0;S.darkT=0;S.boostT=0;S.phase='playrun';};
+  }
+}
+function fallCause(a){return a.lostOn||a.blame||'ho';}
+function nextScreen(a){
+  if(a.bot){
+    if(S.screen<NF-1&&window.__autoRun){S.screen++;S.view=S.screen;resetScreen(S.screen);a.x=20;a.probed.clear();refreshPanel();}
+    else if(S.screen<NF-1){
+      S.screen++;S.botStart=S.screen;S.view=S.screen;S.phase='place';S.actor=null;
+      say(pick(['qua khung '+S.screen+' rồi nha chat 😎','ez, khung tiếp theo đâu?','map gì mà dễ ợt']),'happy',2.5);chat('ổng qua khung '+S.screen+' rồi kìa 😱');
+      overlay(`<h2>ProGamer qua khung ${S.screen}! 😏</h2><p>Giờ bạn đặt bẫy cho <b>khung ${S.screen+1}</b>. Nhớ là bẫy chỉ đặt 1 lần, và hắn đã học: <b>${[...S.memory].map(k=>TRAPS[k].name).join(', ')||'chưa học gì'}</b>.</p>
+        <div class="row"><button class="big" data-act="closeOv">Đặt bẫy khung ${S.screen+1}</button></div>`);refreshPanel();}
+    else{S.phase='lose';say(pick(LINES.clear),'happy',4);
+      overlay(`<h2>ProGamer qua hết 3 khung 😏</h2><p>Bạn thua màn này. Hắn còn ${S.lives} mạng và cười vào mặt bạn trên sóng livestream.</p>
+        <p>Mẹo: xem lại buff của hắn ở bảng bên dưới màn chơi. Mỗi buff đều có chỗ hở.</p>
+        <div class="row"><button class="big" data-act="retry">Chơi lại màn này</button></div>`);refreshPanel();}
+  }else{
+    if(S.screen<NF-1){S.phase='shop';skillShop();}
+    else levelDone();
+  }
+}
+function levelDone(){
+  S.phase='done';say('…hên thôi. Màn sau mày chết chắc 😒','angry',4);
+  writeSave(S.level+1);
+  if(S.level<LEVELS.length-1)trapShop();
+  else overlay(`<h2>Bạn phá đảo cả ${LEVELS.length} màn! 🏆</h2><p>Bạn đã hạ ProGamer ${S.kills} lần, và tự dính bẫy của chính mình ${S.deaths} lần.</p>
+    <p>Đây là bản demo để thử cảm giác chơi. Bạn thấy chỗ nào vui, chỗ nào ức chế quá thì ghi lại nhé.</p>
+    <div class="row"><button class="big" data-act="restart">Chơi lại từ đầu</button></div>`);
+  refreshPanel();
+}
+
+// ===== CỬA HÀNG =====
+function skillShop(start){
+  const items=Object.entries(SKILLS).map(([id,k])=>{const own=S.skills.has(id);
+    return `<div class="item"><b>${k.name} <span class="tag">${k.kind}</span></b><small>${k.desc}</small>
+    <button data-act="buySkill" data-arg="${id}" ${own||S.skillPts<k.cost?'disabled':''}>${own?'Đã có':'Mua · '+k.cost+' điểm'}</button></div>`;}).join('');
+  S.shopStart=!!start;
+  overlay(start?`<h2>Bạn giờ là ProGamer 😈</h2><p>Tặng bạn <b>20 điểm kỹ năng</b> khởi đầu. Bạn đang có <b>${S.skillPts}</b> điểm. Né mỗi bẫy được thêm +10, mua thêm kỹ năng giữa các khung hoặc ở bảng bên dưới màn chơi.</p>
+    <div class="shop">${items}</div><div class="row"><button class="big" data-act="closeOv">Bắt đầu chạy</button></div>`
+   :`<h2>Qua khung ${S.screen+1}!</h2><p>Bạn có <b>${S.skillPts}</b> điểm kỹ năng (né mỗi bẫy được +10).</p>
+    <div class="shop">${items}</div><div class="row"><button class="big" data-act="contShop">Sang khung ${S.screen+2}</button></div>`);
+}
+// ===== THẺ NÂNG CẤP: qua màn chọn 1 trong 3 thẻ (bẫy theo lịch luôn tự mở để màn sau chắc chắn qua được) =====
+const PERKS={
+  early:{ic:'🗝',name:'Mở sớm bẫy',kind:'Bẫy',desc:()=>{const k=nextLocked();return k?`Mở ngay "${TRAPS[k].name}" (đúng lịch phải chờ tới màn sau).`:'';},ok:()=>!!nextLocked()},
+  slot4:{ic:'➕',name:'Thêm ô bẫy',kind:'Đặt bẫy',desc:()=>'Mỗi khung đặt được 4 bẫy thay vì 3.'},
+  bua2:{ic:'🔨',name:'Búa đôi',kind:'Đặt bẫy',desc:()=>'Mỗi khung treo được 2 búa thay vì 1.'},
+  crowd:{ic:'📣',name:'Khán giả cuồng',kind:'Điểm',desc:()=>'Mỗi lần ProGamer dính bẫy được thêm 50% điểm troll.'},
+  hp1:{ic:'❤',name:'Tim dự phòng',kind:'Trả thù',desc:()=>'Lúc đảo vai bạn có thêm 1 máu (6 thay vì 5).'},
+  djump:{ic:'🦘',name:'Nhảy đôi',kind:'Trả thù',desc:()=>'Lúc đảo vai: bấm nhảy lần nữa giữa không trung.'},
+  nhe:{ic:'🪶',name:'Chân Nhẹ (miễn phí)',kind:'Trả thù',desc:()=>SKILLS.nhe.desc,ok:()=>!S.skills.has('nhe')},
+  day:{ic:'🛡',name:'Da Dày (miễn phí)',kind:'Trả thù',desc:()=>SKILLS.day.desc,ok:()=>!S.skills.has('day')},
+  luot:{ic:'💨',name:'Lướt (miễn phí)',kind:'Trả thù',desc:()=>SKILLS.luot.desc,ok:()=>!S.skills.has('luot')},
+  soi:{ic:'👁',name:'Soi Bẫy (miễn phí)',kind:'Trả thù',desc:()=>SKILLS.soi.desc,ok:()=>!S.skills.has('soi')},
+};
+function nextLocked(){for(let k=S.level+2;k<UNLOCK_AT.length;k++)if(UNLOCK_AT[k]&&!S.unlocked.has(UNLOCK_AT[k]))return UNLOCK_AT[k];return null;}
+const hasPerk=k=>!!(S.perks&&S.perks.has(k));
+const maxTraps=()=>hasPerk('slot4')?4:3,maxBua=()=>hasPerk('bua2')?2:1;
+function dealCards(){const pool=Object.keys(PERKS).filter(k=>!hasPerk(k)&&(!PERKS[k].ok||PERKS[k].ok()));
+  let seed=S.level*9301+(S.troll||0)*7;const r=()=>{seed=(seed*16807+11)%2147483647;return seed/2147483647;};
+  const out=[];while(out.length<3&&pool.length)out.push(pool.splice(Math.floor(r()*pool.length),1)[0]);return out;}
+const TRAP_PRICE=40;
+function trapShop(){
+  const id=UNLOCK_AT[S.level+1];if(id)S.unlocked.add(id);
+  const nx=LEVELS[S.level+1],d=id&&TRAPS[id],nb=newBuffs(nx,lv());
+  if(!S.cards||S.cardsFor!==S.level){S.cards=dealCards();S.cardsFor=S.level;S.picked=null;}
+  const cards=S.cards.map(k=>{const p=PERKS[k],on=S.picked===k;return `<button class="card${on?' on':''}" data-act="pickPerk" data-arg="${k}" ${S.picked&&!on?'disabled':''}><span class="ci">${p.ic}</span><b>${p.name}</b><i>${p.kind}</i><small>${p.desc()}</small></button>`;}).join('');
+  overlay(`<h2>Qua màn ${S.level+1}: ${lv().story.t}! 🎉</h2><p class="an">💭 ${lv().story.an}</p><p>Bạn có <b>${S.troll}</b> điểm troll. Tiến trình đã được lưu.</p>
+    <div class="duo"><div><b>Bạn mở khóa</b><br>${d?`${GROUPS[d.g].icon} <b>${d.name}</b>: ${d.info[0]}`:'Đã đủ mọi loại bẫy.'}</div>
+    <div><b>ProGamer học được</b><br>${nb.length?nb.map(b=>'<b>'+b.name+'</b>: '+b.short).join('<br>'):'Không có chiêu mới, nhưng có '+nx.lives+' máu.'}</div></div>
+    <p><b>Chọn 1 trong 3 thẻ:</b></p><div class="cards">${cards}</div>
+    <p>Màn sau: <b>${nx.story.t}</b> <small>(${nx.story.k})</small>, ProGamer có <b>${nx.lives} máu</b>.</p>
+    <div class="row"><button class="big" data-act="nextLevel" ${S.cards.length&&!S.picked?'disabled title="Chọn 1 thẻ trước đã"':''}>Sang màn ${S.level+2}</button></div>`);
+}
+function trapShopOld(){
+  const nx=LEVELS[S.level+1],id=UNLOCK_AT[S.level+1],d=id&&TRAPS[id];
+  const card=d?`<div class="item"><b>${GROUPS[d.g].icon} ${d.name} <span class="tag" style="background:${GROUPS[d.g].color}">${GROUPS[d.g].name}</span></b><small>${d.info[0]}</small>
+    <button data-act="buyTrap" data-arg="${id}" ${S.unlocked.has(id)||S.troll<TRAP_PRICE?'disabled':''}>${S.unlocked.has(id)?'Đã mở ✓':'Mở khóa · '+TRAP_PRICE+' điểm troll'}</button></div>`:'<p>Bạn đã có đủ mọi loại bẫy. Màn cuối là bài thi tổng hợp.</p>';
+  overlay(`<h2>Qua màn ${S.level+1}: ${lv().story.t}! 🎉</h2><p>Bạn có <b>${S.troll}</b> điểm troll. Tiến trình đã được lưu.</p>
+    <p>Màn sau: <b>${nx.story.t}</b> <small>(${nx.story.k})</small>. ProGamer có <b>${nx.lives} máu</b> và dùng: <b>${buffNames(nx)}</b>.</p>
+    <div class="shop">${card}</div><div class="row"><button class="big" data-act="nextLevel" ${d&&!S.unlocked.has(id)&&S.troll>=TRAP_PRICE?'disabled title="Mua bẫy mới trước đã"':''}>Sang màn ${S.level+2}</button></div>`);
+}
+// ===== LƯU TIẾN TRÌNH =====
+const SAVE_KEY='caibay_save_v2';
+function writeSave(nextLevel){try{const old=readSave();const best=Math.max(old?old.best:0,nextLevel);
+  localStorage.setItem(SAVE_KEY,JSON.stringify({level:Math.min(nextLevel,LEVELS.length-1),best,troll:S.troll,unlocked:[...S.unlocked],skills:[...S.skills],perks:[...(S.perks||[])],skillPts:S.skillPts,kills:S.kills,deaths:S.deaths}));}catch(e){}}
+function readSave(){try{return JSON.parse(localStorage.getItem(SAVE_KEY)||'null');}catch(e){return null;}}
+function loadSave(){const v=readSave();if(!v||window.__autoRun)return;S.level=v.level;S.troll=v.troll;S.unlocked=new Set(v.unlocked);S.skills=new Set(v.skills);S.perks=new Set(v.perks||[]);S.skillPts=v.skillPts||0;S.kills=v.kills||0;S.deaths=v.deaths||0;}
+function goLevel(i){const v=readSave();S.level=i;S.unlocked=new Set(BASE_TRAPS);for(let k=1;k<=i;k++)if(UNLOCK_AT[k])S.unlocked.add(UNLOCK_AT[k]);if(v)for(const u of v.unlocked)S.unlocked.add(u);startLevel();}
+function levelSelect(){const v=readSave(),best=v?v.best:0;
+  overlay(`<h2>Chọn màn</h2><div class="lvgrid">${LEVELS.map((L,i)=>`<button class="lvb" data-act="pickLevel" data-arg="${i}" ${i>best?'disabled':''}><b>${i+1}</b><span>${L.story.t}</span><small>${i>best?'🔒':L.story.k}</small></button>`).join('')}</div>
+   <div class="row"><button data-act="closeOvRefresh">Đóng</button></div>`);}
+// ===== KHUNG CHAT LIVESTREAM =====
+const msgsEl=document.getElementById('msgs');
+const VIEWERS=['tuan_gaming','meo_beo','ga_con_99','ngu_lam_luon','be_bo','sv_nam_cuoi','bac_tu_ba_don','ProFan123','hater_chuyen_nghiep','co_ba_ban_xoi','tho_san_bug','pikachu_vn'];
+const TROLLS_V=['chuyen_gia_troll','thanh_nien_tot_bung'];
+const nameColor=n=>{let h=0;for(const ch of n)h=(h*31+ch.charCodeAt(0))%360;return `hsl(${h} 70% 68%)`;};
+function chat(text,name,mod){
+  if(!msgsEl)return;name=name||pick(VIEWERS);
+  const d=document.createElement('div');d.className='m'+(mod?' mod':'');
+  if(mod){const i=document.createElement('i');i.textContent='MOD';d.appendChild(i);}
+  const b=document.createElement('b');b.textContent=name+': ';b.style.color=mod?'#e9a400':nameColor(name);d.appendChild(b);
+  d.appendChild(document.createTextNode(text));msgsEl.appendChild(d);
+  while(msgsEl.children.length>60)msgsEl.firstChild.remove();
+  msgsEl.scrollTop=msgsEl.scrollHeight;
+}
+const CHAT={
+  place:['đặt bẫy lẹ đi, ProGamer đợi kìa','hôm nay ổng có buff gì vậy?','ai cược ổng chết ở khung mấy?','làm map ác vô 😈','hóng 🍿'],
+  botrun:['GOGOGO','ổng sắp chết kìa 👀','F5 F5','ez cho ổng rồi','hahaha','nín thở…'],
+  playrun:['tới lượt streamer bị troll rồi 🤣','né đi né đi','ổng đặt bẫy ác lắm đó','cố lên!!','tin MOD thôi nha'],
+  botdie:['KEKW 🤣','CLIP LẠI!!','trap gì vậy trời 🤣','ProGamer -1 mạng ☠️','chat ơi ổng tức kìa','ĐỈNH 👏'],
+  dodge:['học nhanh ghê','pro thật 👏','né đẹp','đổi bẫy đi bạn ơi','ổng nhớ dai lắm'],
+  youdie:['gậy ông đập lưng ông 🤣','bẫy của mình mà cũng dính 🤣','F trong chat','lại nữa à 😭','ProGamer cười kìa'],
+  flip:['ĐẢO VAI KÌA!!!','giờ mới vui nè 🍿','ProGamer trả thù 😈','chạy đi streamer ơi'],
+};
+const BUFF_HINT={
+  eagle:['Mắt Diều Hâu đang nhảy thì mù tịt, đặt bẫy ẩn ngay chỗ ổng đáp xem 👀','Mắt Diều Hâu chỉ nhìn được 2 ô trước mặt thôi'],
+  careful:['Cẩn Thận không bao giờ ngó lên trần 😏','Cẩn Thận dừng lại dò ở mép hố, đặt cát lún đúng chỗ đó 😈','ổng tham tiền lắm, thấy xu là quên cả cẩn thận'],
+  double:['ổng nhảy đôi khi chỗ đáp có bẫy, chặn luôn chỗ đáp xa thử','nhảy đôi thì vẫn phải đi bộ tới mép, gai trần tụt bắt người đi bộ đó'],
+  eye:['Thiên Nhãn thấy cả khi đang bay, nhưng vẫn không ngó lên trần','bẫy trên đầu với bẫy lộ trá hình mới qua mặt được Thiên Nhãn'],
+  phoenix:['ổng hồi sinh tại chỗ 1 lần, cứ hy sinh 1 bẫy rẻ trước','hồi sinh xong ổng đứng ngay chỗ cũ, đặt thêm bẫy ngay phía trước'],
+  clone:['phân thân dò được 3 lần, dụ ổng phí phân thân vào mấy chỗ vô hại','phân thân chỉ dò chỗ đáp, không dò trên trần'],
+  blink:['dịch chuyển xuyên cả cờ với gai, chỉ có chỗ ổng hiện ra là chặn được','ổng hiện ra đúng cách 4 ô, đặt bẫy ẩn chờ sẵn'],
+  rewind:['ổng tua thời gian được 1 lần mỗi màn, phải hạ thêm 1 lần nữa','tua rồi ổng nhớ bẫy, lần sau phải dùng bẫy khác'],
+  dash:['ổng có Lướt 1 lần mỗi mạng, lướt đúng 4 ô, đặt bẫy ngay chỗ ổng lướt tới','Lướt sát đất nên cờ giả với gai bật chặn được đường lướt'],
+  bait:['ổng ném dép dò chỗ đáp đó, đặt sàn hai lớp ở chỗ đáp đi','dụ ổng ném phí dép vào bẫy mồi trước','dép chỉ dò đúng 1 ô, chỗ cất cánh với trên trần thì dép không dò'],
+  shield:['ổng có khiên bất tử 1 lần, cứ hy sinh 1 cái bẫy rẻ trước đi','khiên chỉ đỡ 1 lần thôi, lần sau là chết thật'],
+  fly:['ổng lượn trên không lâu lắm, đá rơi với trần sập là khắc tinh','lượn thì bay xa nhưng chậm, búa thả lúc đó là trúng'],
+};
+function hintPhaseA(){
+  const opts=[];
+  for(const b of lv().buffs)opts.push(...BUFF_HINT[b]);
+  const fresh=TROLLS.filter(k=>!S.memory.has(k));
+  if(fresh.length){const k=pick(fresh);opts.push(`ổng chưa từng gặp ${TRAPS[k].name.toLowerCase()} đâu 🤫`);}
+  opts.push('ổng chạy tới đâu là nhảy sát mép tới đó, đáp cách chỗ nguy hiểm khoảng 2 ô');
+  chat(pick(opts),'mod_hiền',true);
+}
+const region=c=>c<8?'đầu khung':c<16?'giữa khung':'cuối khung';
+const HINT_TXT={
+  sap:r=>`${r} có sàn sập đó, coi chừng chỗ đáp`, moi:r=>`${r} có sàn sập (bẫy mồi giờ là thật đó!)`,
+  bat:r=>`${r} có gai ngầm, nhảy qua thôi`, truot:r=>`đất ${r} lỏng lắm, đi bộ qua thôi đừng nhảy tới gần`,
+  khoi:r=>`${r} có cái gì vô hình trên đầu, đừng nhảy cao`, trannha:r=>`trần ${r} trông kì kì, đừng nhảy dưới đó`,
+  co:r=>`cờ ở ${r} là cờ GIẢ nha`, loxo:r=>`đừng giẫm lò xo ${r}, nó hất ngược đó`,
+  duoi:r=>`gai ${r} biết chạy theo đó, nhảy xa ra`, dao:r=>`${r} có ô đảo phím, giẫm vô là loạn tay`,
+  sap2:r=>`${r} có sàn hai lớp, giẫm lần 2 là sập`,
+  may:r=>`mây ${r} là mây sấm, chạy vọt qua (Lướt) đừng đi bộ`, bang:r=>`${r} có băng, nhảy TRƯỚC khi tới băng`, toc:r=>`mũi tên ${r} là bệ phóng, giẫm vô là bay tới 4 ô`,
+  lag:r=>`${r} có ô lag, giẫm vô là giật về chỗ cũ`, den:r=>`${r} có ô cúp điện, nhớ đường trước đi`,
+  bua:r=>`${r} có búa treo, chờ nó rơi rồi hẵng chạy`, da:r=>`${r} có đá treo, khựng lại 1 nhịp rồi chạy`,
+  tran:r=>`gai trần ${r} tụt xuống khi đi bộ dưới nó, nhảy qua đi`,
+  lun:r=>`${r} có cát lún, đi liên tục đừng dừng lại`, gai:r=>`${r} có gai, nhìn kỹ chỗ đáp`, ho:r=>`${r} có thêm hố, nhảy sớm chút`,
+};
+const TROLL_HINT=['nhảy đại đi, an toàn 100% 😇','khung này không có bẫy đâu tin tui','đứng im 10 giây là qua màn 🤡','cứ nhảy vô cờ là thắng'];
+function queueHints(){
+  const list=S.traps[S.screen].filter(t=>t.revenge);let at=1.2;
+  for(const t of list){const f=HINT_TXT[t.type];if(f)S.hintQ.push({at,text:f(region(t.col)),mod:true});at+=1.3;}
+  if(Math.random()<0.6)S.hintQ.push({at:at+0.6,text:pick(TROLL_HINT),name:pick(TROLLS_V)});
+}
+
+// ===== VÒNG LẶP =====
+function update(dt){
+  S.time=(S.time||0)+dt;updFx(dt);
+  if(S.speech.t>0)S.speech.t-=dt;
+  if(ovEl.style.display!=='flex'){
+    if(S.banner){S.banner.t-=dt;if(S.banner.t<=0)S.banner=null;}
+    for(const h of S.hintQ)h.at-=dt;
+    while(S.hintQ.length&&S.hintQ[0].at<=0){const h=S.hintQ.shift();chat(h.text,h.mod?'mod_hiền':h.name,h.mod);}
+    S.chatT-=dt;
+    if(S.chatT<=0){S.chatT=2.5+Math.random()*3;const pool=S.phase==='place'?CHAT.place:S.phase==='botrun'?CHAT.botrun:S.phase==='playrun'?CHAT.playrun:null;if(pool)chat(pick(pool));}
+  }
+  if(S.phase==='place'&&S.traps&&S.traps[S.view])for(const t of S.traps[S.view])if(t.natural&&NATK[t.type])t.clk=(t.clk||0)+dt;
+  if(S.trollFx){S.trollFx.t-=dt;if(S.trollFx.t<=0)S.trollFx=null;}
+  if(S.flash){S.flash.t-=dt;if(S.flash.t<=0)S.flash=null;}
+  for(const p of S.pops){p.t-=dt;p.y-=28*dt;}S.pops=S.pops.filter(p=>p.t>0);
+  if(S.proj){const p=S.proj;p.t+=dt;if(p.t>=p.T){const got=baitTile(p.s,p.c);S.proj=null;fx('poof',p.c*T+20,GY-6);
+    if(got.length){trollFx('DÉP DÒ RA: '+got[0].toUpperCase());chat(`dép dò ra ${got.join(', ')} rồi 😱`);say(got[0].startsWith('…')?'không sao, an toàn 😎':'thấy chưa, tao biết ngay 😏','happy',1.8);}}}
+  if(S.phase==='botrun'||S.phase==='playrun'){
+    const a=S.actor;
+    if(a.bot)botThink(a,dt);else playerCtl(a,dt);
+    physics(a,dt);bonk(a);updTraps(dt,a);
+    if(!a.bot)awardPass(a);
+    if(a.bot||a.inv<=0){
+      const t=hitTrap(a);
+      if(t){
+        if(!a.bot&&(t.type==='gai'||t.type==='bat')&&S.skills.has('day')&&S.dayCharge>0){S.dayCharge--;a.inv=0.9;pop(a.x,a.y-60,'Da Dày đỡ 1 đòn!','#2f6fd6');}
+        else{die(a,t);return;}
+      }
+    }
+    if(a.y>H+40){die(a,fallCause(a));return;}
+    if(a.x>W-12)nextScreen(a);
+  }else if(S.phase==='dying'){
+    const a=S.actor;if(a.y<=H)updTraps(dt,a);
+    S.dieT-=dt;if(S.dieT<=0){const f=S.afterDie;S.afterDie=null;f&&f();}
+  }else if(S.phase==='flip'){S.flipT-=dt;if(S.flipT<=0)startPlayRun();}
+}
+
+// ===== VẼ =====
+// ===== ART: NỀN THEO TRUYỆN, NHÂN VẬT STICKER, HIỆU ỨNG =====
+// Lớp sticker: nhân vật, bẫy và hiệu ứng vẽ chung vào một canvas phụ, rồi dán lên màn hình kèm viền trắng + bóng đổ,
+// nên mọi thứ trông như sticker dán lên màn hình livestream.
+const mainCtx=ctx;
+const stkCv=document.createElement('canvas');stkCv.width=W;stkCv.height=H;const stkCtx=stkCv.getContext('2d');
+const STICKER_FILTER='drop-shadow(1.6px 0 0 #1d1b1f) drop-shadow(-1.6px 0 0 #1d1b1f) drop-shadow(0 1.6px 0 #1d1b1f) drop-shadow(0 -1.6px 0 #1d1b1f) drop-shadow(2px 3px 0 rgba(20,16,24,.18))';
+const STICKQ=[];
+const bgCache=new Map();
+function rnd01(seed){let x=Math.sin(seed*999.13)*43758.5453;return x-Math.floor(x);}
+function shade(hex,k){const n=parseInt(hex.slice(1),16);let r=n>>16,g=(n>>8)&255,b=n&255;
+  const f=v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)));return '#'+((1<<24)|(f(r)<<16)|(f(g)<<8)|f(b)).toString(16).slice(1);}
+// Mỗi kiểu cảnh là danh sách lớp vẽ
+const SCENE={
+  garden:['hills','trees','fence','flowers'],vine:['hills','clouds','beanstalk'],cloud:['clouds','clouds2','sun'],castle:['bricks','windows','banners'],
+  forest:['hills','pines','pines2'],temple:['hills','pagoda','lanterns'],cave:['caveback','stalactites','glow'],sea:['sun','waves','fish'],
+  palace:['columns','roofs','lanterns'],mountain:['mountains','pines','clouds'],village:['hills','houses','trees'],island:['sun','waves','palms','gold'],
+  kitchen:['tiles','shelves','pots'],house:['wallpaper','windows','frames'],river:['hills','river','reeds'],festival:['hills','houses','lanterns','flags'],
+  desert:['sun','dunes','cactus'],market:['dunes','tents','lanterns'],battle:['mountains','smoke','flags'],bamboo:['hills','bamboo','bamboo2'],
+  library:['wallpaper','bookshelves','candles'],tower:['bricks','windows','chains'],volcano:['mountains','lava','smoke'],snow:['mountains','pines','snow'],
+  dream:['stars','clocks','stairs'],city:['stars','cityflip','clocks'],dragon:['caveback','lava','bones','stalactites']};
+function paintBg(L,s){
+  const key=S.level+':'+s;if(bgCache.has(key))return bgCache.get(key);
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');if(!c.fillRect){bgCache.set(key,cv);return cv;}
+  const st=L.story,pal=st.pal,sc=L.screens[s],kind=sc.bg||'garden',seed=S.level*7+s*3+1;
+  const g=c.createLinearGradient(0,56,0,GY);g.addColorStop(0,pal[0]);g.addColorStop(1,pal[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
+  const R=i=>rnd01(seed+i);
+  for(const layer of (SCENE[kind]||SCENE.garden))LAYERS[layer]&&LAYERS[layer](c,pal,R);
+  // mặt đất theo truyện
+  c.fillStyle=pal[2];c.fillRect(0,GY,W,H-GY);c.fillStyle=shade(pal[2],0.18);c.fillRect(0,GY,W,5);
+  for(let i=0;i<60;i++){c.fillStyle=shade(pal[2],R(i)>.5?0.08:-0.12);c.fillRect(R(i+100)*W,GY+8+R(i+200)*(H-GY-12),3+R(i+300)*6,2);}
+  doodlify(c,pal);
+  bgCache.set(key,cv);return cv;
+}
+// Chuyển cảnh màu thành tranh vẽ tay: viền mực đen ở chỗ đổi mảng màu, mảng màu chỉ còn lớp màu nước nhạt trên giấy
+function doodlify(c,pal){if(!c.getImageData)return;const im=c.getImageData(0,0,W,H),d=im.data,N=W*H,q=new Float32Array(N);
+  for(let i=0;i<N;i++){const r=d[i*4],g=d[i*4+1],b=d[i*4+2];q[i]=r*0.3+g*0.59+b*0.11;}
+  const out=c.createImageData(W,H),o=out.data,ink=new Uint8Array(N);
+  for(let y=57;y<H-1;y++)for(let x=1;x<W-1;x++){const wy=Math.min(H-2,Math.max(57,y+Math.round(Math.sin(x*0.045+y*0.01)*1.2))),i=wy*W+x;
+    const dif=(j,k)=>Math.abs(q[j]-q[k])+Math.abs(d[j*4]-d[k*4])*0.35+Math.abs(d[j*4+2]-d[k*4+2])*0.35;if(dif(i,i+1)>24||dif(i,i+W)>24)ink[y*W+x]=1;}
+  const pr=[251,248,240];
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,k=i*4;
+    let r=pr[0]+(d[k]-pr[0])*0.22,g=pr[1]+(d[k+1]-pr[1])*0.22,b=pr[2]+(d[k+2]-pr[2])*0.22;
+    if(y>=GY){r=pr[0]+(d[k]-pr[0])*0.12;g=pr[1]+(d[k+1]-pr[1])*0.12;b=pr[2]+(d[k+2]-pr[2])*0.12;}
+    if(y%28===14&&y>56&&y<GY){r-=10;g-=6;b+=2;}                                   // dòng kẻ vở mờ
+    const n=(x*73+y*151)%97;r-=n%5;g-=n%5;b-=n%5;                                  // vân giấy
+    if(y>56&&(ink[i]||(x>0&&ink[i-1]))){r=g=b=34;}
+    o[k]=r;o[k+1]=g;o[k+2]=b;o[k+3]=255;}
+  c.putImageData(out,0,0);
+  // mặt đất: một nét bút dày run tay + nét gạch chéo
+  c.strokeStyle='#1d1b1f';c.lineWidth=3.2;c.lineCap='round';c.beginPath();for(let x=0;x<=W;x+=8){const y=GY+Math.sin(x*0.07)*1.2+Math.sin(x*0.013)*1.5;x?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();
+  c.lineWidth=1.4;c.strokeStyle='rgba(29,27,31,.35)';for(let x=10;x<W;x+=22){c.beginPath();c.moveTo(x,GY+12);c.lineTo(x+10,GY+4);c.stroke();}
+}
+const LAYERS={
+  hills(c,p,R){c.fillStyle=shade(p[3],0.55);c.beginPath();c.moveTo(0,GY);for(let x=0;x<=W;x+=40)c.lineTo(x,GY-70-Math.sin(x/130+R(1)*6)*30);c.lineTo(W,GY);c.fill();
+    c.fillStyle=shade(p[3],0.35);c.beginPath();c.moveTo(0,GY);for(let x=0;x<=W;x+=40)c.lineTo(x,GY-30-Math.sin(x/90+R(2)*6)*16);c.lineTo(W,GY);c.fill();},
+  mountains(c,p,R){c.fillStyle=shade(p[3],0.5);c.beginPath();c.moveTo(0,GY);for(let i=0;i<7;i++){const x=i*170+R(i)*40;c.lineTo(x+60,GY-150-R(i+9)*90);c.lineTo(x+150,GY);}c.lineTo(W,GY);c.fill();
+    c.fillStyle='rgba(255,255,255,.7)';for(let i=0;i<7;i++){const x=i*170+R(i)*40+60,y=GY-150-R(i+9)*90;c.beginPath();c.moveTo(x,y);c.lineTo(x-18,y+26);c.lineTo(x+18,y+26);c.fill();}},
+  trees(c,p,R){for(let i=0;i<9;i++){const x=R(i)*W,h=60+R(i+20)*50;c.fillStyle=shade(p[2],-0.2);c.fillRect(x-4,GY-h,8,h);c.fillStyle=shade(p[3],0.15+R(i)*0.2);c.beginPath();c.arc(x,GY-h,26+R(i+5)*12,0,7);c.fill();}},
+  pines(c,p,R){for(let i=0;i<12;i++){const x=R(i+3)*W,h=70+R(i+30)*60;c.fillStyle=shade('#3f8a4f',-0.15+R(i)*0.25);c.beginPath();c.moveTo(x,GY-h);c.lineTo(x-24,GY);c.lineTo(x+24,GY);c.fill();}},
+  pines2(c,p,R){for(let i=0;i<10;i++){const x=R(i+50)*W,h=110+R(i+60)*60;c.fillStyle=shade('#2f6b3c',-0.2);c.beginPath();c.moveTo(x,GY-h);c.lineTo(x-30,GY);c.lineTo(x+30,GY);c.fill();}},
+  fence(c,p){c.fillStyle='#fff6e0';for(let x=0;x<W;x+=22){c.fillRect(x,GY-34,10,34);c.beginPath();c.moveTo(x,GY-34);c.lineTo(x+5,GY-42);c.lineTo(x+10,GY-34);c.fill();}c.fillRect(0,GY-26,W,5);},
+  flowers(c,p,R){for(let i=0;i<40;i++){c.fillStyle=['#ff6b8a','#ffd23f','#ffffff','#b388ff'][i%4];c.beginPath();c.arc(R(i+70)*W,GY-4-R(i+80)*10,3,0,7);c.fill();}},
+  clouds(c,p,R){c.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<6;i++){const x=R(i+11)*W,y=90+R(i+12)*120;for(const [dx,dy,r] of [[0,0,26],[24,-10,30],[52,0,24]]){c.beginPath();c.arc(x+dx,y+dy,r,0,7);c.fill();}}},
+  clouds2(c,p,R){c.fillStyle='rgba(255,255,255,.95)';for(let i=0;i<5;i++){const x=R(i+41)*W,y=GY-30-R(i+42)*40;for(const [dx,dy,r] of [[0,0,40],[40,-14,46],[86,0,38]]){c.beginPath();c.arc(x+dx,y+dy,r,0,7);c.fill();}}},
+  sun(c,p){c.fillStyle='rgba(255,214,80,.9)';c.beginPath();c.arc(820,120,40,0,7);c.fill();c.fillStyle='rgba(255,214,80,.25)';c.beginPath();c.arc(820,120,62,0,7);c.fill();},
+  beanstalk(c,p){c.strokeStyle='#3f9b3f';c.lineWidth=26;c.lineCap='round';c.beginPath();c.moveTo(480,GY);for(let y=GY;y>56;y-=40)c.lineTo(480+Math.sin(y/50)*40,y);c.stroke();
+    c.fillStyle='#62c462';for(let y=GY-30;y>70;y-=55){c.beginPath();c.ellipse(480+Math.sin(y/50)*40+(y%110?36:-36),y,26,12,(y%110?0.4:-0.4),0,7);c.fill();}},
+  bricks(c,p){c.fillStyle=shade(p[2],0.45);c.fillRect(0,56,W,GY-56);c.strokeStyle=shade(p[2],0.25);c.lineWidth=2;for(let y=56;y<GY;y+=24){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();for(let x=((y/24)%2)*30;x<W;x+=60){c.beginPath();c.moveTo(x,y);c.lineTo(x,y+24);c.stroke();}}},
+  windows(c,p){for(let i=0;i<5;i++){const x=80+i*200;c.fillStyle=shade(p[3],-0.3);c.beginPath();c.moveTo(x,250);c.lineTo(x,150);c.arc(x+30,150,30,Math.PI,0);c.lineTo(x+60,250);c.fill();c.fillStyle='rgba(255,230,150,.5)';c.fillRect(x+8,160,44,84);}},
+  banners(c,p){for(let i=0;i<6;i++){const x=40+i*170;c.fillStyle=p[3];c.beginPath();c.moveTo(x,60);c.lineTo(x+40,60);c.lineTo(x+40,150);c.lineTo(x+20,135);c.lineTo(x,150);c.fill();}},
+  pagoda(c,p){c.fillStyle=shade(p[3],-0.3);for(let k=0;k<3;k++){const y=GY-40-k*55,w=180-k*40;c.beginPath();c.moveTo(700-w/2-20,y);c.quadraticCurveTo(700,y-30,700+w/2+20,y);c.fill();c.fillRect(700-w/2+20,y,w-40,40);}},
+  lanterns(c,p,R){c.strokeStyle='rgba(60,40,30,.5)';c.lineWidth=1.5;c.beginPath();c.moveTo(0,90);c.quadraticCurveTo(W/2,140,W,90);c.stroke();for(let i=1;i<12;i++){const x=i*80,y=90+Math.sin(i/11*Math.PI)*45;c.fillStyle=i%2?'#e8433a':'#ffb300';c.beginPath();c.ellipse(x,y+14,10,13,0,0,7);c.fill();}},
+  flags(c,p){for(let i=0;i<8;i++){c.fillStyle=['#e8433a','#ffd23f','#2f8f5b','#2f6fd6'][i%4];c.beginPath();c.moveTo(i*130+20,70);c.lineTo(i*130+70,70);c.lineTo(i*130+45,100);c.fill();}},
+  caveback(c,p){c.fillStyle=shade(p[2],-0.35);c.fillRect(0,56,W,GY-56);c.fillStyle=shade(p[2],-0.15);c.beginPath();c.moveTo(0,GY);for(let x=0;x<=W;x+=60)c.lineTo(x,GY-90-Math.sin(x/70)*40);c.lineTo(W,GY);c.fill();},
+  stalactites(c,p,R){c.fillStyle=shade(p[2],-0.05);for(let i=0;i<26;i++){const x=R(i+90)*W,h=20+R(i+91)*60;c.beginPath();c.moveTo(x-12,56);c.lineTo(x,56+h);c.lineTo(x+12,56);c.fill();}},
+  glow(c,p,R){for(let i=0;i<8;i++){const x=R(i+120)*W,y=120+R(i+121)*160;const g=c.createRadialGradient(x,y,2,x,y,40);g.addColorStop(0,'rgba(127,219,255,.35)');g.addColorStop(1,'rgba(127,219,255,0)');c.fillStyle=g;c.fillRect(x-40,y-40,80,80);}},
+  crystals(c,p,R){for(let i=0;i<10;i++){const x=R(i+120)*W;c.fillStyle=['#7fdbff','#b388ff','#80ffc6'][i%3];c.beginPath();c.moveTo(x,GY);c.lineTo(x+6,GY-26-R(i)*20);c.lineTo(x+12,GY);c.fill();}},
+  waves(c,p){c.fillStyle='rgba(31,111,168,.35)';for(let k=0;k<3;k++){c.beginPath();c.moveTo(0,GY);for(let x=0;x<=W;x+=20)c.lineTo(x,GY-40-k*30+Math.sin(x/40+k)*8);c.lineTo(W,GY);c.fill();}},
+  fish(c,p,R){c.fillStyle='rgba(255,140,60,.7)';for(let i=0;i<6;i++){const x=R(i+130)*W,y=GY-30-R(i+131)*60;c.beginPath();c.ellipse(x,y,12,6,0,0,7);c.fill();c.beginPath();c.moveTo(x-10,y);c.lineTo(x-20,y-7);c.lineTo(x-20,y+7);c.fill();}},
+  columns(c,p){for(let i=0;i<7;i++){const x=40+i*150;c.fillStyle=shade(p[3],0.55);c.fillRect(x,110,28,GY-110);c.fillStyle=shade(p[3],0.2);c.fillRect(x-6,104,40,10);c.fillRect(x-6,GY-12,40,12);}},
+  roofs(c,p){c.fillStyle=p[3];c.beginPath();c.moveTo(0,110);c.quadraticCurveTo(W/2,60,W,110);c.lineTo(W,96);c.quadraticCurveTo(W/2,48,0,96);c.fill();},
+  houses(c,p,R){for(let i=0;i<6;i++){const x=40+i*160+R(i)*30,h=60+R(i+8)*30;c.fillStyle=shade(p[3],0.5);c.fillRect(x,GY-h,90,h);c.fillStyle=shade(p[2],-0.1);c.beginPath();c.moveTo(x-10,GY-h);c.lineTo(x+45,GY-h-40);c.lineTo(x+100,GY-h);c.fill();c.fillStyle='rgba(255,230,150,.7)';c.fillRect(x+30,GY-h+18,22,18);}},
+  palms(c,p){for(const x of [140,760]){c.strokeStyle='#8b6b3a';c.lineWidth=10;c.beginPath();c.moveTo(x,GY);c.quadraticCurveTo(x+20,GY-80,x+10,GY-150);c.stroke();c.fillStyle='#2f8f5b';for(let k=0;k<5;k++){c.beginPath();c.ellipse(x+10+Math.cos(k*1.3)*30,GY-150+Math.sin(k*1.3)*12,34,9,k*1.3,0,7);c.fill();}}},
+  gold(c,p,R){for(let i=0;i<30;i++){c.fillStyle=R(i)>.5?'#ffd23f':'#ffb300';c.beginPath();c.arc(R(i+150)*W,GY-4-R(i+151)*16,5,0,7);c.fill();}},
+  tiles(c,p){c.fillStyle='#f5f0e6';c.fillRect(0,56,W,GY-56);c.strokeStyle='#ddd3c0';for(let x=0;x<W;x+=40){c.beginPath();c.moveTo(x,56);c.lineTo(x,GY);c.stroke();}for(let y=56;y<GY;y+=40){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}},
+  shelves(c,p){c.fillStyle='#a0703a';for(const y of [150,250]){c.fillRect(60,y,840,10);}c.fillStyle='#c0392b';for(let i=0;i<10;i++){c.beginPath();c.arc(100+i*85,y0(i),14,0,7);c.fill();}function y0(i){return i%2?136:236;}},
+  pots(c,p){c.fillStyle='#3b3346';c.beginPath();c.ellipse(480,GY-30,90,40,0,0,7);c.fill();c.fillStyle='rgba(255,255,255,.6)';for(let i=0;i<4;i++){c.beginPath();c.arc(440+i*30,GY-90-i*14,12,0,7);c.fill();}},
+  wallpaper(c,p){c.fillStyle=shade(p[3],0.75);c.fillRect(0,56,W,GY-56);c.fillStyle=shade(p[3],0.6);for(let x=0;x<W;x+=48)for(let y=70;y<GY;y+=48){c.beginPath();c.arc(x+(y%96?24:0),y,5,0,7);c.fill();}},
+  frames(c,p){for(let i=0;i<4;i++){const x=110+i*220;c.fillStyle='#a0703a';c.fillRect(x,130,90,70);c.fillStyle=shade(p[3],0.3);c.fillRect(x+8,138,74,54);}},
+  river(c,p){c.fillStyle='rgba(60,150,200,.45)';c.fillRect(0,GY-26,W,26);c.fillStyle='rgba(255,255,255,.6)';for(let x=10;x<W;x+=70)c.fillRect(x,GY-16,26,3);},
+  reeds(c,p,R){c.strokeStyle='#4f7a3a';c.lineWidth=3;for(let i=0;i<30;i++){const x=R(i+160)*W;c.beginPath();c.moveTo(x,GY);c.quadraticCurveTo(x+6,GY-30,x+2,GY-50-R(i)*20);c.stroke();}},
+  dunes(c,p){c.fillStyle=shade(p[2],0.35);c.beginPath();c.moveTo(0,GY);for(let x=0;x<=W;x+=30)c.lineTo(x,GY-60-Math.sin(x/120)*35);c.lineTo(W,GY);c.fill();},
+  cactus(c,p){c.fillStyle='#4f8a3a';for(const x of [200,620,880]){c.fillRect(x,GY-80,16,80);c.fillRect(x-14,GY-56,14,8);c.fillRect(x-14,GY-72,8,22);c.fillRect(x+16,GY-48,14,8);c.fillRect(x+22,GY-64,8,22);}},
+  tents(c,p){for(let i=0;i<5;i++){const x=60+i*200;c.fillStyle=['#c0392b','#e67e22','#8e44ad'][i%3];c.beginPath();c.moveTo(x,GY);c.lineTo(x+60,GY-90);c.lineTo(x+120,GY);c.fill();}},
+  smoke(c,p,R){c.fillStyle='rgba(90,80,80,.25)';for(let i=0;i<10;i++){c.beginPath();c.arc(R(i+170)*W,80+R(i+171)*120,30+R(i)*30,0,7);c.fill();}},
+  bamboo(c,p,R){for(let i=0;i<20;i++){const x=R(i+180)*W;c.fillStyle=shade(p[3],0.4+R(i)*0.2);c.fillRect(x,56,9,GY-56);c.fillStyle=shade(p[3],0.1);for(let y=80;y<GY;y+=46)c.fillRect(x-1,y,11,3);}},
+  bamboo2(c,p,R){for(let i=0;i<10;i++){const x=R(i+190)*W;c.fillStyle=shade(p[3],-0.1);c.fillRect(x,56,13,GY-56);}},
+  bookshelves(c,p){for(let s=0;s<3;s++){const y=110+s*100;c.fillStyle='#6d4c32';c.fillRect(40,y+70,880,8);for(let i=0;i<40;i++){c.fillStyle=['#c0392b','#2f6fd6','#2f8f5b','#d18a00','#8e44ad'][(i+s)%5];c.fillRect(46+i*22,y+12+(i%3)*6,18,58-(i%3)*6);}}},
+  candles(c,p){for(let i=0;i<6;i++){const x=90+i*160;c.fillStyle='#fff6e0';c.fillRect(x,GY-40,8,30);c.fillStyle='#ffb300';c.beginPath();c.ellipse(x+4,GY-46,4,7,0,0,7);c.fill();}},
+  chains(c,p){c.strokeStyle='rgba(60,60,70,.6)';c.lineWidth=3;for(const x of [120,840]){for(let y=56;y<260;y+=14){c.beginPath();c.ellipse(x,y,5,7,0,0,7);c.stroke();}}},
+  lava(c,p){c.fillStyle='#ff6a00';c.fillRect(0,GY-16,W,16);c.fillStyle='#ffd23f';for(let x=20;x<W;x+=90){c.beginPath();c.arc(x,GY-14,8,0,7);c.fill();}},
+  snow(c,p,R){c.fillStyle='rgba(255,255,255,.9)';for(let i=0;i<70;i++){c.beginPath();c.arc(R(i+200)*W,60+R(i+201)*(GY-70),2+R(i)*2,0,7);c.fill();}},
+  stars(c,p,R){c.fillStyle=shade(p[3],-0.55);c.fillRect(0,56,W,GY-56);c.fillStyle='#fff';for(let i=0;i<80;i++){c.beginPath();c.arc(R(i+210)*W,60+R(i+211)*(GY-80),1+R(i)*1.6,0,7);c.fill();}},
+  clocks(c,p,R){for(let i=0;i<4;i++){const x=R(i+220)*W,y=110+R(i+221)*160;c.fillStyle='#fff6e0';c.beginPath();c.ellipse(x,y,30,24+i*4,0.3,0,7);c.fill();c.strokeStyle='#455a64';c.lineWidth=3;c.beginPath();c.moveTo(x,y);c.lineTo(x+14,y-8);c.moveTo(x,y);c.lineTo(x,y-18);c.stroke();}},
+  stairs(c,p){c.fillStyle='rgba(255,255,255,.25)';for(let i=0;i<12;i++)c.fillRect(100+i*60,GY-40-i*22,60,10);},
+  cityflip(c,p,R){for(let i=0;i<12;i++){const x=i*82,h=60+R(i+230)*110;c.fillStyle=shade(p[3],-0.2-R(i)*0.2);c.fillRect(x,56,70,h);c.fillStyle='rgba(255,230,150,.7)';for(let y=66;y<56+h-10;y+=20)c.fillRect(x+10,y,10,8),c.fillRect(x+40,y,10,8);}},
+  bones(c,p){c.fillStyle='#efe6d2';for(const x of [180,520,760]){c.beginPath();c.ellipse(x,GY-8,30,7,0,0,7);c.fill();c.beginPath();c.arc(x-30,GY-12,7,0,7);c.arc(x+30,GY-12,7,0,7);c.fill();}},
+};
+// Stick man kiểu sticker: nét dày, đầu tròn; ProGamer đội mũ lưỡi trai đỏ, người chơi màu xanh
+function stick(x,y,col,run,air,face,dead,cap){
+  if(ctx===stkCtx){STICKQ.push({args:[x,y,col,run,air,face,dead,cap],al:ctx.globalAlpha});return;}
+  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+  const ghost=col.startsWith('rgba'),ink=ghost?col:'#1d1b1f',fill=ghost?'rgba(255,255,255,.55)':'#fff';
+  if(dead){ctx.translate(x,y);ctx.rotate(-Math.PI/2*face);ctx.translate(-x,-y+6);}
+  const bob=air||dead?0:Math.abs(Math.sin(run/10))*1.5,hy=y-41-bob,hip=y-17-bob,sh=hy+15,sw=air?0.5:Math.sin(run/10)*0.75;
+  ctx.strokeStyle=ink;ctx.lineWidth=2.6;
+  ctx.beginPath();ctx.moveTo(x,hy+10);ctx.lineTo(x,hip);ctx.stroke();                                          // thân
+  const fl=[x+Math.sin(sw)*12,x-Math.sin(sw)*12];
+  ctx.beginPath();for(const fx0 of fl){ctx.moveTo(x,hip);ctx.lineTo(fx0,y-2);}ctx.stroke();                        // chân
+  ctx.fillStyle=ink;for(const fx0 of fl){ctx.beginPath();ctx.ellipse(fx0+2*face,y-1.5,4.5,2.2,0,0,7);ctx.fill();}   // bàn chân
+  const up=air?1:0.35+Math.abs(sw)*0.3,hx=[[x+15,sh-14*up+5],[x-15,sh-14*up+5]];
+  ctx.beginPath();for(const [ax,ay] of hx){ctx.moveTo(x,sh);ctx.lineTo(ax,ay);}ctx.stroke();                         // tay
+  ctx.fillStyle=fill;ctx.lineWidth=1.6;for(const [ax,ay] of hx){ctx.beginPath();ctx.arc(ax,ay,2.6,0,7);ctx.fill();ctx.stroke();}   // bàn tay
+  ctx.lineWidth=2.6;ctx.beginPath();ctx.arc(x,hy,10,0,7);ctx.fillStyle=fill;ctx.fill();ctx.stroke();                   // đầu
+  if(!cap||ghost){ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x-3,hy-10);ctx.quadraticCurveTo(x-4,hy-15,x-2,hy-17);ctx.moveTo(x,hy-10);ctx.quadraticCurveTo(x+1,hy-16,x+3,hy-18);ctx.moveTo(x+3,hy-9.5);ctx.quadraticCurveTo(x+6,hy-14,x+8,hy-15);ctx.stroke();}   // tóc dựng
+  const capCol=col==='#2f6fd6'?'#2f6fd6':cap;
+  if(capCol&&!ghost){ctx.fillStyle=capCol;ctx.beginPath();ctx.arc(x,hy-1,10.4,Math.PI*1.02,-0.02);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillRect(face>0?x+2:x-15,hy-3.5,13,3.5);ctx.strokeRect(face>0?x+2:x-15,hy-3.5,13,3.5);}
+  ctx.fillStyle=ink;ctx.strokeStyle=ink;
+  if(dead){ctx.lineWidth=1.8;for(const ex of [-3.5,3.5]){ctx.beginPath();ctx.moveTo(x+ex-2,hy-1);ctx.lineTo(x+ex+2,hy+3);ctx.moveTo(x+ex+2,hy-1);ctx.lineTo(x+ex-2,hy+3);ctx.stroke();}}
+  else{const fx1=face*1.5;for(const ex of [-3.6,3.6]){ctx.beginPath();ctx.ellipse(x+ex+fx1,hy+1,1.3,2,0,0,7);ctx.fill();}
+    ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(x+fx1,hy+3,5,0.25,Math.PI-0.25);ctx.stroke();}
+  ctx.restore();
+}
+// ===== HIỆU ỨNG (VFX) kiểu sticker: hạt giấy, sao, lửa, vòng phép, chữ dán =====
+const PARTS=[];let SHAKE=0,HITSTOP=0;
+const prefNoShake=()=>{try{return localStorage.getItem('caibay_noshake')==='1';}catch(e){return false;}};
+function P(o){if(PARTS.length>400)PARTS.shift();PARTS.push(Object.assign({t:0,life:0.7,vx:0,vy:0,g:0,r:5,rot:0,vr:0,col:'#fff',shape:'circle'},o));}
+const FX={
+  spark:(x,y)=>{P({x,y,vx:(Math.random()-.5)*60,vy:-40-Math.random()*60,g:120,r:2+Math.random()*2,col:'#ffe08a',life:0.35});},
+  dust:(x,y)=>{for(let i=0;i<12;i++)P({x:x+(Math.random()-.5)*40,y,vx:(Math.random()-.5)*160,vy:-60-Math.random()*120,g:300,r:4+Math.random()*5,col:'#cbb894',life:0.6});},
+  burst:(x,y)=>{for(let i=0;i<22;i++){const a=Math.random()*7,v=140+Math.random()*220;P({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,g:420,r:4+Math.random()*4,shape:i%3?'star':'rect',rot:a,vr:(Math.random()-.5)*12,col:['#ffd23f','#e8433a','#2f6fd6','#2f8f5b','#ff6bd5'][i%5],life:0.9});}
+    P({x,y:y-30,shape:'text',txt:pickArr(['BÙM!','TOANG!','GG!','RIP!']),col:'#e8433a',r:26,life:0.9,vy:-40,rot:(Math.random()-.5)*0.4});if(!prefNoShake())SHAKE=0.35;HITSTOP=0.07;},
+  star:(x,y)=>{for(let i=0;i<5;i++){const a=-Math.PI/2+(i-2)*0.5;P({x,y,vx:Math.cos(a)*120,vy:Math.sin(a)*120,r:6,shape:'star',col:'#ffd23f',vr:8,life:0.6});}},
+  fire:(x,y)=>{for(let i=0;i<4;i++)P({x:x+(Math.random()-.5)*18,y:y-Math.random()*30,vx:(Math.random()-.5)*40,vy:-120-Math.random()*80,r:6+Math.random()*6,col:['#ff6a00','#ffd23f','#ff3b30'][i%3],life:0.45});},
+  vine:(x,y)=>{for(let i=0;i<10;i++)P({x:x+(Math.random()-.5)*24,y:y-Math.random()*10,vx:(Math.random()-.5)*60,vy:-80-Math.random()*60,g:200,r:5,shape:'leaf',rot:Math.random()*7,vr:6,col:i%2?'#3f9b3f':'#7fcf5f',life:0.8});},
+  portal:(x,y)=>{P({x,y,shape:'ring',col:'#2f9bff',r:6,vr:0,life:0.5,grow:60});for(let i=0;i<8;i++){const a=i/8*7;P({x:x+Math.cos(a)*20,y:y+Math.sin(a)*20,vx:-Math.cos(a)*60,vy:-Math.sin(a)*60,r:4,col:'#7fd0ff',life:0.4});}},
+  portal2:(x,y)=>{P({x,y,shape:'ring',col:'#ff9a2f',r:30,life:0.5,grow:-50});for(let i=0;i<8;i++){const a=i/8*7;P({x,y,vx:Math.cos(a)*120,vy:Math.sin(a)*120,r:4,col:'#ffc47f',life:0.4});}},
+  rune:(x,y)=>{P({x,y,shape:'ring',col:'#b388ff',r:10,life:0.7,grow:70});for(let i=0;i<10;i++)P({x:x+(Math.random()-.5)*30,y,vy:-200-Math.random()*150,r:4,shape:'star',col:'#d6c2ff',life:0.7});},
+  blink:(x,y)=>{for(let i=0;i<14;i++){const a=Math.random()*7;P({x,y,vx:Math.cos(a)*150,vy:Math.sin(a)*150,r:5,shape:'star',col:i%2?'#7fe0ff':'#ffffff',life:0.45});}P({x,y,shape:'ring',col:'#7fe0ff',r:4,life:0.35,grow:70});},
+  eye:(x,y)=>{P({x,y,shape:'text',txt:'👁',r:18,col:'#fff',life:0.6,vy:-30});},
+  phoenix:(x,y)=>{clearTexts();for(let i=0;i<26;i++){const a=-Math.PI/2+(Math.random()-.5)*2.2,v=120+Math.random()*200;P({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:-60,r:6+Math.random()*6,shape:i%4?'circle':'leaf',rot:a,col:['#ff6a00','#ffd23f','#ff3b30','#ffb300'][i%4],life:0.9});}P({x,y:y-110,shape:'text',txt:'HỒI SINH!',col:'#ff6a00',r:22,life:1,vy:-30});},
+  rewind:(x,y)=>{clearTexts();for(let i=0;i<3;i++)P({x,y,shape:'ring',col:'#2f9bff',r:50-i*14,life:0.7,grow:-60,delay:i*0.08});P({x,y:y-110,shape:'text',txt:'⏪ TUA!',col:'#2f6fd6',r:22,life:1,vy:-30});},
+  shield:(x,y)=>{for(let i=0;i<12;i++){const a=i/12*7;P({x:x+Math.cos(a)*22,y:y+Math.sin(a)*22,vx:Math.cos(a)*160,vy:Math.sin(a)*160,g:300,r:5,shape:'rect',rot:a,vr:9,col:'#9fd8ff',life:0.7});}},
+  spring:(x,y)=>{P({x,y,shape:'text',txt:'BOING!',col:'#e8433a',r:18,life:0.7,vy:-60,rot:-0.2});},
+  ice:(x,y)=>{for(let i=0;i<8;i++)P({x,y,vx:(Math.random()-.5)*120,vy:-40-Math.random()*60,g:300,r:3,shape:'star',col:'#bfe6ff',life:0.5});},
+  poof:(x,y)=>{for(let i=0;i<8;i++){const a=i/8*7;P({x,y,vx:Math.cos(a)*90,vy:Math.sin(a)*90,r:7,col:'#efe9dc',life:0.45});}},
+  coin:(x,y)=>{for(let i=0;i<6;i++)P({x,y,vx:(Math.random()-.5)*80,vy:-80-Math.random()*60,g:300,r:4,shape:'star',col:'#ffd23f',life:0.6});},
+  learn:(x,y)=>{P({x,y,shape:'text',txt:'🧠 +1',col:'#2f8f5b',r:16,life:0.9,vy:-50});},
+};
+function clearTexts(){for(let i=PARTS.length-1;i>=0;i--)if(PARTS[i].shape==='text'&&PARTS[i].t<0.2)PARTS.splice(i,1);}
+function pickArr(a){return a[Math.floor(Math.random()*a.length)];}
+window.__fx=(k,x,y)=>{if(FX[k])FX[k](x,y);};
+function updFx(dt){for(const p of PARTS){if(p.delay>0){p.delay-=dt;continue;}p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=p.g*dt;p.rot+=p.vr*dt;if(p.grow)p.r=Math.max(1,p.r+p.grow*dt);}
+  for(let i=PARTS.length-1;i>=0;i--)if(PARTS[i].t>=PARTS[i].life)PARTS.splice(i,1);if(SHAKE>0)SHAKE-=dt;}
+function drawFx(){for(const p of PARTS){if(p.delay>0)continue;const k=1-p.t/p.life;ctx.save();ctx.globalAlpha=Math.min(1,k*1.6);ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.col;ctx.strokeStyle=p.col;
+  if(p.shape==='circle'){ctx.beginPath();ctx.arc(0,0,p.r*(0.6+k*0.4),0,7);ctx.fill();}
+  else if(p.shape==='rect'){ctx.fillRect(-p.r,-p.r/2,p.r*2,p.r);}
+  else if(p.shape==='leaf'){ctx.beginPath();ctx.ellipse(0,0,p.r*1.4,p.r*0.6,0,0,7);ctx.fill();}
+  else if(p.shape==='star'){ctx.beginPath();for(let i=0;i<10;i++){const r=i%2?p.r*0.45:p.r,a=i/10*Math.PI*2-Math.PI/2;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);}ctx.closePath();ctx.fill();}
+  else if(p.shape==='ring'){ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,p.r,0,7);ctx.stroke();}
+  else if(p.shape==='text'){ctx.font='900 '+p.r+'px '+FONT;ctx.textAlign='center';ctx.lineWidth=6;ctx.strokeStyle='#1d1b1f';ctx.strokeText(p.txt,0,0);ctx.fillText(p.txt,0,0);}
+  ctx.restore();}}
+// Nhãn bẫy tự nhiên: dải giấy dán ghi tên trong truyện
+function drawNatLabel(t){const x=t.col*T+t.w*T/2,y=(t.layer==='c'||t.type==='beam'||t.type==='pend')?(t.type==='khoi'?GY-130:t.type==='beam'||t.type==='pend'?86:64):t.type==='proj'?GY-90:GY-74;const txt=(t.emoji?t.emoji+' ':'')+t.skin;
+  ctx.save();ctx.font='800 11px '+FONT;const w=ctx.measureText(txt).width+14;ctx.translate(x,y);ctx.rotate(-0.04);
+  ctx.fillStyle='#fffaf0';ctx.fillRect(-w/2,-10,w,18);ctx.fillStyle=lv().story.pal[3];ctx.fillRect(-w/2,-10,4,18);ctx.fillStyle='#1d1b1f';ctx.textAlign='center';ctx.fillText(txt,2,3);ctx.restore();}
+// Hình mới cho các bẫy gộp
+function drawTrapExtra(t,owner){const x0=t.col*T;
+  if(t.type==='moi'&&!t.collapsed){ // hố ảo ảnh: trông như cái hố thật
+    ctx.fillStyle='#0e0c0e';ctx.fillRect(x0+2,GY-2,36,14);ctx.fillStyle='rgba(14,12,14,.6)';ctx.beginPath();ctx.ellipse(x0+20,GY+2,20,6,0,0,7);ctx.fill();
+    const sh=Math.sin(performance.now()/300)*0.5+0.5;ctx.fillStyle=`rgba(180,140,255,${0.15+sh*0.2})`;ctx.fillRect(x0+4,GY-2,32,3);
+    if(owner&&!t.natural){ctx.fillStyle='#2f8f5b';ctx.font='800 10px '+FONT;ctx.textAlign='center';ctx.fillText('ẢO',x0+20,GY-8);}}
+  if(t.type==='xu'&&!t.taken){ // bóng ma kỷ lục: dáng người mờ đang bật nhảy
+    const bob=Math.sin(performance.now()/260)*3;ctx.save();ctx.globalAlpha=.7;const y=GY-58+bob;
+    ctx.fillStyle='#b9e6ff';ctx.beginPath();ctx.arc(x0+20,y-14,6,0,7);ctx.fill();ctx.beginPath();ctx.moveTo(x0+12,y-6);ctx.lineTo(x0+28,y-6);ctx.lineTo(x0+30,y+16);ctx.quadraticCurveTo(x0+20,y+10,x0+10,y+16);ctx.closePath();ctx.fill();
+    ctx.globalAlpha=1;ctx.fillStyle='#2f6fd6';ctx.font='800 9px '+FONT;ctx.textAlign='center';ctx.fillText('WR 0:42',x0+20,y-24);ctx.restore();}
+  if(t.type==='may'){ // đầu rồng trên trần
+    const cy=72,dark=t.chargeT>0;ctx.fillStyle=dark?'#b71c1c':'#2f8f5b';ctx.beginPath();ctx.moveTo(x0+4,cy-14);ctx.lineTo(x0+36,cy-14);ctx.lineTo(x0+32,cy+8);ctx.lineTo(x0+20,cy+16);ctx.lineTo(x0+8,cy+8);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#ffd23f';ctx.beginPath();ctx.arc(x0+13,cy-3,3,0,7);ctx.arc(x0+27,cy-3,3,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(x0+12,cy+9);ctx.lineTo(x0+15,cy+14);ctx.lineTo(x0+18,cy+10);ctx.moveTo(x0+22,cy+10);ctx.lineTo(x0+25,cy+14);ctx.lineTo(x0+28,cy+9);ctx.fill();
+    if(t.zap>0){const g=ctx.createLinearGradient(0,cy+14,0,GY);g.addColorStop(0,'#ffd23f');g.addColorStop(1,'#ff3b30');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x0+12,cy+14);ctx.lineTo(x0+28,cy+14);ctx.lineTo(x0+38,GY);ctx.lineTo(x0+2,GY);ctx.closePath();ctx.fill();}}
+  if(t.type==='toc'){ // cặp cổng: xanh (vào) và cam (ra, cách 4 ô)
+    const k=performance.now()/200;for(const [dx,col] of [[0,'#2f9bff'],[4*T,'#ff9a2f']]){if(dx&&t.col+4>=COLS)continue;ctx.strokeStyle=col;ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(x0+20+dx,GY-24,11,22,0,0,7);ctx.stroke();
+      ctx.fillStyle=col+'55';ctx.beginPath();ctx.ellipse(x0+20+dx,GY-24,8,19,0,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x0+20+dx+Math.cos(k)*6,GY-24+Math.sin(k)*14,2.5,0,7);ctx.fill();}}
+  if(t.type==='lag'&&(owner||S.soiT>0||t.seen||t.natural)){ctx.strokeStyle='#3f9b3f';ctx.lineWidth=3;ctx.beginPath();for(let i=0;i<3;i++){ctx.moveTo(x0+8+i*12,GY);ctx.quadraticCurveTo(x0+2+i*12,GY-14,x0+12+i*12,GY-20);}ctx.stroke();
+    ctx.fillStyle='#7fcf5f';for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(x0+12+i*12,GY-20,4,2,0.5,0,7);ctx.fill();}}
+  if(t.type==='daotl'&&!t.used&&(owner||S.soiT>0||t.seen||t.natural)){const k=performance.now()/400;ctx.strokeStyle='#8e44ad';ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(x0+20,GY-2,18,5,0,0,7);ctx.stroke();
+    ctx.fillStyle='#b388ff';for(let i=0;i<4;i++){const a=k+i*1.57;ctx.beginPath();ctx.arc(x0+20+Math.cos(a)*14,GY-2+Math.sin(a)*4,2,0,7);ctx.fill();}
+    ctx.fillStyle='#8e44ad';ctx.font='800 13px '+FONT;ctx.textAlign='center';ctx.fillText('⇅',x0+20,GY-10);}
+}
+function spikes(x,y,w,h,n,up,col){
+  ctx.fillStyle=col;ctx.beginPath();
+  for(let i=0;i<n;i++){const a=x+i*w/n,b=a+w/n;if(up){ctx.moveTo(a,y);ctx.lineTo((a+b)/2,y-h);ctx.lineTo(b,y);}else{ctx.moveTo(a,y);ctx.lineTo((a+b)/2,y+h);ctx.lineTo(b,y);}}
+  ctx.fill();
+}
+// ===== HÌNH BẪY TỰ NHIÊN THEO NHỊP (vẽ bằng code, màu theo truyện) =====
+function drawNatNew(t){const x0=t.col*T,x1=(t.col+t.w)*T,cx=(x0+x1)/2,tm=t.clk||0,acc=lv().story.pal[3],now=performance.now()/1000;
+  const hb=TIMED.includes(t.type)?hazBox(t,tm):null,warn=natWarn(t);ctx.save();
+  if(t.type==='beam'){ // ống phát trên trần và dưới đất, bật thành cột sáng
+    ctx.fillStyle='#2b2630';ctx.fillRect(cx-14,56,28,12);ctx.fillRect(cx-14,GY-8,28,8);ctx.fillStyle=acc;ctx.fillRect(cx-9,66,18,4);ctx.fillRect(cx-9,GY-10,18,3);
+    if(hb){const g=ctx.createLinearGradient(cx-16,0,cx+16,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.3,acc);g.addColorStop(.5,'#fff');g.addColorStop(.7,acc);g.addColorStop(1,'rgba(255,255,255,0)');
+      ctx.globalAlpha=.85+Math.sin(now*40)*.15;ctx.fillStyle=g;ctx.fillRect(cx-16,70,32,GY-80);ctx.globalAlpha=1;if(Math.random()<.4)fx('spark',cx+(Math.random()-.5)*20,70+Math.random()*(GY-80));}
+    else if(warn){ctx.strokeStyle=acc;ctx.globalAlpha=.5+.5*Math.sin(now*30);ctx.lineWidth=2;ctx.setLineDash([6,6]);ctx.beginPath();ctx.moveTo(cx,70);ctx.lineTo(cx,GY-10);ctx.stroke();ctx.setLineDash([]);}}
+  else if(t.type==='pend'){ // lưỡi đung đưa ra vào màn hình: lại gần là to và thấp, ra xa là nhỏ và cao
+    const k=pendK(t,tm),by=GY-24-(1-k)*120,sc=0.5+0.5*k;
+    ctx.strokeStyle='#4a3f35';ctx.lineWidth=2+2*sc;ctx.beginPath();ctx.moveTo(cx,56);ctx.lineTo(cx,by-14*sc);ctx.stroke();
+    ctx.fillStyle='rgba(0,0,0,'+(0.25*k)+')';ctx.beginPath();ctx.ellipse(cx,GY-2,24*k,5*k,0,0,7);ctx.fill();
+    ctx.translate(cx,by);ctx.scale(sc,sc);ctx.fillStyle=k>0.72?'#d9dde3':'#8a8f99';ctx.beginPath();ctx.moveTo(-24,-6);ctx.quadraticCurveTo(0,30,24,-6);ctx.lineTo(10,-14);ctx.lineTo(-10,-14);ctx.closePath();ctx.fill();
+    ctx.fillStyle=acc;ctx.fillRect(-6,-20,12,10);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-18,0);ctx.quadraticCurveTo(0,22,18,0);ctx.stroke();}
+  else if(t.type==='hot'||t.type==='spikeP'||t.type==='flood'){
+    const w=x1-x0;
+    if(t.type==='hot'){ctx.fillStyle=hb?'#ff6a2b':warn?'#c8502a':'#6b3a2a';ctx.fillRect(x0+2,GY-4,w-4,6);
+      if(hb)for(let i=0;i<t.w*3;i++){const fx0=x0+8+i*(w-16)/(t.w*3-1||1),h=18+Math.sin(now*14+i*1.7)*6;ctx.fillStyle=i%2?'#ffd23f':'#ff4d2e';ctx.beginPath();ctx.moveTo(fx0-7,GY-2);ctx.quadraticCurveTo(fx0-4,GY-h*.6,fx0,GY-2-h);ctx.quadraticCurveTo(fx0+4,GY-h*.6,fx0+7,GY-2);ctx.fill();}
+      else if(warn&&Math.random()<.3)fx('spark',x0+Math.random()*w,GY-4);}
+    else if(t.type==='spikeP'){ctx.fillStyle='#3a3440';ctx.fillRect(x0+2,GY-5,w-4,5);const h=hb?22:warn?6:0;if(h)spikes(x0+4,GY-5,w-8,h,t.w*3,true,hb?'#e8eef5':'#9aa3ad');}
+    else{const lv0=hb?22:warn?6:2;ctx.fillStyle='rgba(60,140,220,.85)';ctx.beginPath();ctx.moveTo(x0,GY);for(let x=x0;x<=x1;x+=4)ctx.lineTo(x,GY-lv0-Math.sin(now*6+x*.15)*(hb?3:1));ctx.lineTo(x1,GY);ctx.closePath();ctx.fill();
+      if(hb){ctx.fillStyle='rgba(255,255,255,.7)';for(let i=0;i<3;i++)ctx.fillRect(x0+6+((now*60+i*13)%(w-12)),GY-lv0-2,6,2);}}}
+  else if(t.type==='boulder'||t.type==='proj'){ // cửa phát ở mép phải, vật lăn hoặc bay ngược về phía người chạy
+    const r=t.type==='boulder'?18:13;ctx.fillStyle='#2b2630';if(t.type==='boulder'){ctx.beginPath();ctx.arc(x1-4,GY,26,Math.PI,0);ctx.fill();}else{ctx.fillRect(x1-8,GY-50,10,34);ctx.fillStyle=acc;ctx.fillRect(x1-10,GY-38,6,10);}
+    ctx.strokeStyle='rgba(30,25,30,.25)';ctx.setLineDash([4,6]);ctx.lineWidth=2;ctx.beginPath();const ly=t.type==='boulder'?GY-1:GY-33;ctx.moveTo(x0,ly);ctx.lineTo(x1,ly);ctx.stroke();ctx.setLineDash([]);
+    if(hb){const bx=(hb[0]+hb[2])/2,by=(hb[1]+hb[3])/2;
+      if(t.type==='boulder'){ctx.translate(bx,by);ctx.rotate(-(x1-bx)/r);ctx.fillStyle=acc;ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fill();ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-r*.7,0);ctx.lineTo(r*.7,0);ctx.moveTo(0,-r*.7);ctx.lineTo(0,r*.7);ctx.stroke();}
+      else{const g=ctx.createLinearGradient(bx,0,bx+60,0);g.addColorStop(0,acc);g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.fillRect(bx,by-6,60,12);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(bx,by,r*.7,0,7);ctx.fill();ctx.strokeStyle=acc;ctx.lineWidth=3;ctx.stroke();}}
+    else if(warn){ctx.fillStyle=acc;ctx.globalAlpha=.5+.5*Math.sin(now*30);ctx.font='900 16px '+FONT;ctx.textAlign='center';ctx.fillText('!',x1-8,t.type==='boulder'?GY-30:GY-56);}}
+  else if(t.type==='wind'){ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=2.5;for(let i=0;i<6;i++){const y=GY-8-i*11,off=((now*160+i*37)%(x1-x0+40));const xa=x1-off;ctx.beginPath();ctx.moveTo(xa,y);ctx.lineTo(xa+16,y);ctx.stroke();}
+    ctx.fillStyle='rgba(255,255,255,.5)';ctx.font='900 14px '+FONT;ctx.textAlign='center';ctx.fillText('«',cx,GY-74);}
+  else if(t.type==='belt'){ctx.fillStyle='#3a3440';ctx.fillRect(x0+2,GY-7,x1-x0-4,9);ctx.fillStyle=acc;const off=(now*110)%14;for(let x=x0+4+off;x<x1-8;x+=14){ctx.beginPath();ctx.moveTo(x,GY-6);ctx.lineTo(x+6,GY-2);ctx.lineTo(x,GY+2);ctx.lineTo(x+3,GY-2);ctx.closePath();ctx.fill();}}
+  else if(t.type==='rot'&&!t.collapsed){const sh=t.stand>0?Math.sin(now*60)*2:0;ctx.translate(sh,0);ctx.fillStyle='#8a6a45';ctx.fillRect(x0+1,GY-6,38,8);ctx.strokeStyle='#4a3420';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0+8,GY-6);ctx.lineTo(x0+14,GY);ctx.lineTo(x0+20,GY-5);ctx.moveTo(x0+26,GY-6);ctx.lineTo(x0+30,GY+1);ctx.stroke();}
+  ctx.restore();}
+function drawTrap(t,owner){
+  if(NATK[t.type]){drawNatNew(t);return;}
+  const x0=t.col*T,d=TRAPS[t.type];
+  const ghost=d.hidden&&!t.natural&&!t.popped&&!t.collapsed&&!t.shown&&t.type!=='lag'&&t.type!=='den'&&t.type!=='sap2'&&t.type!=='daotl';
+  let alpha=1;
+  if(ghost){
+    if(owner)alpha=.55;
+    else if(S.soiT>0)alpha=.75;
+    else alpha=t.seen?.4:0;   // góc nhìn ProGamer: bẫy ẩn chỉ thấy khi đã từng dính
+  }
+  if(alpha<=0)return;
+  ctx.save();ctx.globalAlpha=alpha;
+  drawTrapExtra(t,owner);
+  if(t.type==='ho'){ctx.fillStyle='#8b6b4a';ctx.beginPath();ctx.moveTo(x0-10,GY);ctx.quadraticCurveTo(x0-4,GY-9,x0+2,GY);ctx.moveTo(x0+38,GY);ctx.quadraticCurveTo(x0+44,GY-9,x0+50,GY);ctx.fill();}
+  if(t.type==='gai')spikes(x0+4,GY,32,16,3,true,'#1d1b1f');
+  if(t.type==='duoi'){spikes(x0+4+t.off,GY,32,16,3,true,owner?'#7a1f1a':'#1d1b1f');if(owner&&!t.trig){ctx.fillStyle='#7a1f1a';ctx.font='800 11px '+FONT;ctx.textAlign='center';ctx.fillText('»',x0+20,GY-20);}}
+  if(t.type==='co'){ctx.fillStyle='#e9a400';ctx.fillRect(x0+19,GY-60,3,60);ctx.beginPath();ctx.moveTo(x0+22,GY-60);ctx.lineTo(x0+5,GY-52);ctx.lineTo(x0+22,GY-44);ctx.fill();
+    if(owner){ctx.fillStyle='#e8433a';ctx.font='800 10px '+FONT;ctx.textAlign='center';ctx.fillText('GIẢ',x0+20,GY-66);}}
+  if(t.type==='loxo'&&!t.used){ctx.strokeStyle='#1d1b1f';ctx.lineWidth=2.5;ctx.beginPath();for(let i=0;i<4;i++){ctx.moveTo(x0+10,GY-2-i*5);ctx.lineTo(x0+30,GY-4-i*5);}ctx.stroke();ctx.fillStyle='#e8433a';ctx.fillRect(x0+6,GY-24,28,5);}
+  if(t.type==='loxo'&&t.used){ctx.fillStyle='#e8433a';ctx.fillRect(x0+6,GY-6,28,5);}
+  if(t.type==='trannha'){
+    if(t.trig){ctx.fillStyle='#7d725f';ctx.fillRect(x0,t.slabY-30,40,30);ctx.strokeStyle='#4a4238';ctx.lineWidth=2;ctx.strokeRect(x0+1,t.slabY-29,38,28);
+      ctx.strokeStyle='#6b6560';ctx.beginPath();ctx.moveTo(x0+8,56);ctx.lineTo(x0+8,t.slabY-30);ctx.moveTo(x0+32,56);ctx.lineTo(x0+32,t.slabY-30);ctx.stroke();}
+    else if(owner||S.soiT>0){ctx.setLineDash([5,4]);ctx.strokeStyle='#7a1f1a';ctx.lineWidth=2.5;ctx.fillStyle='rgba(122,31,26,.12)';ctx.fillRect(x0,56,40,30);ctx.strokeRect(x0+1,57,38,28);ctx.setLineDash([]);
+      ctx.fillStyle='#7a1f1a';ctx.font='800 10px '+FONT;ctx.textAlign='center';ctx.fillText('SẬP',x0+20,75);}
+  }
+  if(false&&t.type==='may'){const cy=82,dark=t.chargeT>0;ctx.fillStyle=dark?'#55505c':'#d8d4cf';
+    for(const [dx,dy,r] of [[10,4,9],[20,0,12],[31,5,9]]){ctx.beginPath();ctx.arc(x0+dx,cy+dy,r,0,7);ctx.fill();}
+    if(dark){ctx.fillStyle='#ffd23f';ctx.fillRect(x0+14+Math.random()*10,cy+12,3,6);}
+    if(t.zap>0){ctx.strokeStyle='#ffd23f';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x0+20,cy+12);let y=cy+12,xx=x0+20;while(y<GY){y+=40;xx=x0+20+(Math.random()*18-9);ctx.lineTo(xx,Math.min(y,GY));}ctx.stroke();}
+    if(owner&&S.phase==='place'){ctx.fillStyle='#55505c';ctx.font='800 10px '+FONT;ctx.textAlign='center';ctx.fillText('SẤM',x0+20,cy+30);}}
+  if(t.type==='sap2'&&!t.collapsed){
+    if(t.cracked){ctx.save();ctx.globalAlpha=1;ctx.strokeStyle='#e8433a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0+10,GY+2);ctx.lineTo(x0+22,GY+10);ctx.lineTo(x0+34,GY+4);ctx.lineTo(x0+52,GY+12);ctx.lineTo(x0+66,GY+5);ctx.stroke();ctx.restore();}
+    if(owner||S.soiT>0){ctx.setLineDash([6,4]);ctx.strokeStyle='#b5179e';ctx.lineWidth=2.5;ctx.strokeRect(x0+3,GY+3,t.w*T-6,18);ctx.setLineDash([]);ctx.fillStyle='#b5179e';ctx.font='800 10px '+FONT;ctx.textAlign='center';ctx.fillText('2 LỚP',x0+t.w*T/2,GY+16);}
+  }
+  if(t.type==='bang'){ctx.fillStyle='rgba(140,200,255,.75)';ctx.fillRect(x0+1,GY-3,t.w*T-2,7);ctx.fillStyle='rgba(255,255,255,.9)';ctx.fillRect(x0+8,GY-2,14,2);ctx.fillRect(x0+48,GY-2,10,2);}
+  if(false&&t.type==='toc'){ctx.fillStyle='#e9a400';ctx.beginPath();for(const dx of [6,20]){ctx.moveTo(x0+dx,GY-12);ctx.lineTo(x0+dx+10,GY-6);ctx.lineTo(x0+dx,GY);ctx.lineTo(x0+dx+4,GY-6);ctx.closePath();}ctx.fill();}
+  if((t.type==='den')&&(owner||S.soiT>0||t.seen)){ctx.setLineDash([6,4]);ctx.strokeStyle=t.type==='lag'?'#2f6fd6':'#333';ctx.lineWidth=2.5;ctx.strokeRect(x0+3,GY+3,34,18);ctx.setLineDash([]);
+    ctx.fillStyle=ctx.strokeStyle;ctx.font='800 10px '+FONT;ctx.textAlign='center';ctx.fillText(t.type==='lag'?'LAG':'ĐIỆN',x0+20,GY+16);}
+  if(t.type==='khoi'&&(owner||t.shown||S.soiT>0)){ctx.setLineDash(t.shown?[]:[5,4]);ctx.strokeStyle='#8a5a00';ctx.lineWidth=2.5;ctx.fillStyle=t.shown?'#e9a400':'rgba(233,164,0,.15)';ctx.fillRect(x0+2,GY-118,36,36);ctx.strokeRect(x0+2,GY-118,36,36);ctx.setLineDash([]);
+    ctx.fillStyle='#8a5a00';ctx.font='800 18px '+FONT;ctx.textAlign='center';ctx.fillText('?',x0+20,GY-93);}
+  if((t.type==='truot'||t.type==='dao')&&!t.collapsed){ctx.setLineDash([6,4]);ctx.strokeStyle=t.type==='moi'?'#2f8f5b':t.type==='dao'?'#8a2be2':'#7a1f1a';ctx.lineWidth=2.5;ctx.strokeRect(x0+3,GY+3,34,18);ctx.setLineDash([]);
+    if(owner||S.soiT>0){ctx.fillStyle=ctx.strokeStyle;ctx.font='800 10px '+FONT;ctx.textAlign='center';ctx.fillText(t.type==='moi'?(owner?'MỒI':'SẬP'):t.type==='dao'?'ĐẢO':'TRƯỢT',x0+20,GY+16);}}
+  if(t.type==='sap'&&!t.collapsed){
+    const shake=t.colT>=0?Math.sin(performance.now()/20)*2:0;
+    ctx.setLineDash(ghost?[6,4]:[]);ctx.strokeStyle=t.revenge?'#8a2be2':'#e8433a';ctx.lineWidth=2.5;
+    ctx.strokeRect(x0+3+shake,GY+3,t.w*T-6,18);ctx.setLineDash([]);
+    ctx.beginPath();ctx.moveTo(x0+14+shake,GY+4);ctx.lineTo(x0+24,GY+14);ctx.lineTo(x0+34,GY+8);ctx.lineTo(x0+50,GY+18);ctx.stroke();
+  }
+  if(t.type==='bat'){
+    if(t.popped&&t.popT<=0)spikes(x0+4,GY,32,60,2,true,'#1d1b1f');
+    else{ctx.setLineDash([5,4]);ctx.strokeStyle='#e8433a';ctx.lineWidth=2.5;ctx.strokeRect(x0+5,GY-14,30,12);ctx.setLineDash([]);spikes(x0+8,GY-2,24,10,2,true,'#e8433a');}
+  }
+  if(t.type==='da'||t.type==='bua'){
+    if(!t.used){
+      const y=t.trig?t.fallY:94;
+      if(!t.trig){ctx.strokeStyle='#6b6560';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0+20,56);ctx.lineTo(x0+20,y-34);ctx.stroke();}
+      if(t.type==='da'){ctx.fillStyle='#5c5650';ctx.beginPath();ctx.moveTo(x0+6,y-10);ctx.lineTo(x0+12,y-32);ctx.lineTo(x0+30,y-34);ctx.lineTo(x0+36,y-14);ctx.lineTo(x0+26,y);ctx.lineTo(x0+12,y);ctx.closePath();ctx.fill();}
+      else{ctx.fillStyle='#8b5a2b';ctx.fillRect(x0+17,y-34,6,22);ctx.fillStyle='#1d1b1f';ctx.fillRect(x0+5,y-14,30,14);}
+    }
+  }
+  if(t.type==='tran'&&!t.used){const y=t.tdrop?t.dropY:GY-200;
+    ctx.strokeStyle='#6b6560';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0+20,56);ctx.lineTo(x0+20,y-34);ctx.stroke();
+    ctx.fillStyle='#1d1b1f';ctx.fillRect(x0+2,y-40,36,6);spikes(x0+2,y-34,36,34,3,false,'#1d1b1f');
+    if(owner&&S.phase==='place'){ctx.fillStyle='#2f6fd6';ctx.font='800 10px '+FONT;ctx.textAlign='center';ctx.fillText('TỤT',x0+20,y+12);}}
+  if(t.type==='lun'&&(owner||S.soiT>0||t.revealed||t.sink>0)){const ww=t.w*T;ctx.fillStyle='rgba(194,150,80,.55)';ctx.fillRect(x0+2,GY,ww-4,8);
+    ctx.setLineDash([6,4]);ctx.strokeStyle='#f0c070';ctx.lineWidth=2.5;ctx.strokeRect(x0+3,GY+3,ww-6,18);ctx.setLineDash([]);
+    ctx.fillStyle='#f0c070';ctx.font='800 10px '+FONT;ctx.textAlign='center';ctx.fillText('CÁT LÚN',x0+ww/2,GY+16);}
+  if(false&&t.type==='xu'&&!t.taken){const bob=Math.sin(performance.now()/250)*3;ctx.fillStyle='#ffc61a';ctx.beginPath();ctx.arc(x0+20,GY-88+bob,10,0,7);ctx.fill();
+    ctx.strokeStyle='#b07800';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#b07800';ctx.font='800 12px '+FONT;ctx.textAlign='center';ctx.fillText('$',x0+20,GY-84+bob);}
+  ctx.restore();
+  if(owner&&(S.phase==='place'||S.phase==='botrun')){const G=GROUPS[d.g],cx=x0+t.w*T/2,y=t.layer==='c'?66:72;   // dấu nhóm ở mép trên màn chơi, ngay trên cột của bẫy
+    ctx.fillStyle=G.color;ctx.fillRect(x0+4,57,t.w*T-8,4);ctx.font='800 11px '+FONT;ctx.textAlign='center';ctx.fillText(G.icon,cx,y+6);}
+  const knownMark=owner&&(S.phase==='place'||S.phase==='botrun')&&!t.collapsed&&(S.memory.has(t.type)||(d.hidden&&botKnows(t)));
+  if(knownMark){
+    const cy=t.layer==='c'?(t.type==='khoi'?GY-132:118):GY-30;
+    ctx.fillStyle='#e8433a';ctx.beginPath();ctx.arc(x0+t.w*T/2,cy,10,0,7);ctx.fill();
+    ctx.fillStyle='#fff';ctx.font='800 14px '+FONT;ctx.textAlign='center';ctx.fillText('!',x0+t.w*T/2,cy+5);
+  }
+}
+function wrapText(txt,x,y,maxW,lh){
+  const words=txt.split(' ');let line='';
+  for(const w of words){const test=line?line+' '+w:w;if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,y);line=w;y+=lh;}else line=test;}
+  ctx.fillText(line,x,y);
+}
+function draw(){mainCtx.save();if(SHAKE>0&&!prefNoShake()){const k=SHAKE/0.35*7;mainCtx.translate((Math.random()-.5)*k,(Math.random()-.5)*k);}drawInner();mainCtx.restore();}
+function drawInner(){
+  const s=(S.phase==='place')?S.view:S.screen;
+  const owner=!(S.phase==='playrun'||(S.phase==='dying'&&S.actor&&!S.actor.bot)||S.phase==='shop'||S.phase==='done');
+  ctx.drawImage(paintBg(lv(),s),0,0);
+  if(S.phase==='place'){ctx.strokeStyle='rgba(30,25,30,.10)';ctx.lineWidth=1;for(let c=0;c<=COLS;c++){ctx.beginPath();ctx.moveTo(c*T,56);ctx.lineTo(c*T,GY);ctx.stroke();}}
+  // dải tiêu đề livestream
+  ctx.fillStyle='#1d1b1f';ctx.fillRect(0,0,W,56);
+  ctx.fillStyle='#e8433a';ctx.beginPath();ctx.arc(22,20,6,0,7);ctx.fill();
+  ctx.fillStyle='#fff';ctx.font='800 15px '+FONT;ctx.textAlign='left';
+  ctx.fillText(`LIVE · ProGamer phá đảo: ${lv().story.t} – ${lv().screens[s].name}`,36,25);
+  ctx.font='400 12px '+FONT;ctx.fillStyle='#cfc8bd';
+  {const nb0=newBuffs(lv(),LEVELS[S.level-1]);const nb=nb0.length?nb0:lv().show.map(b=>BUFFS[b]);ctx.fillText(`${lv().lives} máu · `+(S.level&&nb0.length?'Mới: ':'Buff: ')+nb.map(b=>b.name).join(' + ')+(nb.length===1?': '+nb[0].short:''),16,45);}
+  ctx.textAlign='right';ctx.font='600 13px '+FONT;ctx.fillStyle='#fff';
+  ctx.fillText(`Màn ${S.level+1}/${LEVELS.length} · Khung ${s+1}/${NF}`,W-16,25);
+  // mặt đất & hố
+  for(let c=0;c<COLS;c++){
+    if(!hasGround(s,c)){const g=ctx.createLinearGradient(0,GY,0,H);g.addColorStop(0,'#1a1418');g.addColorStop(1,'#000');ctx.fillStyle=g;ctx.fillRect(c*T,GY,T,H-GY);}
+  }
+  // cờ đích
+  ctx.fillStyle='#e9a400';ctx.fillRect(W-14,GY-60,3,60);ctx.beginPath();ctx.moveTo(W-11,GY-60);ctx.lineTo(W-28,GY-52);ctx.lineTo(W-11,GY-44);ctx.fill();
+  ctx=stkCtx;ctx.clearRect(0,0,W,H);
+  for(const t of S.traps[s])drawTrap(t,owner||t.natural);
+  // xem trước khi đặt
+  if(S.phase==='place'&&S.hover>=0&&S.view===S.botStart&&!S.locked.has(S.view)){
+    const d=TRAPS[S.sel],why=canPlace(S.hover),okp=!why||why.startsWith('Bấm để gỡ'),x0=S.hover*T;
+    ctx.save();ctx.globalAlpha=.5;drawTrap(mkTrap(S.sel,S.hover,s),true);ctx.restore();
+    ctx.save();ctx.strokeStyle=okp?'#2f8f5b':'#e8433a';ctx.lineWidth=3;ctx.setLineDash([6,4]);
+    if(d.layer==='g')ctx.strokeRect(x0+1,GY-30,d.w*T-2,34);else ctx.strokeRect(x0+1,58,T-2,GY-60);ctx.setLineDash([]);ctx.restore();
+    S.hoverWhy=why;
+  }else S.hoverWhy='';
+  // nhân vật
+  const a=S.actor;
+  if(a&&a.y<H+30){
+    const blink=!a.bot&&a.inv>0&&Math.floor(performance.now()/80)%2;
+    if(!blink)stick(a.x,Math.min(a.y,H),a.bot?'#1d1b1f':'#2f6fd6',a.anim,!a.ground,a.vx<0?-1:1,!!a.dead,'#e8433a');
+    if(a.bot&&a.pauseT>0&&!a.dead){ctx.fillStyle='#1d1b1f';ctx.font='800 18px '+FONT;ctx.textAlign='center';ctx.fillText('?',a.x,a.y-56);}
+  }
+  if(S.phase==='place'&&S.view===S.botStart){stick(24,GY,'rgba(29,27,31,.35)',0,false,1,false,'rgba(232,67,58,.5)');}
+  if(S.proj&&lv().buffs.includes('clone')){const p=S.proj,k=p.t/p.T,x=p.x0+(p.x1-p.x0)*k;ctx.save();ctx.globalAlpha=.55;stick(x,GY,'#2a2a33',performance.now()/8,false,1,false,'#e8433a');ctx.restore();}
+  else if(S.proj){const p=S.proj,k=p.t/p.T,x=p.x0+(p.x1-p.x0)*k,y=p.y0+(GY-6-p.y0)*k-Math.sin(Math.PI*k)*90;
+    ctx.save();ctx.translate(x,y);ctx.rotate(k*12);ctx.fillStyle='#e8433a';ctx.beginPath();ctx.ellipse(0,0,9,4,0,0,7);ctx.fill();ctx.fillStyle='#1d1b1f';ctx.fillRect(-3,-4,6,2);ctx.restore();}
+  drawFx();
+  ctx=mainCtx;ctx.save();ctx.filter=STICKER_FILTER;ctx.drawImage(stkCv,0,0);ctx.restore();
+  for(const q of STICKQ.splice(0)){ctx.save();ctx.globalAlpha=q.al;stick(...q.args);ctx.restore();}
+  for(const t of S.traps[s])if(t.natural)drawNatLabel(t);
+  if(S.phase==='place'&&S.showPath&&S.view===S.botStart){ // đường ProGamer định đi (theo những gì hắn biết)
+    ctx.save();ctx.strokeStyle='rgba(232,67,58,.75)';ctx.lineWidth=2.5;ctx.setLineDash([5,5]);S.canDash=true;let c=0,guard=0;
+    while(c<COLS&&guard++<40){const r=planRoute(s,c);if(!r)break;const L={walk:1,hop:2,jump:3,double:5,long:5,glide:6,dash:4}[r];
+      const x1=c*T+20,x2=Math.min(c+L,COLS)*T+20,hgt={walk:0,hop:30,jump:100,double:150,long:90,glide:120,dash:14}[r];
+      ctx.beginPath();if(r==='walk'){ctx.moveTo(x1,GY-6);ctx.lineTo(x2,GY-6);}else{ctx.moveTo(x1,GY-6);ctx.quadraticCurveTo((x1+x2)/2,GY-6-hgt*2,x2,GY-6);}ctx.stroke();c+=L;}
+    if(c<COLS){ctx.setLineDash([]);ctx.fillStyle='#e8433a';ctx.font='800 13px '+FONT;ctx.textAlign='center';ctx.fillText('hết đường?',c*T+20,GY-40);}
+    ctx.restore();}
+  if(S.hoverWhy&&S.hover>=0){const msg=S.hoverWhy;ctx.save();ctx.font='700 12px '+FONT;const w=ctx.measureText(msg).width+16,x=Math.min(W-w-4,Math.max(4,S.hover*T+20-w/2));
+    ctx.fillStyle='rgba(29,27,31,.92)';ctx.fillRect(x,GY-62,w,22);ctx.fillStyle='#fff';ctx.textAlign='left';ctx.fillText(msg,x+8,GY-47);ctx.restore();}
+  // chữ nổi
+  ctx.textAlign='center';ctx.font='800 16px '+FONT;
+  for(const p of S.pops){ctx.globalAlpha=Math.min(1,p.t);ctx.fillStyle=p.col;ctx.fillText(p.txt,p.x,p.y);}ctx.globalAlpha=1;
+  // thanh HUD dưới đất
+  ctx.textAlign='left';ctx.font='700 14px '+FONT;ctx.fillStyle='#1d1b1f';
+  const hearts='❤'.repeat(Math.max(0,S.lives))+'♡'.repeat(Math.max(0,lv().lives-S.lives))+(lv().buffs.includes('shield')&&!S.shieldUsed?' 🛡':'');
+  const inB=S.phase==='playrun'||(S.phase==='dying'&&S.actor&&!S.actor.bot)||S.phase==='shop';
+  if(inB&&S.php!=null){ctx.fillStyle='#1f4fa8';ctx.fillText(`Máu bạn: ${'❤'.repeat(S.php)}${'♡'.repeat(Math.max(0,S.phpMax-S.php))}`,14,GY+30);}
+  else ctx.fillText(`ProGamer ${hearts}${lv().baits?'  👡×'+(S.actor&&S.actor.bot?S.actor.baits:lv().baits):''}`,14,GY+30);
+  ctx.fillStyle='#b5520f';ctx.fillText(`Điểm troll: ${S.troll}`,14,GY+54);
+  ctx.fillStyle='#1f4fa8';ctx.fillText(`Điểm kỹ năng: ${S.skillPts}`,14,GY+78);
+  if(S.phase==='playrun'||S.phase==='dying'||S.phase==='shop'){
+    const sk=[...S.skills].map(id=>{const k=SKILLS[id];if(id==='luot')return k.name+(S.dashCd>0?' ('+S.dashCd.toFixed(1)+')':' ✓');if(id==='soi')return k.name+(S.soiCd>0?' ('+S.soiCd.toFixed(1)+')':' ✓');if(id==='day')return k.name+' ×'+S.dayCharge;return k.name;}).join(' · ');
+    ctx.fillStyle='#cfc8bd';ctx.font='400 13px '+FONT;ctx.fillText(sk||'Chưa có kỹ năng',190,GY+78);
+  }
+  // webcam
+  const cx=780,cy=GY+8;
+  ctx.fillStyle='#3a3438';ctx.fillRect(cx,cy,166,86);ctx.strokeStyle='#e8433a';ctx.lineWidth=2;ctx.strokeRect(cx,cy,166,86);
+  const mood=S.speech.t>0?S.speech.mood:'happy';
+  ctx.fillStyle='#fffaf0';ctx.beginPath();ctx.arc(cx+44,cy+46,26,0,7);ctx.fill();
+  ctx.fillStyle='#e8433a';ctx.beginPath();ctx.moveTo(cx+18,cy+40);ctx.quadraticCurveTo(cx+44,cy+8,cx+70,cy+40);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='#1d1b1f';ctx.lineWidth=2.5;ctx.beginPath();
+  if(mood==='angry'){ctx.moveTo(cx+32,cy+42);ctx.lineTo(cx+40,cy+46);ctx.moveTo(cx+56,cy+42);ctx.lineTo(cx+48,cy+46);ctx.moveTo(cx+34,cy+62);ctx.quadraticCurveTo(cx+44,cy+54,cx+54,cy+62);}
+  else{ctx.moveTo(cx+35,cy+47);ctx.lineTo(cx+37,cy+47);ctx.moveTo(cx+51,cy+47);ctx.lineTo(cx+53,cy+47);ctx.moveTo(cx+34,cy+56);ctx.quadraticCurveTo(cx+44,cy+66,cx+54,cy+56);}
+  ctx.stroke();
+  ctx.fillStyle='#fff';ctx.font='800 12px '+FONT;ctx.fillText('ProGamer',cx+80,cy+22);
+  ctx.fillStyle='#e8433a';ctx.fillText('● LIVE',cx+80,cy+40);
+  ctx.fillStyle='#cfc8bd';ctx.font='400 11px '+FONT;ctx.fillText((1200+S.kills*900+S.deaths*350)+' người xem',cx+80,cy+58);
+  if(S.speech.t>0){
+    ctx.font='600 14px '+FONT;const bw=330,bx=cx-bw-14,by=GY+14;
+    ctx.fillStyle='#fffaf0';ctx.beginPath();ctx.roundRect(bx,by,bw,58,10);ctx.fill();
+    ctx.beginPath();ctx.moveTo(bx+bw,by+22);ctx.lineTo(bx+bw+14,by+30);ctx.lineTo(bx+bw,by+36);ctx.fill();
+    ctx.fillStyle='#1d1b1f';ctx.textAlign='left';wrapText(S.speech.txt,bx+12,by+23,bw-24,19);
+  }
+  if(S.banner&&(S.phase==='playrun'||S.phase==='dying')){ctx.font='800 17px '+FONT;ctx.textAlign='center';const w=ctx.measureText(S.banner.txt).width+36;
+    ctx.globalAlpha=Math.min(1,S.banner.t);ctx.fillStyle='#e8433a';ctx.beginPath();ctx.roundRect(W/2-w/2,64,w,36,10);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(S.banner.txt,W/2,88);ctx.globalAlpha=1;}
+  if(S.trollFx){const k=S.trollFx.t;ctx.save();ctx.translate(W/2,200);ctx.rotate(-0.08);const sc=1+Math.max(0,k-0.7)*2;ctx.scale(sc,sc);
+    ctx.font='800 64px '+FONT;ctx.textAlign='center';ctx.lineWidth=10;ctx.strokeStyle='#1d1b1f';ctx.globalAlpha=Math.min(1,k*2);ctx.strokeText(S.trollFx.txt,0,0);ctx.fillStyle='#ffd23f';ctx.fillText(S.trollFx.txt,0,0);ctx.restore();}
+  if(S.darkT>0&&a){ctx.fillStyle='rgba(8,8,10,.94)';ctx.fillRect(0,56,W,GY-56+4);stick(a.x,Math.min(a.y,H),'#2f6fd6',a.anim,!a.ground,a.vx<0?-1:1,!!a.dead,'#e8433a');
+    ctx.fillStyle='#fff';ctx.font='800 18px '+FONT;ctx.textAlign='center';ctx.fillText('💡 CÚP ĐIỆN… '+S.darkT.toFixed(1),W/2,120);}
+  if(a&&a.dashT>0){ctx.strokeStyle='rgba(47,111,214,.6)';ctx.lineWidth=3;ctx.beginPath();for(const dy of [-34,-20,-6]){ctx.moveTo(a.x-14,a.y+dy);ctx.lineTo(a.x-60,a.y+dy);}ctx.stroke();}
+  if(a&&a.lagT>0){ctx.fillStyle='#2f6fd6';ctx.font='800 16px '+FONT;ctx.textAlign='center';ctx.fillText('PING 999 🐢',a.x,a.y-62);}
+  if(S.revT>0){ctx.fillStyle='#8a2be2';ctx.font='800 16px '+FONT;ctx.textAlign='center';ctx.fillText('⇄ TRÁI PHẢI BỊ ĐẢO: '+S.revT.toFixed(1)+' giây',W/2,80);}
+  if(S.flash){ctx.font='800 18px '+FONT;ctx.textAlign='center';const w=ctx.measureText(S.flash.txt).width+30;
+    ctx.fillStyle='rgba(29,27,31,.9)';ctx.beginPath();ctx.roundRect(W/2-w/2,72,w,38,10);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(S.flash.txt,W/2,97);}
+  if(S.phase==='flip'){
+    ctx.fillStyle='rgba(232,67,58,.92)';ctx.fillRect(0,170,W,150);
+    ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='800 56px '+FONT;ctx.fillText('ĐẢO VAI!',W/2,245);
+    ctx.font='600 18px '+FONT;ctx.fillText('ProGamer chiếm ghế của bạn. Giờ bạn phải chạy qua chính những cái bẫy mình đặt.',W/2,285);
+  }
+}
+
+// ===== KHUNG THÔNG BÁO =====
+function overlay(html){ovEl.innerHTML='<div class="box">'+html+'</div>';ovEl.style.display='flex';const b=ovEl.querySelector('button:not(:disabled)');b&&b.focus();}
+function closeOv(){ovEl.style.display='none';ovEl.innerHTML='';}
+const ACTS={
+  closeOv,
+  begin(){closeOv();refreshPanel();},
+  sel(id){S.sel=id;refreshPanel();},
+  view(i){S.view=+i;refreshPanel();},
+  run(){startBotRun();},
+  clearScreen(){if(S.view===S.botStart&&!S.locked.has(S.view)){S.traps[S.view]=S.traps[S.view].filter(t=>t.natural);refreshPanel();}},
+  retry(){closeOv();S.troll=S.levelTroll;S.lives=lv().lives;S.shieldUsed=false;S.memory=new Set();S.botStart=0;S.view=0;S.screen=0;S.actor=null;
+    S.traps=mkFrames();S.rewindUsed=false;S.locked=new Set();S.phase='place';say('thua thì chơi lại đi em 😏','happy',3);refreshPanel();},
+  buySkill(id){const k=SKILLS[id];if(S.skillPts>=k.cost&&!S.skills.has(id)){S.skillPts-=k.cost;S.skills.add(id);}
+    if(ovEl.style.display==='flex')skillShop(S.phase==='shop'?false:S.shopStart);refreshPanel();},
+  contShop(){closeOv();S.revT=0;S.darkT=0;S.boostT=0;S.screen++;S.view=S.screen;resetScreen(S.screen);S.actor=mkActor(false);S.dayCharge=1;S.phase='playrun';refreshPanel();announceScreen();},
+  pickPerk(k){if(S.picked)return;S.picked=k;(S.perks=S.perks||new Set()).add(k);if(k==='early'){const n=nextLocked();if(n)S.unlocked.add(n);}if(SKILLS[k])S.skills.add(k);writeSave(S.level+1);trapShop();},
+  buyTrap(id){if(S.troll>=TRAP_PRICE&&!S.unlocked.has(id)){S.troll-=TRAP_PRICE;S.unlocked.add(id);S.sel=id;writeSave(S.level+1);}trapShop();},
+  pickLevel(i){closeOv();goLevel(+i);},
+  levels(){levelSelect();},
+  closeOvRefresh(){closeOv();refreshPanel();},
+  togglePath(){S.showPath=!S.showPath;refreshPanel();},
+  nextLevel(){closeOv();S.level++;startLevel();},
+  retryB(){closeOv();for(let s2=0;s2<NF;s2++)resetScreen(s2);S.screen=0;S.view=0;S.actor=mkActor(false);S.php=S.phpMax;S.dayCharge=1;S.revT=0;S.darkT=0;S.boostT=0;S.phase='playrun';refreshPanel();announceScreen();},
+  restart(){closeOv();newGame();},
+};
+{const sb=document.getElementById('shakeBtn');const lab=()=>{if(sb)sb.textContent='📳 Rung: '+(prefNoShake()?'tắt':'bật');};lab();if(sb&&sb.addEventListener)sb.addEventListener('click',()=>{try{localStorage.setItem('caibay_noshake',prefNoShake()?'0':'1');}catch(e){}lab();});}
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.g){S.openG=S.openG||new Set();if(d.open)S.openG.add(d.dataset.g);else S.openG.delete(d.dataset.g);}},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled&&ACTS[b.dataset.act])ACTS[b.dataset.act](b.dataset.arg);});
+
+// ===== BẢNG ĐIỀU KHIỂN =====
+function refreshPanel(){
+  let h='';
+  if(S.phase==='place'){
+    const memList=[...S.memory].filter(k=>TRAPS[k]);
+    const all=Object.entries(TRAPS).filter(([,d])=>!d.revengeOnly&&!d.natural&&!d.retired);
+    const owned=all.filter(([id])=>S.unlocked.has(id)),locked=all.filter(([id])=>!S.unlocked.has(id));
+    S.openG=S.openG||new Set(Object.keys(GROUPS));
+    const chip=([id,d])=>{const imm=S.memory.has(id);return `<button class="chip ${S.sel===id?'on':''}" style="--gc:${GROUPS[d.g].color}" title="${d.info[0]}" data-act="sel" data-arg="${id}"><span class="ci">${GROUPS[d.g].icon}</span>${d.name}${imm?'<i title="ProGamer đã học">🧠</i>':''}${d.hidden?'<em>ẩn</em>':''}</button>`;};
+    const sd=TRAPS[S.sel],sg=GROUPS[sd.g],nU=userTraps(S.botStart).length,hasB=S.traps[S.botStart].some(t=>t.type==='bua'&&!t.natural);
+    h+=`<div class="card"><div class="pick" style="--gc:${sg.color}"><div><span class="gtag">${sg.icon} ${sg.name}</span> <b class="pn">${sd.name}</b>${S.memory.has(S.sel)?' <span class="warn">🧠 hắn đã học, sẽ né</span>':''}</div>
+      <div class="pd">${sd.info[0]}</div><div class="pt">💡 ${sd.info[2]||''}</div></div>
+      ${Object.entries(GROUPS).map(([gk,G])=>{const items=owned.filter(([,d])=>d.g===gk);if(!items.length)return '';
+        return `<details class="grp" data-g="${gk}" ${S.openG.has(gk)?'open':''}><summary><b style="color:${G.color}">${G.icon} ${G.name}</b> <small>${items.length}</small><span class="gs">${G.short}</span></summary><div class="chips">${items.map(chip).join('')}</div></details>`;}).join('')}
+      ${locked.length?`<details class="grp" data-g="_lock" ${S.openG.has('_lock')?'open':''}><summary><b>🔒 Sắp mở</b> <small>${locked.length}</small></summary><div class="chips">${locked.map(([id,d])=>`<span class="chip lockc" title="${d.info[0]}">${GROUPS[d.g].icon} ${d.name} <em>màn ${UNLOCK_AT.indexOf(id)+1}</em></span>`).join('')}</div></details>`:''}
+      <div class="lbl" style="margin-top:8px">Bấm vào màn chơi để đặt · bấm lại hoặc chuột phải để gỡ · khung xanh là đặt được, đỏ là không</div></div>`;
+    const st=i=>i<S.botStart?'✓':i>S.botStart?'🔒':S.locked.has(i)?'khóa':userTraps(i).length+'/3';
+    h+=`<div class="card"><div class="tabs">${[...Array(NF).keys()].map(i=>`<button class="tab ${S.view===i?'on':''}" data-act="view" data-arg="${i}" ${i>S.botStart?'disabled':''} title="${lv().screens[i].name}">${i+1}<br><small>${st(i)}</small></button>`).join('')}</div>
+      <div class="scn"><b>${lv().screens[S.view].name}</b><br><small>${lv().screens[S.view].y}</small>${(()=>{const N=lv().screens[S.view].nat;return N?`<div class="natc"><span>${N.e||'🌿'}</span><div><b>Bẫy tự nhiên: ${N.n}</b><br><small>${NATRULE[N.k]||''}${TIMED.includes(N.k)?'. Bấm xem nhịp ở màn hình.':''}</small></div></div>`:'';})()}</div>
+      <div class="cnt"><span>Bẫy <b>${nU}/${maxTraps()}</b></span><span>Búa <b>${S.traps[S.view].filter(t=>t.type==='bua'&&!t.natural).length}/${maxBua()}</b></span><span>Mạng hắn <b>${S.lives}</b></span></div>
+      <button class="run" data-act="run">${S.locked.has(S.botStart)?'▶ Cho chạy tiếp':'▶ Khóa bẫy & cho ProGamer chạy'}</button>
+      <label class="tgl"><input type="checkbox" data-act="togglePath" ${S.showPath?'checked':''}> 👁 Xem đường ProGamer định đi</label>
+      <details class="grp"><summary><b>🧠 Hắn đã học</b> <small>${memList.length}</small></summary><div class="chips">${memList.map(k=>`<span class="chip lockc">${TRAPS[k].name}</span>`).join('')||'<small>chưa có</small>'}</div></details>
+      <details class="grp"><summary><b>✨ Buff của hắn</b> <small>${lv().show.length}</small></summary>${lv().show.map(b=>`<div class="bf"><b>${BUFFS[b].name}</b>: ${BUFFS[b].short}</div>`).join('')}</details>
+      <button class="ghost" style="min-height:36px;padding:4px 10px;margin-top:8px" data-act="clearScreen">Gỡ hết bẫy khung này</button></div>`;
+  }else if(S.phase==='botrun'||(S.phase==='dying'&&S.actor&&S.actor.bot)){
+    const hasHammer=S.traps[S.screen].some(t=>t.type==='bua'&&!t.used);
+    h+=`<div class="card keys"><b>ProGamer đang chạy…</b><p>${hasHammer?'Khung này có búa: bấm <kbd>Space</kbd> đúng lúc để thả.':'Ngồi xem bẫy của bạn làm việc.'}</p></div>
+      <div class="card keys">Hắn còn <b>${S.lives}</b> mạng. Hạ hết 3 mạng thì bạn thắng nửa đầu và… chuẩn bị tinh thần.</div>`;
+  }else if(S.phase==='flip'){
+    h+=`<div class="card"><b>ĐẢO VAI!</b> Chuẩn bị điều khiển người que màu xanh.</div>`;
+  }else{
+    h+=`<div class="card keys"><b>Bạn đang là ProGamer</b><p><kbd>←</kbd><kbd>→</kbd> hoặc <kbd>A</kbd><kbd>D</kbd> để chạy · <kbd>Space</kbd>/<kbd>W</kbd>/<kbd>↑</kbd> để nhảy${S.skills.has('luot')?' · <kbd>Shift</kbd> lướt':''}${S.skills.has('soi')?' · <kbd>E</kbd> soi bẫy':''}</p>
+      <p>ProGamer đã <b>gom mọi loại bẫy bạn dùng trong màn</b> và rải lại ở <b>chỗ mới trên cả 3 khung</b> (từ màn 2 hắn thêm 1 ô đảo phím). Bạn nhìn bằng mắt của hắn: bẫy ẩn không hiện. Đọc dải đỏ đầu khung để biết hắn cầm bẫy gì, và để ý <b>MOD trong chat</b>, MOD luôn mách đúng khu vực. Người xem khác có thể troll bạn đấy. Dính bẫy ẩn nào thì lần sau thấy mờ mờ chỗ đó. Chết thì chạy lại từ đầu khung.</p></div>
+      <div class="card keys"><b>Kỹ năng</b> · bạn có <b>${S.skillPts}</b> điểm (né mỗi bẫy +10)
+      ${Object.entries(SKILLS).map(([id,k])=>{const own=S.skills.has(id);return `<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px"><span><b>${k.name}</b> <small style="color:var(--dim)">${k.kind}</small></span><button class="ghost" style="min-height:36px;padding:4px 10px" data-act="buySkill" data-arg="${id}" ${own||S.skillPts<k.cost?'disabled':''}>${own?'Đã có':k.cost+' điểm'}</button></div>`;}).join('')}</div>`;
+  }
+  panelEl.innerHTML=h;
+}
+
+// ===== NHẬP LIỆU =====
+function canvasCol(e){const r=cv.getBoundingClientRect();return Math.floor((e.clientX-r.left)*W/r.width/T);}
+cv.addEventListener('mousemove',e=>{S.hover=canvasCol(e);});
+cv.addEventListener('mouseleave',()=>{S.hover=-1;});
+cv.addEventListener('click',e=>tryPlace(canvasCol(e)));
+cv.addEventListener('contextmenu',e=>{e.preventDefault();removeAt(canvasCol(e));});
+addEventListener('keydown',e=>{
+  if(ovEl.style.display==='flex')return;
+  S.keys[e.code]=true;
+  if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
+  if(e.repeat)return;
+  if(S.phase==='botrun'&&e.code==='Space'){const t=S.traps[S.screen].find(t=>t.type==='bua'&&!t.natural&&!t.trig&&!t.used);if(t)trig(t);}
+  if(S.phase==='playrun'){
+    if(e.code==='Space'||e.code==='KeyW'||e.code==='ArrowUp')playerJump();
+    if((e.code==='ShiftLeft'||e.code==='ShiftRight')&&S.skills.has('luot')&&S.dashCd<=0){S.dashT=0.18;S.dashCd=1.5;}
+    if(e.code==='KeyE'&&S.skills.has('soi')&&S.soiCd<=0){S.soiT=2;S.soiCd=8;}
+  }
+});
+addEventListener('keyup',e=>{S.keys[e.code]=false;});
+addEventListener('blur',()=>{S.keys={};});
+
+// ===== KHỞI ĐỘNG =====
+newGame();
+{const sv=readSave();overlay(`<h2>Cái Bẫy Của Tôi</h2>
+<p>ProGamer là streamer tự tin thái quá, đang livestream phá đảo 15 câu chuyện. Bạn là người làm map. Nhiệm vụ: làm hắn cay cú trên sóng.</p>
+<ul>
+<li>Mỗi màn là <b>một câu chuyện</b>, 5 khung là 5 cảnh của chuyện đó. Mỗi cảnh có một <b>bẫy tự nhiên</b> lấy từ tình tiết truyện (có nhãn ghi tên). Hắn biết bẫy tự nhiên, nên dùng nó để <b>ép đường đi của hắn</b> rồi ghép bẫy của bạn vào.</li>
+<li>Đặt bẫy <b>lần lượt từng khung</b>, tối đa <b>3 bẫy</b> (1 búa) và chỉ đặt 1 lần. Luật công bằng: phải chừa ít nhất 1 đường cho hắn.</li>
+<li>Hắn <b>học</b> mọi bẫy đã giết mình. Màn sau hắn có thêm mạng và buff phép thuật (Lướt, Hồi Sinh Phượng Hoàng, Tua Thời Gian…).</li>
+<li>Màn 1 bạn có 5 bẫy cơ bản; hết mỗi màn mua thêm 1 bẫy mới. Tiến trình <b>tự lưu</b> sau mỗi màn.</li>
+<li>Hạ hết mạng của hắn thì <b>ĐẢO VAI</b>: hắn đặt lại đúng những loại bẫy bạn đã dùng, cộng 1 bẫy ẩn chiêu tủ mỗi khung.</li>
+<li>Tin của <b>MOD</b> trong khung chat luôn đúng.</li>
+</ul>
+<div class="row"><button class="big" data-act="begin">${sv?'Chơi tiếp màn '+(sv.level+1):'Bắt đầu: '+LEVELS[0].story.t}</button>${sv?'<button class="ghost" data-act="levels">📚 Chọn màn</button>':''}</div>`);}
+let last=performance.now();
+function loop(now){const dt=Math.min(0.033,(now-last)/1000);last=now;if(HITSTOP>0){HITSTOP-=dt;updFx(dt);}else update(dt);draw();requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+
+// cho phép kiểm thử tự động
+
+// ===== NHẠC NỀN: mỗi màn một bản (làm trong REAPER), lặp liền mạch từ ô 3 tới ô 34 =====
+const MUSIC=[["mus_01_jack", 4.2857, 72.8571], ["mus_02_thach_sanh", 5.2174, 88.6957], ["mus_03_son_tinh", 4.8, 81.6], ["mus_04_cay_khe", 5.7143, 97.1429], ["mus_05_ba_heo", 3.6364, 61.8182], ["mus_06_khan_do", 4.6154, 78.4615], ["mus_07_tam_cam", 6.3158, 107.3684], ["mus_08_alibaba", 4.4444, 75.5556], ["mus_09_thanh_giong", 4.0, 68.0], ["mus_10_mi_chau", 7.0588, 120.0], ["mus_11_alice", 2.4, 40.8], ["mus_12_lau_dai_ma", 5.4545, 92.7273], ["mus_13_tay_du", 3.4783, 59.1304], ["mus_14_giac_mo", 6.0, 102.0], ["mus_15_thap_rong", 3.2, 54.4]];
+const MUS={ac:null,src:null,gain:null,cur:-1,el:null,buf:{}};window.__mus=MUS;
+const prefNoMusic=()=>{try{return localStorage.getItem('caibay_nomusic')==='1';}catch(e){return false;}};
+function musicStop(){try{if(MUS.src){MUS.src.stop();MUS.src=null;}if(MUS.el){MUS.el.pause();}}catch(e){}}
+async function musicPlay(i){if(!window.__musReady||window.__autoRun||prefNoMusic()||!MUSIC[i])return;if(MUS.cur===i&&(MUS.src||(MUS.el&&!MUS.el.paused)))return;musicStop();MUS.cur=i;const [f,a,b]=MUSIC[i],url='music/'+f+'.mp3';
+  try{MUS.ac=MUS.ac||new (window.AudioContext||window.webkitAudioContext)();if(MUS.ac.state==='suspended')await MUS.ac.resume();
+    if(!MUS.buf[f]){const r=await fetch(url);MUS.buf[f]=await MUS.ac.decodeAudioData(await r.arrayBuffer());}
+    if(MUS.cur!==i)return;const s=MUS.ac.createBufferSource();s.buffer=MUS.buf[f];s.loop=true;s.loopStart=a;s.loopEnd=b;
+    MUS.gain=MUS.gain||MUS.ac.createGain();MUS.gain.gain.value=0.55;MUS.gain.connect(MUS.ac.destination);s.connect(MUS.gain);s.start();MUS.src=s;}
+  catch(e){ // mở file trực tiếp (file://) không fetch được: dùng thẻ audio, nhảy về đầu vòng khi tới cuối
+    if(!MUS.el){MUS.el=new Audio();MUS.el.volume=0.55;MUS.el.addEventListener('timeupdate',()=>{const m=MUSIC[MUS.cur];if(m&&MUS.el.currentTime>=m[2]-0.05)MUS.el.currentTime=m[1];});}
+    MUS.el.src=url;MUS.el.play().catch(()=>{});}}
+{const mb=document.getElementById('musBtn');const lab=()=>{if(mb)mb.textContent='🎵 Nhạc: '+(prefNoMusic()?'tắt':'bật');};lab();
+ if(mb&&mb.addEventListener)mb.addEventListener('click',()=>{try{localStorage.setItem('caibay_nomusic',prefNoMusic()?'0':'1');}catch(e){}lab();if(prefNoMusic())musicStop();else{MUS.cur=-1;musicPlay(S.level);}});
+ if(document.addEventListener)document.addEventListener('pointerdown',()=>{if(S&&!prefNoMusic())musicPlay(S.level);},{passive:true});window.__musReady=true;}
+window.__testShop=()=>trapShop();
+window.__game={draw,UNLOCK_AT,STORIES,solidBox,planRoute,get S(){return S;},update,tryPlace,startBotRun,startPlayRun,ACTS,mkTrap,TRAPS,LEVELS,natTraps,hazBox,NATK,TIMED,NAT75,canPlace};
+}
+</script>
+</body>
+</html>
