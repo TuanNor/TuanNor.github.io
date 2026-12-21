@@ -1272,9 +1272,17 @@ const HATCH=(()=>{const c=document.createElement('canvas');c.width=c.height=48;c
   for(let i=-48;i<96;i+=5){x.lineWidth=0.7+((i*7)%3)*0.25;x.beginPath();x.moveTo(i,48);x.lineTo(i+48+((i*13)%4)-2,0);x.stroke();}
   x.strokeStyle='rgba(40,40,40,.25)';for(let i=-48;i<96;i+=9){x.lineWidth=0.6;x.beginPath();x.moveTo(i,0);x.lineTo(i+48,48);x.stroke();}
   return c;})();
-function pencilize(){ // xám hóa lớp sticker, phủ nét gạch chéo theo độ đậm, giữ giấy trắng chỗ sáng
-  pcCtx.clearRect(0,0,W,H);pcCtx.save();pcCtx.filter='grayscale(1) contrast(0.85) brightness(1.4)';pcCtx.drawImage(stkCv,0,0);pcCtx.restore();
-  if(HATCH&&pcCtx.createPattern){pcCtx.save();pcCtx.globalCompositeOperation='source-atop';pcCtx.globalAlpha=0.85;pcCtx.fillStyle=pcCtx.createPattern(HATCH,'repeat');pcCtx.fillRect(0,0,W,H);pcCtx.restore();}
+const eCv=document.createElement('canvas');eCv.width=W;eCv.height=H;const eCtx=eCv.getContext('2d');
+const e2Cv=document.createElement('canvas');e2Cv.width=W;e2Cv.height=H;const e2Ctx=e2Cv.getContext('2d');
+function pencilize(){ // bẫy và hiệu ứng: lòng trắng, viền và nét chi tiết đen (lấy từ chỗ đổi màu trong hình)
+  if(!pcCtx.drawImage||!eCtx.getImageData&&!eCtx.drawImage)return stkCv;
+  const edge=(c,dx,dy)=>{c.save();c.globalCompositeOperation='source-over';c.fillStyle='#000';c.fillRect(0,0,W,H);c.drawImage(stkCv,0,0);
+    c.globalCompositeOperation='difference';c.drawImage(stkCv,dx,dy);c.restore();};
+  edge(eCtx,1,0);edge(e2Ctx,0,1);eCtx.save();eCtx.globalCompositeOperation='lighten';eCtx.drawImage(e2Cv,0,0);eCtx.restore();
+  pcCtx.save();pcCtx.clearRect(0,0,W,H);pcCtx.globalCompositeOperation='source-over';pcCtx.drawImage(stkCv,0,0);
+  pcCtx.globalCompositeOperation='source-in';pcCtx.fillStyle='#fff';pcCtx.fillRect(0,0,W,H);           // lòng trắng
+  pcCtx.globalCompositeOperation='multiply';pcCtx.filter='grayscale(1) contrast(4) invert(1)';pcCtx.drawImage(eCv,0,0);   // nét đen ở chỗ đổi màu
+  pcCtx.filter='none';pcCtx.globalCompositeOperation='destination-in';pcCtx.drawImage(stkCv,0,0);pcCtx.restore();
   return pcCv;}
 const STICKQ=[];
 const bgCache=new Map();
