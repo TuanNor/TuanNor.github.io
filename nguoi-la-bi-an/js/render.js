@@ -244,7 +244,12 @@ function drawScene(c, st) {
       const inc = L.incidents.find(n => n.rel === i && n.type === 'approach' && n.state !== 'wait');
       if (inc && sp) {
         const p = inc.state === 'active' ? (t - inc.start) / inc.dur * 0.85 : Math.max(0, inc.pEnd * 0.85 - (t - inc.endT) / 1.4);
-        x = lerp(hx, sp.x - 14, ease(p)); y = lerp(hy, sp.y, ease(p));
+        // đi vòng phía dưới huyệt nếu đứng bên trái mộ, không băng qua huyệt
+        const tx = sp.x - 14, ty = sp.y, e = ease(p);
+        if (hx < 190) {
+          const wy = Math.max(hy, 100), d1 = Math.abs(wy - hy), d2 = Math.hypot(tx - hx, ty - wy), k = d1 / (d1 + d2 || 1);
+          if (e < k) { x = hx; y = lerp(hy, wy, e / k); } else { const q = (e - k) / (1 - k || 1); x = lerp(hx, tx, q); y = lerp(wy, ty, q); }
+        } else { x = lerp(hx, tx, e); y = lerp(hy, ty, e); }
         walking = p > 0 && p < 0.85; if (inc.state === 'active') active = inc;
       }
     }
