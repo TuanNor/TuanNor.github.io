@@ -59,7 +59,7 @@ function enter(id,x,y){R=ROOMS[id];rid=id;S.seen[id]=1;en=[];shots=[];zones=[];f
  for(const s of S.shades)if(s.r===id)en.push(spawn('bongan',s.x,s.y,s));
  if(id==='dai'&&S.f.tiepTha)S.f.tiepAway=1;
  if(id==='dai'){S.an=0;P.hp=Math.min(P.hp,mxHP())}
- cam.x=P.x;cam.y=P.y;buildRoomArt();$('#tip').style.display='none';UI.room();save()}
+ cam.x=P.x;cam.y=P.y;cam.gy=null;cam.k=0;decals=[];RIGS_reset();buildRoomArt();Snd.amb();$('#tip').style.display='none';UI.room();save()}
 const sgRoom=()=>['hanh','lau','san'][Math.floor(S.time/45)%3];
 function clearFight(){lock=false}
 const plats=()=>{const a=(R.plat||[]).filter((p,i)=>!traps.some(t=>t.k==='sap'&&t.x===p[0]&&t.fall));return a};
