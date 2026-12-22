@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Thu Chồng</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="description" content="Thu Chồng: game hành động theo nhịp. Cứ 8 giây, bản thu của chính bạn ở lại đánh boss cùng bạn, chồng dần thành cả ban nhạc.">
+<meta property="og:title" content="Thu Chồng">
+<meta property="og:description" content="Đánh một mình, thành cả ban nhạc. Cứ 8 giây, bản thu của chính bạn ở lại đánh boss cùng bạn.">
+<meta property="og:image" content="https://tuannor.github.io/assets/play/cover-thu-chong.jpg">
+<link rel="icon" type="image/png" href="../assets/play/icon-thu-chong.png">
+<link rel="apple-touch-icon" href="../assets/play/icon-thu-chong.png">
+<meta name="theme-color" content="#0e4744">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Be+Vietnam+Pro:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0e4744;--deep:#0a3432;--ink:#fff3dc;--soft:#a9cfc6;--hot:#ff7350;--tan:#e6d2a5}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.45 'Be Vietnam Pro',system-ui,sans-serif;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+h1,h2{font-family:Bungee,'Be Vietnam Pro',sans-serif;font-weight:400;line-height:1.1;margin:0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body class="wait">
+
+<style>
+header{display:grid;grid-template-columns:1fr 44px 44px;gap:3px 8px;padding:10px 16px 4px;align-items:center}
+.two{display:grid;grid-template-columns:3fr 2fr;gap:14px}
+header small{font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{position:relative;height:14px;background:var(--deep);border-radius:4px;overflow:hidden;box-shadow:0 0 0 2px var(--deep)}
+.bar i{position:absolute;inset:0;background:var(--tan);transform-origin:left}
+.bar i:first-child:not(:last-child){background:#e2392b}
+#hp i{background:var(--hot)}
+header button{width:44px;height:44px;grid-row:1/3;border-radius:12px;background:var(--deep);display:grid;place-items:center}
+#mute{grid-column:2}#pause{grid-column:3}
+#mute[aria-pressed=true] .wv{display:none}#mute[aria-pressed=false] .no{display:none}
+.wait header,.wait #meter,.wait #tapes,.wait #pads,.wait #keys{display:none}
+</style>
+<header>
+  <div class="two"><small data-w="boss">Kẻ Xóa Băng</small><small data-w="hp">Máu của bạn</small></div>
+  <div class="two"><div class="bar" id="bhp"><i></i><i></i></div><div class="bar" id="hp"><i></i></div></div>
+  <button id="mute" aria-label="Tắt tiếng" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7.5h3L10.500 4v12L6 12.500H3z" fill="currentColor" stroke-linejoin="round"/><path class="wv" d="M13.500 7.500q1.800 2.500 0 5M16 5q3.400 5 0 10"/><path class="no" d="M13.500 7.500l4 5M17.500 7.500l-4 5"/></svg></button>
+  <button id="pause" aria-label="Tạm dừng"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg></button>
+</header>
+
+<style>
+#stage{flex:1;position:relative;min-height:170px;touch-action:none}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+#say{position:absolute;left:12px;right:12px;top:4px;text-align:center;pointer-events:none;font-weight:700;font-size:clamp(15px,3.9vw,20px);line-height:1.75;opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .2s}
+#say.on{opacity:1;transform:none}
+#say span{background:var(--ink);color:var(--deep);padding:4px 12px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.wait #say{display:none}
+</style>
+<main id="stage"><canvas id="cv"></canvas><div id="say" role="status"><span></span></div></main>
+
+<style>
+#meter{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;width:100%;max-width:560px;margin:0 auto;padding:12px 16px 4px;font-size:13px;color:var(--soft)}
+#zone{position:relative;height:12px;border-radius:6px;background:var(--deep)}
+#zone .g,#zone .p{position:absolute;top:0;bottom:0;border-radius:4px}
+#zone .g{background:#2f8f84}#zone .p{background:#8fd6c4}
+#zone .mid{position:absolute;left:50%;top:-5px;bottom:-5px;width:4px;margin-left:-2px;border-radius:2px;background:var(--ink)}
+#zone .tick{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;border-radius:2px;opacity:0}
+#needle{position:absolute;left:0;right:0;top:-3px;bottom:-3px;pointer-events:none;will-change:transform}
+#needle::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;margin-left:-4px;border-radius:4px;background:var(--hot)}
+#avg{position:absolute;left:50%;top:-13px;margin-left:-5px;border:5px solid transparent;border-top:7px solid var(--ink);border-bottom:0;transition:left .2s}
+#tapes{display:grid;gap:4px;padding:6px 16px;width:100%;max-width:760px;margin:0 auto}
+.tape{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:center;height:30px;text-align:left;border-radius:8px;padding:0 8px;opacity:.45;transition:background .2s,opacity .2s}
+.tape b{font-size:14px;color:var(--c);white-space:nowrap}
+.tape.has,.tape.rec{opacity:1}
+.tape.rec{background:var(--deep)}
+.tape.next{box-shadow:inset 0 0 0 2px var(--c)}
+.tape.broken{opacity:.55}.tape.broken b{text-decoration:line-through}
+.cells{position:relative;display:grid;grid-template-columns:repeat(16,1fr);gap:2px;height:16px}
+.cells i{background:#ffffff1c;border-radius:3px}
+.cells i:nth-child(4n+1){margin-left:2px}
+.cells i.on{background:var(--c)}
+.cells i.now{box-shadow:0 0 0 2px var(--ink)}
+.broken .cells i.on{background:#ffffff40}
+.cells u{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--ink);border-radius:2px;left:0;will-change:transform}
+#pads{display:flex;justify-content:space-between;align-items:center;padding:4px 22px 14px;touch-action:none}
+#stick,#hit{width:124px;height:124px;border-radius:50%;position:relative;touch-action:none;flex:none}
+#stick{background:var(--deep);box-shadow:inset 0 0 0 3px #17625c;transition:transform .18s cubic-bezier(.2,.8,.3,1);z-index:2}
+#stick::before{content:"";position:absolute;inset:14px;border-radius:50%;border:2px dashed #17625c}
+#stick.live{transition:none;background:#0a3432b0}
+#stick i{position:absolute;left:34px;top:34px;width:56px;height:56px;border-radius:50%;background:var(--tan);box-shadow:0 4px 0 #b99d6a;transition:transform .18s cubic-bezier(.2,.8,.3,1)}
+#stick.live i{transition:none}
+#hit{background:var(--deep);box-shadow:inset 0 0 0 5px var(--c,#ff7350),0 6px 0 #072a28;font-family:Bungee,'Be Vietnam Pro',sans-serif;font-size:20px;line-height:1.05;transition:transform .12s cubic-bezier(.2,1.8,.4,1)}
+#hit.open{background:var(--c,#ff7350);color:#12302e;box-shadow:inset 0 0 0 5px var(--ink),0 6px 0 #072a28}
+#hit.dn{transform:translateY(5px) scale(.93);transition-duration:.03s}
+#hit::after{content:"";position:absolute;inset:0;border-radius:50%;border:4px solid var(--c,#ff7350);transform:scale(var(--ring,1.3));opacity:.8;pointer-events:none}
+#keys{display:none;text-align:center;font-size:14px;color:var(--soft);padding:4px 16px 14px;margin:0}
+@media(hover:hover) and (pointer:fine){#pads{display:none}#keys{display:block}}
+@media(max-height:640px) and (orientation:portrait){#stick,#hit{width:104px;height:104px}#stick i{left:26px;top:26px;width:52px;height:52px}.tape{height:24px}#tapes{gap:2px}}
+@media(orientation:landscape) and (max-height:520px){
+body:not(.wait){display:grid;grid-template-columns:1fr 290px;grid-template-rows:auto auto auto 1fr}
+body:not(.wait) #stage{grid-column:1;grid-row:1/5}header,#meter,#tapes{grid-column:2}
+.tape{height:22px}#tapes{gap:1px;padding-block:2px}#pads{position:fixed;left:0;right:0;bottom:0;pointer-events:none}#stick,#hit{width:104px;height:104px}#stick i{left:26px;top:26px;width:52px;height:52px}#keys{display:none}}
+</style>
+<div id="meter"><span data-w="early">Sớm</span><div id="zone" role="img" aria-label="Thanh đo độ lệch nhịp"><i class="g"></i><i class="p"></i><i id="needle"></i><i class="mid"></i><i id="avg"></i></div><span data-w="late">Trễ</span></div>
+<section id="tapes"></section>
+<div id="pads"><div id="stick"><i></i></div><button id="hit" data-w="hit">Đánh</button></div>
+<p id="keys" data-w="keys"></p>
+
+<style>
+.ov{position:fixed;inset:0;background:#0a3432e0;display:grid;place-items:center;padding:20px;overflow:auto;z-index:5}
+.ov>div{width:100%;max-width:440px;display:grid;gap:16px}
+.ov h2{font-size:34px}.ov p{margin:0}
+.go{background:var(--hot);color:#2a0d05;font-family:Bungee,'Be Vietnam Pro',sans-serif;font-size:20px;min-height:58px;border-radius:14px;padding:8px 22px;box-shadow:0 5px 0 #a63325;transition:transform .08s}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #a63325}
+.sub{background:#ffffff1a;min-height:48px;border-radius:12px;padding:8px 18px;font-weight:700}
+.cal{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center;text-align:center}
+dl{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:0}dd{margin:0;font-weight:700;text-align:right}
+#intro{background:none;pointer-events:none;place-items:end center;padding:0}
+#intro>div{pointer-events:auto;max-width:none;gap:12px;padding:20px max(20px,calc(50vw - 230px)) max(20px,env(safe-area-inset-bottom));background:var(--deep)}
+#intro h1{font-size:clamp(42px,13vw,64px);line-height:1.3;color:var(--tan)}
+#intro .s4{display:grid;gap:4px;margin:-20px -20px 0}#intro .s4 i{height:7px;background:var(--c);width:var(--w)}
+#intro small{font-size:14px;color:var(--soft)}
+#lang{justify-self:start;font-size:14px;font-weight:700;color:var(--tan);text-decoration:underline;min-height:44px;margin-block:-8px;padding-right:12px}
+.wait #stage{flex:none;height:calc(100% - 400px);min-height:240px}
+@media(hover:hover) and (pointer:fine){.tch{display:none}}
+@media(max-height:700px) and (orientation:portrait){#intro small{display:none}#intro p{font-size:14px;line-height:1.4}#intro h1{font-size:38px}#intro>div{gap:8px;padding-top:14px}#intro .s4{margin-top:-14px}.wait #stage{height:calc(100% - 305px)}}
+@media(min-width:861px){.wait #stage{height:100%}#intro{place-items:center start;padding-left:max(4vw,24px)}#intro>div{width:400px;padding:26px;border-radius:18px;box-shadow:0 10px 0 #072a28}#intro .s4{margin:-26px -26px 4px;overflow:hidden;border-radius:18px 18px 0 0}#intro h1{font-size:54px}}
+@media(orientation:landscape) and (max-height:520px){#intro>div{gap:6px;padding:14px 20px}#intro h1{font-size:36px}#intro p,#intro small{font-size:13px}.go{min-height:46px}#lang{margin-block:-10px}.wait #stage{height:100%}#intro{place-items:center start}#intro>div{width:54vw}#intro .s4{display:none}}
+#won{background:none;place-items:end center;pointer-events:none;padding:14px}
+#won>div{background:var(--deep);border-radius:18px;padding:18px;pointer-events:auto;gap:12px;animation:up .35s cubic-bezier(.2,.9,.3,1)}
+#won h2{font-size:25px;color:var(--tan)}@keyframes up{from{transform:translateY(40px);opacity:0}}
+</style>
+<div class="ov" id="intro"><div>
+  <div class="s4" aria-hidden="true"><i style="--c:#ff7350;--w:100%"></i><i style="--c:#f7c948;--w:76%"></i><i style="--c:#7fd0f0;--w:52%"></i><i style="--c:#f7a3c8;--w:28%"></i></div>
+  <h1>Thu Chồng</h1>
+  <p data-w="intro"></p>
+  <p class="tch" data-w="touch"></p>
+  <button class="go" id="play" data-w="play">Bắt đầu thu</button>
+  <small data-w="note"></small>
+  <button id="lang">English</button>
+</div></div>
+<div class="ov" id="menu" hidden><div>
+  <h2 data-w="paused">Tạm dừng</h2>
+  <button class="go" id="resume" data-w="resume">Chơi tiếp</button>
+  <button class="sub" id="again1" data-w="again">Đánh lại từ đầu</button>
+  <p data-w="cal"></p>
+  <div class="cal"><button class="sub" id="cm" aria-label="−10 ms">−</button><span id="cv2">0 ms</span><button class="sub" id="cp" aria-label="+10 ms">+</button></div>
+</div></div>
+<div class="ov" id="lost" hidden><div>
+  <h2 data-w="lost">Hết băng</h2><p id="lostmsg"></p>
+  <button class="go" id="again2" data-w="retry">Thu lại</button>
+</div></div>
+<div class="ov" id="won" hidden><div>
+  <h2 data-w="won">Bài này do bạn đánh</h2>
+  <dl id="stats"></dl>
+  <button class="go" id="again3" data-w="more">Thu bài khác</button>
+</div></div>
+
+<script src="config.js"></script>
+<script src="chu.js"></script>
+<script src="core.js"></script>
+<script src="am-thanh.js"></script>
+<script src="nhanvat.js"></script>
+<script src="sankhau.js"></script>
+<script src="main.js"></script>
+</body></html>
