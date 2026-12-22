@@ -116,7 +116,8 @@ dl{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:0}dd{margin:0
 #intro h1{font-size:clamp(42px,13vw,64px);line-height:1.3;color:var(--tan)}
 #intro .s4{display:grid;gap:4px;margin:-20px -20px 0}#intro .s4 i{height:7px;background:var(--c);width:var(--w)}
 #intro small{font-size:14px;color:var(--soft)}
-#lang{justify-self:start;font-size:14px;font-weight:700;color:var(--tan);text-decoration:underline;min-height:44px;margin-block:-8px;padding-right:12px}
+.lk{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.lk a{font-size:14px;font-weight:700;color:var(--tan)}
+#lang{font-size:14px;font-weight:700;color:var(--tan);text-decoration:underline;min-height:44px;margin-block:-8px;padding-right:12px}
 .wait #stage{flex:none;height:calc(100% - 400px);min-height:240px}
 @media(hover:hover) and (pointer:fine){.tch{display:none}}
 @media(max-height:700px) and (orientation:portrait){#intro small{display:none}#intro p{font-size:14px;line-height:1.4}#intro h1{font-size:38px}#intro>div{gap:8px;padding-top:14px}#intro .s4{margin-top:-14px}.wait #stage{height:calc(100% - 305px)}}
@@ -133,7 +134,7 @@ dl{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:0}dd{margin:0
   <p class="tch" data-w="touch"></p>
   <button class="go" id="play" data-w="play">Bắt đầu thu</button>
   <small data-w="note"></small>
-  <button id="lang">English</button>
+  <div class="lk"><button id="lang">English</button><a href="docs/GDD_ThuChong.pdf" target="_blank" rel="noopener" data-w="doc">Tài liệu thiết kế</a></div>
 </div></div>
 <div class="ov" id="menu" hidden><div>
   <h2 data-w="paused">Tạm dừng</h2>
