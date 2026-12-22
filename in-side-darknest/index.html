@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>In Side Darknest · Tuấn (TuanNor)</title>
+<meta name="description" content="Game trinh thám pixel: thám tử ngủ để dựng lại hiện trường từ lời khai, câu nào nói dối thì chỗ đó trong giấc mơ bị sai. 3 vụ án.">
+<meta property="og:title" content="In Side Darknest">
+<meta property="og:description" content="Mỗi lời nói dối làm giấc mơ sai đi một chỗ. 3 vụ án, chơi trên trình duyệt.">
+<meta property="og:image" content="https://tuannor.github.io/assets/play/cover-in-side-darknest.jpg">
+<link rel="icon" href="../assets/play/icon-in-side-darknest.png">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0a0a10;color:#efe6d2;font:16px/1.5 Georgia,"Times New Roman",serif;overflow:hidden}
+#stage{position:fixed;inset:0;display:grid;place-items:center}canvas{display:block;outline:none;image-rendering:pixelated}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:#0a0a10}
+#load img{width:112px;height:112px;border-radius:14px;image-rendering:pixelated}h1{font-size:32px;margin:0;font-weight:500}p{margin:0;max-width:34em;color:#b9ad97}
+.bar{width:min(340px,80vw);height:6px;background:#2a2630;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#e8b65a}
+a{color:#e8b65a}#err{color:#f0a58c}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="unity-canvas" width="1280" height="720" tabindex="-1"></canvas></div>
+<div id="load"><img src="../assets/play/icon-in-side-darknest.png" alt=""><h1>In Side Darknest</h1>
+<p>WASD đi · E hoặc chuột để soi · Space đọc tiếp · Tab mở sổ · F2 đổi ngôn ngữ</p>
+<div class="bar" role="progressbar" aria-label="Đang tải"><i id="fill"></i></div>
+<p id="msg">Đang tải, khoảng 28 MB</p><p id="err"></p>
+<p><a href="docs/GDD_InSideDarknest.pdf">Tài liệu thiết kế (PDF)</a> · <a href="../">Về portfolio</a></p></div>
+<script src="Build/web.loader.js"></script>
+<script>
+const c=document.getElementById('unity-canvas'),L=document.getElementById('load'),E=document.getElementById('err');
+function fit(){const w=innerWidth,h=innerHeight,k=Math.min(w/16,h/9);c.style.width=Math.floor(k*16)+'px';c.style.height=Math.floor(k*9)+'px'}
+addEventListener('resize',fit);fit();
+if(matchMedia('(pointer:coarse)').matches&&!matchMedia('(pointer:fine)').matches)document.getElementById('msg').textContent='Game cần bàn phím, hãy mở trên máy tính.';
+createUnityInstance(c,{dataUrl:'Build/web.data.unityweb',frameworkUrl:'Build/web.framework.js.unityweb',codeUrl:'Build/web.wasm.unityweb',streamingAssetsUrl:'StreamingAssets',companyName:'TuanNor',productName:'In Side Darknest',productVersion:'1.0'},
+ p=>{document.getElementById('fill').style.width=Math.round(p*100)+'%'})
+ .then(u=>{window.game=u;L.style.display='none';c.focus()}).catch(e=>{E.textContent='Không tải được game: '+e});
+</script>
+</body>
+</html>
