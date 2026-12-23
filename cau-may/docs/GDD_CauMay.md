@@ -319,6 +319,7 @@ Con nào cũng lấy từ một con vật có thật hoặc một chuyện kể 
 - **Con diều biết hát.** Tiếng sáo diều cao dần theo độ căng của dây, nên nhắm mắt vẫn biết mình đang kéo mạnh hay nhẹ.
 - **Thang âm ngũ cung.** Mọi nốt người chơi tạo ra, từ hứng sương tới nối sao, đều nằm trong thang ngũ cung, nên chơi lệch vẫn nghe thuận tai.
 - **Khoảng lặng.** Khi người chơi buông dây ở đoạn kết, nhạc và tiếng sáo diều tắt hẳn trong chừng ba giây. Đó là âm thanh lớn nhất của game.
+- **Nguồn âm thanh.** Piano là bộ Salamander Grand Piano của Alexander Holm (CC BY 3.0). Các nhạc cụ khác lấy từ VCSL và VSCO 2 CE của Versilian Studios, BBC Symphony Orchestra và LABS của Spitfire Audio. Tiếng gió, mưa, sấm lấy từ BigSoundBank và Kenney.
 
 ## 10. Hướng dẫn người chơi
 
