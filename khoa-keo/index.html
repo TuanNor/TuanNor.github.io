@@ -45,6 +45,7 @@ button:hover,select:hover{background:#fff}button{transition:transform .12s,backg
 #pads{display:none;justify-content:space-between;align-items:center;margin-top:12px;touch-action:none;user-select:none}
 @media(pointer:coarse){#pads{display:flex}}
 .dir{display:grid;grid-template:repeat(3,48px)/repeat(3,48px);gap:3px}.u{grid-area:1/2}.l{grid-area:2/1}.r{grid-area:2/3}.d{grid-area:3/2}.dir button{padding:0}.act{display:flex;flex-wrap:wrap;gap:8px;justify-content:end;max-width:200px}.act button{min-width:64px;min-height:56px;background:var(--hot);color:#fff}
+@media(max-width:1190px){#top span{display:none}#top h2{margin-right:auto}#lv{max-width:200px}}
 @media(max-width:600px){#top button,#top select{padding:8px 11px;font-size:14px}#dlg{position:fixed}#dlg>div{padding:16px 18px}}
 @media(max-height:480px) and (orientation:landscape){#play{padding:4px 8px}#top{margin-bottom:4px;gap:6px}#top h2{font-size:19px}#top span,#tip{display:none}#top button,#top select{min-height:36px;padding:4px 10px;font-size:13px}#lv{max-width:150px}#stage{max-width:calc((100vh - 52px)*1.6);min-width:0}}
 .ve{font-weight:600;font-size:15px;color:var(--ink);background:var(--pap);border-radius:10px;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;text-decoration:none}.ve:hover{background:#fff}
