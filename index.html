@@ -90,6 +90,12 @@ img{max-width:100%;display:block}
 .w-pixel .shot img{image-rendering:pixelated;border:4px solid #E4E1F0;box-shadow:8px 8px 0 #FF5A8C}
 .w-pixel .btn{border-radius:0}
 .w-pixel .case{border-image:linear-gradient(#5ED3F3 50%,#FF5A8C 50%) 1}
+/* Dưới Đèn: rạp bóng tối, quầng đèn hổ phách */
+.w-lamp{--accent:#F2B566;--on-accent:#1A0F08;background:radial-gradient(ellipse 70% 60% at 70% 40%,#3A2414 0%,#140C07 60%,#0C0704 100%);color:#F1E6D2}
+.w-lamp h2{letter-spacing:.01em}
+.w-lamp h2 .en{display:block;font-size:.42em;font-weight:500;letter-spacing:.18em;text-transform:uppercase;opacity:.7;margin-top:8px}
+.w-lamp .shot img{border:1px solid #6B4A2A;box-shadow:0 0 60px -10px rgba(242,181,102,.45)}
+.w-lamp .case{border-left-color:#A8201E}
 
 /* in development */
 .section{padding:88px 0;border-bottom:1px solid var(--rule)}
@@ -195,6 +201,32 @@ footer{padding:28px 0 40px;font-size:14px;color:var(--shell-mute)}
 </div>
 
 <main id="du-an">
+
+  <section class="world w-lamp" id="duoi-den" aria-labelledby="dd">
+    <div class="wrap grid">
+      <div>
+        <h2 id="dd">Dưới Đèn<span class="en">Darkest Under the Lamp</span></h2>
+        <p class="kind" data-en="First-person puzzle, Unity 6, Windows demo: 100 levels, 5 acts, 3 endings">Giải đố góc nhìn thứ nhất, Unity 6, demo Windows: 100 màn, 5 hồi, 3 kết</p>
+        <p class="pitch" data-en="You hold a lamp in an abandoned shadow-puppet theatre. The darkness behind everything under your lamp is solid: shape it into a bridge, pin it, walk on it.">Bạn cầm một cây đèn trong rạp rối bóng bỏ hoang. Bóng tối phía sau mọi vật dưới đèn là khối rắn: nắn nó thành cầu, ghim lại rồi bước lên.</p>
+        <p class="metric" data-en="96 / 100 levels">96 / 100 màn</p>
+        <p class="metric-note" data-en="have a Golden Ticket target: the fewest pins an automated solver could find. Levels the solver could not prove get no target, so no target is ever impossible.">có mục tiêu vé vàng: số lần ghim ít nhất mà máy giải tự động tìm được. Màn nào máy giải chưa chứng minh được thì không đặt mục tiêu, nên không có mục tiêu nào bất khả thi.</p>
+        <dl class="case">
+          <dt data-en="Problem">Vấn đề</dt><dd data-en="Once a skilled player solved a level, there was nothing left in it. The depth of the one-pin-at-a-time rule went unrewarded.">Người chơi giỏi giải xong một màn là hết việc với màn đó. Chiều sâu của luật "mỗi lúc chỉ ghim một khối" không được thưởng.</dd>
+          <dt data-en="Decision">Quyết định</dt><dd data-en="No new rule: measure what the player already understands, the number of pins. The target only appears after the first clear, so the first play stays free of hints.">Không thêm luật mới, đo bằng thứ người chơi đã hiểu: số lần ghim. Mục tiêu chỉ hiện sau lần qua màn đầu tiên, nên lần chơi đầu vẫn không có gợi ý.</dd>
+          <dt data-en="Result">Kết quả</dt><dd data-en="Every level now has a second, harder solution to hunt for, without changing a single level.">Mỗi màn có thêm một lời giải thứ hai khó hơn để săn, mà không phải sửa màn nào.</dd>
+        </dl>
+        <p class="role" data-en="My role: concept, game design, story, design of all 100 levels, solver-based difficulty tuning, art and audio direction. Programming, 3D and voice made with AI tools.">Vai trò: ý tưởng, game design, cốt truyện, thiết kế 100 màn, cân độ khó bằng máy giải, art và audio direction. Lập trình, 3D và giọng đọc làm cùng công cụ AI.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/TuanNor/darkest-under-the-lamp/raw/main/download/DarkestUnderTheLamp_v1.1_Windows.zip" data-en="Download for Windows (54 MB)">Tải bản Windows (54 MB)</a>
+          <a class="btn" href="https://github.com/TuanNor/darkest-under-the-lamp" data-en="View repo">Xem repo</a>
+        </div>
+      </div>
+      <figure class="shot">
+        <img src="assets/duoiden.gif" width="720" height="405" loading="lazy" alt="Dưới Đèn: ghim bóng chiếc ghế thành khối đen đặc rồi bước lên nó" data-en-alt="Darkest Under the Lamp: pinning a stool&#x27;s shadow into a solid black block, then walking onto it">
+        <figcaption data-en="The shadow is the level. Move the lamp, and the bridge grows or vanishes.">Bóng là màn chơi. Dịch đèn một bước, cây cầu dài ra hoặc biến mất.</figcaption>
+      </figure>
+    </div>
+  </section>
 
   <section class="world w-rune" aria-labelledby="rb">
     <div class="wrap grid">
