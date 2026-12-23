@@ -1,39 +1,70 @@
 # Kẻ Mang Án: Tháp Vương Miện
 
-*Tài liệu thiết kế game · Tuấn (TuanNor) · 12/2026*
+**Tài liệu thiết kế game** · Tháng 12/2026
 
-![Kẻ Mang Án đỡ trượng của hoàng đế Aurelian trong Sảnh Ngai Vàng](img/bia.jpg)
+Tác giả: Tuấn (TuanNor), Game Designer
 
-**Chơi trên trình duyệt:** [tuannor.github.io/ke-mang-an](https://tuannor.github.io/ke-mang-an/)
+Bản chơi thử: [tuannor.github.io/ke-mang-an](https://tuannor.github.io/ke-mang-an/)
 
-Tài liệu trình bày thiết kế của toàn game và đi sâu vào khu đầu tiên, Tháp Vương Miện, cũng là khu có trong bản chơi trên web. Các bước ngoặt lớn của cốt truyện được giữ kín để người đọc vẫn có thể chơi trọn vẹn.
+![Kẻ Mang Án đỡ trượng của hoàng đế Aurelian trong Sảnh Ngai Vàng.](img/bia.jpg)
 
-## 1. Game trong một trang
+## 1. Tóm tắt
+
+- **Là gì:** game hành động nhập vai 2D nhìn ngang. Một người bị cả thế giới xóa tên đi qua lãnh địa của bảy Đại Tội để tìm lại tên mình; sau mỗi trận trùm, hắn phải chọn Tha hay Giết.
+- **Người chơi làm gì:** đọc bốn loại tín hiệu báo đòn để đỡ, né, rời vùng hoặc thoát; mang một cặp vũ khí và đổi qua lại giữa trận; khám phá từng khu liền mạch để quyết định săn cận thần hay vào thẳng phòng trùm.
+- **Bài toán chính:** vũ khí thứ nhất gây hệ lên kẻ địch, vũ khí thứ hai kích nổ hệ đó. Câu hỏi khi lập nhân vật là "hai món nào đi với nhau", không phải "món nào mạnh nhất".
+- **Bản chơi thử:** khu 1 Tháp Vương Miện trọn vẹn cùng Đài Sám Hối, 14 vũ khí, 7 mini boss, trùm Aurelian và một trận bí mật; chạy trên trình duyệt. Các bước ngoặt lớn của cốt truyện được giữ kín.
+- **Nền tảng hướng tới:** PC, bàn phím và chuột, tay cầm; chơi một người.
+
+## 2. Giới thiệu
 
 | Mục | Nội dung |
 |---|---|
-| **Ý tưởng** | Một người bị cả thế giới xóa tên đi qua lãnh địa của bảy Đại Tội để tìm lại tên mình. Sau mỗi trận trùm, hắn phải chọn Tha hay Giết |
-| **Thể loại** | Hành động nhập vai 2D nhìn ngang, mỗi khu là một bản đồ liền mạch |
-| **Người chơi mục tiêu** | Người thích trận trùm khó nhưng công bằng, thích thử nhiều cách ghép vũ khí |
-| **Điều khiển** | Bàn phím và chuột, tay cầm, cảm ứng |
-| **Quy mô thiết kế** | 7 khu và một khu cuối, 14 vũ khí chia 7 hệ, 49 mini boss, 8 cái kết |
-| **Vai trò** | Ý tưởng, game design, tài liệu thiết kế: Tuấn. Lập trình, hình ảnh và âm thanh làm cùng công cụ AI |
+| Thể loại | Hành động nhập vai 2D nhìn ngang, mỗi khu là một bản đồ liền mạch |
+| Góc nhìn | 2D nhìn ngang |
+| Nền tảng | PC (bản chơi thử chạy trên trình duyệt; bàn phím và chuột, tay cầm, cảm ứng) |
+| Người chơi mục tiêu | Người thích trận trùm khó nhưng công bằng, thích thử nhiều cách ghép vũ khí |
+| Quy mô thiết kế | 7 khu và một khu cuối, 14 vũ khí chia 7 hệ, 49 mini boss, 8 cái kết |
+| Game tham chiếu | *Hollow Knight* (khu liền mạch), *Blasphemous* (thế giới tôn giáo u tối, tội lỗi), *Phantom Blade Zero* và *Dead Cells* (đổi vũ khí giữa trận) |
 
-**Cảm giác muốn người chơi có.** Bạn là kẻ đột nhập vào cung điện của một vị vua sa ngã. Bạn thắng vì đọc được đối thủ, không phải vì chỉ số cao hơn. Đến khi thắng, bạn lại không chắc mình có quyền phán xét kẻ đang quỳ trước mặt.
+**Nguồn cảm hứng.** Đổi vũ khí là trung tâm của trận đánh, và lựa chọn sau trận trùm là trung tâm của câu chuyện. Hai thứ đó cùng trả lời một câu hỏi: người chơi muốn trở thành loại người nào khi đã có trong tay sức mạnh để phán xét.
 
-**Điểm khác biệt.** Đổi vũ khí là trung tâm của trận đánh. Vũ khí thứ nhất gây hệ lên kẻ địch, vũ khí thứ hai kích nổ hệ đó. Vì vậy câu hỏi khi lập nhân vật là "hai món nào đi với nhau", không phải "món nào mạnh nhất".
+### Cảm giác của người chơi (Player Fantasy)
 
-## 2. Ba trụ cột
+Bạn là **kẻ đột nhập vào cung điện của một vị vua sa ngã**. Bạn thắng vì đọc được đối thủ, không phải vì chỉ số cao hơn. Đến khi thắng, bạn lại không chắc mình có quyền phán xét kẻ đang quỳ trước mặt.
 
-Mọi tính năng phải phục vụ ít nhất một trụ cột và qua được phép thử của trụ cột đó.
+## 3. Trụ cột thiết kế
 
-| Trụ cột | Ý nghĩa | Phép thử |
+| Trụ cột | Ý nghĩa | Phép thử khi thêm một tính năng |
 |---|---|---|
 | **Làm chủ trận đánh** | Thắng nhờ hiểu đối thủ và ra đòn đúng lúc | Trùm nào cũng thắng được bằng đọc đòn, đỡ và né. Chỉ số chỉ làm trận dễ thở hơn |
 | **Tự tạo lối đánh** | Mỗi người có một cách ghép vũ khí riêng | Vũ khí nào cũng có ít nhất 4 bạn ghép tạo được phản ứng. Không ô kỹ năng nào chỉ cộng sát thương |
 | **Chọn và gánh hậu quả** | Phần thưởng lớn luôn có giá | Cái giá phải nhìn thấy được trước khi chọn |
 
-| Tính năng | Trụ cột | Vì sao có mặt |
+**Game không có:** tỉ lệ chí mạng; ô kỹ năng chỉ cộng sát thương; kẻ địch kháng riêng một hệ; lựa chọn đạo đức hoàn toàn sạch.
+
+## 4. Vòng chơi chính
+
+```
+ Giao tranh: đọc đòn ──► Vùng: mini boss, Di Vật ──► Khu: săn cận thần hay vào thẳng trùm ──► Tha hoặc Giết
+        ▲                                                                                          │
+        └─────────────── khu tiếp theo, thêm một mảnh sự thật về cái tên đã mất ◄─────────────────┘
+```
+
+![Vòng chơi của một nhịp giao tranh](img/vong-choi.png)
+
+| Nhịp | Thời lượng | Người chơi làm gì | Người chơi cảm thấy gì |
+|---|---|---|---|
+| Giao tranh | 10 đến 30 giây | Đọc đòn, trả lời, phản công, tiêu Nộ | Tập trung, sướng khi đỡ trúng |
+| Vùng | 10 đến 20 phút | Tìm đường, hạ mini boss, nhặt Di Vật, đánh thức Chuông Nhỏ | Tò mò |
+| Khu | Vài giờ | Quyết định săn hết cận thần hay vào thẳng phòng trùm, rồi chọn Tha hoặc Giết | Cân nhắc, day dứt |
+| Toàn game | Bảy khu theo thứ tự cố định | Gom mảnh sự thật về cái tên đã mất, đi tới một trong 8 cái kết | Muốn biết mình là ai |
+
+Thứ tự khu cố định vì cốt truyện gieo manh mối theo trình tự. Tự do nằm bên trong từng khu: người chơi chọn đi đường nào, bỏ qua ai và quay lại lúc nào.
+
+## 5. Tính năng và trụ cột
+
+| Tính năng | Trụ cột phục vụ | Vì sao |
 |---|---|---|
 | Bốn tín hiệu báo đòn | Làm chủ trận đánh | Biến mỗi đòn của địch thành một câu hỏi có lời giải |
 | Thanh Thế | Làm chủ trận đánh | Thưởng cho người dám đứng lại đỡ đòn |
@@ -43,22 +74,9 @@ Mọi tính năng phải phục vụ ít nhất một trụ cột và qua đư�
 | Tha hoặc Giết | Chọn và gánh hậu quả | Người chơi trả lời câu hỏi của câu chuyện bằng tay mình |
 | Cận thần bị bỏ qua sẽ quay lại | Chọn và gánh hậu quả | Đi tắt được, nhưng phòng trùm sẽ đông hơn |
 
-## 3. Vòng chơi
+## 6. Hệ thống
 
-![Vòng chơi của một nhịp giao tranh](img/vong-choi.png)
-
-| Nhịp | Thời lượng | Người chơi làm gì |
-|---|---|---|
-| Giao tranh | 10 đến 30 giây | Đọc đòn, trả lời, phản công, tiêu Nộ |
-| Vùng | 10 đến 20 phút | Tìm đường, hạ mini boss, nhặt Di Vật, đánh thức Chuông Nhỏ |
-| Khu | Vài giờ | Quyết định săn hết cận thần hay vào thẳng phòng trùm, rồi chọn Tha hoặc Giết |
-| Toàn game | Bảy khu theo thứ tự cố định | Gom mảnh sự thật về cái tên đã mất, đi tới một trong 8 cái kết |
-
-Thứ tự khu cố định vì cốt truyện gieo manh mối theo trình tự. Tự do nằm bên trong từng khu: người chơi chọn đi đường nào, bỏ qua ai và quay lại lúc nào.
-
-## 4. Chiến đấu
-
-### 4.1 Đọc đòn
+### 6.1 Đọc đòn
 
 Mọi đòn của địch thuộc một trong bốn loại. Mỗi loại có **màu, hình và âm thanh riêng**, nên người chơi vẫn phân biệt được khi không nhìn rõ màu hoặc khi tắt tiếng.
 
@@ -73,7 +91,7 @@ Mọi đòn của địch thuộc một trong bốn loại. Mỗi loại có **m
 
 Vòng tròn quanh tín hiệu đầy dần theo thời gian báo trước, cho biết khi nào đòn ra. Bốn màu này được dành riêng: cảnh nền và trang phục chỉ dùng phiên bản trầm hơn, để tín hiệu luôn nổi nhất trên màn hình.
 
-### 4.2 Cảm giác điều khiển
+### 6.2 Cảm giác điều khiển
 
 Game khó vì đối thủ, không khó vì nút bấm. Các con số dưới đây đều nghiêng về phía tha thứ cho người chơi.
 
@@ -86,7 +104,7 @@ Game khó vì đối thủ, không khó vì nút bấm. Các con số dưới đ
 | Đỡ | Cửa sổ 0,25 giây, hồi 0,6 giây | Đủ rộng để học, đủ hẹp để không bấm liên tục |
 | Từ bấm tới trúng | Khoảng 0,12 giây với kiếm | Đòn của người chơi luôn nhanh hơn đòn báo trước của địch |
 
-### 4.3 Thanh Thế
+### 6.3 Thanh Thế
 
 Mini boss và trùm có thêm thanh Thế bên dưới thanh máu. Đòn đánh làm mòn Thế, và một lần đỡ thành công mòn 60 điểm. Khi cạn Thế, địch choáng và nhận thêm sát thương trong vài giây.
 
@@ -99,7 +117,7 @@ Mini boss và trùm có thêm thanh Thế bên dưới thanh máu. Đòn đánh 
 
 Thanh Thế làm cho phòng thủ giỏi cũng là một cách tấn công. Người né nhiều vẫn thắng, người dám đỡ thì thắng nhanh hơn.
 
-### 4.4 Nộ: một nguồn, hai cách tiêu
+### 6.4 Nộ: một nguồn, hai cách tiêu
 
 Nộ tăng khi đánh trúng, đỡ và né sát đòn. Nó dùng được cho hai việc:
 
@@ -108,9 +126,7 @@ Nộ tăng khi đánh trúng, đỡ và né sát đòn. Nó dùng được cho h
 
 Người chơi luôn phải cân nhắc giữa an toàn lúc này và lợi thế lớn hơn về sau. Bình Thánh Thủy có 2 lượt, đầy lại khi nghỉ, là đường lui cho người chưa kịp tích Nộ.
 
-## 5. Vũ khí và hệ
-
-### 5.1 Mang hai món, đổi ngay trong trận
+### 6.5 Mang hai món, đổi ngay trong trận
 
 Người chơi mang một cặp vũ khí và đổi qua lại bất cứ lúc nào. Mỗi món có hai chiêu, một Ult và một cơ chế riêng mở ở cấp 5. Đổi vũ khí sau khi đã đánh trúng ít nhất 3 đòn sẽ được thưởng Nộ, Năng lượng và một hiệu ứng ngắn. Nhờ điều kiện này, đổi liên tục mà không đánh thì không được gì.
 
@@ -131,7 +147,7 @@ Người chơi mang một cặp vũ khí và đổi qua lại bất cứ lúc n�
 | Băng | Song Đoản Kiếm Gương Vỡ | Chiêu của vũ khí kia tạo mảnh gương để dùng tiếp |
 | Băng | Kim Găm Ru Ngủ | Ru ngủ rồi đâm lưng, hoặc nhường vũ khí khác đánh thức |
 
-### 5.2 Vũ khí đầu gây hệ, vũ khí sau kích nổ
+### 6.6 Vũ khí đầu gây hệ, vũ khí sau kích nổ
 
 ![Kích Lửa Thanh Tẩy lên Cận Vệ Bất Khả Sai](img/phan-ung.jpg)
 
@@ -158,13 +174,13 @@ Người chơi mang một cặp vũ khí và đổi qua lại bất cứ lúc n�
 
 Thứ tự có ý nghĩa: Băng trước Hỏa sau gây sát thương lớn, còn Hỏa trước Băng sau gây choáng. Hai vũ khí cùng hệ không có phản ứng, bù lại tích hệ nhanh hơn 30%.
 
-### 5.3 Giữ cân bằng
+### 6.7 Giữ cân bằng
 
 - Một phản ứng gây tối đa 2% máu trùm hoặc 5% máu mini boss, và chỉ lặp lại lên cùng mục tiêu sau 8 giây.
 - Toàn bộ phần hệ chiếm trung bình khoảng 10% tổng sát thương, cao nhất dưới 17%. Vũ khí và người cầm nó vẫn là phần chính.
 - Không kẻ địch nào kháng riêng một hệ, để không cặp vũ khí nào bị loại ngay từ ngoài trận.
 
-## 6. Tiến trình nhân vật
+### 6.8 Tiến trình nhân vật
 
 | Hệ thống | Cho người chơi | Nguyên tắc |
 |---|---|---|
@@ -176,15 +192,13 @@ Thứ tự có ý nghĩa: Băng trước Hỏa sau gây sát thương lớn, cò
 
 Mỗi chỉ số gắn với một khu và được khu đó thử thách. Ví dụ, khu của Kiêu ngạo thử khả năng chịu đòn, còn khu của Đố kỵ phản lại những trạng thái người chơi gây ra.
 
-## 7. Cái chết và lựa chọn
-
-### 7.1 Ngã xuống
+### 6.9 Ngã xuống
 
 Khi ngã, người chơi tỉnh lại ở Chuông Nhỏ gần nhất. Tại chỗ ngã còn lại một **Bóng Án** giữ toàn bộ vàng đang mang. Mỗi lần ngã cũng thêm một bậc Án Khu, giảm 4% máu tối đa và cộng dồn tới 5 bậc. Hạ Bóng Án thì lấy lại vàng và bớt một bậc.
 
 Hình phạt đủ nặng để người chơi thận trọng, nhưng luôn có đường gỡ. Vàng gửi ở Chuông Nhỏ không bao giờ mất. Bóng Án của người ngã trong phòng trùm đứng ở cửa, nên không ai phải đánh nó giữa trận.
 
-### 7.2 Tha hoặc Giết
+### 6.10 Tha hoặc Giết
 
 | | Tha | Giết |
 |---|---|---|
@@ -195,7 +209,9 @@ Ngoài bảy trùm, mỗi khu còn có một mini boss tự phong ấn chính m�
 
 Không có lựa chọn nào sạch hoàn toàn. Người muốn thiêu hết tội và người muốn chiếm lấy tội đều khuyên bạn Giết, vì hai lý do trái ngược nhau.
 
-## 8. Thế giới
+## 7. Tiến trình và độ khó
+
+### Thế giới và tám khu
 
 Ba cõi của thiên thần, ác quỷ và con người đã sụp vào làm một. Một thứ dịch đang xóa tên mọi sinh linh: ai mất tên sẽ mất mặt, rồi mất luôn chính mình. Ở Đài Sám Hối, tiếng chuông đọc tên người chết mỗi giờ để giữ dịch không lên được đồi. Chuông đọc được tên tất cả mọi người, trừ một người vừa tỉnh dậy dưới chân nó.
 
@@ -216,11 +232,11 @@ Bảy Đại Tội từng là bảy người gác giữ bảy đức tính. Mỗ
 
 Màu sắc đi từ sáng lạnh ở khu 1, xuống tối nóng ở khu 5, rồi rút dần tới gần như không còn màu ở khu cuối.
 
-## 9. Khu 1: Tháp Vương Miện
+### Khu 1: Tháp Vương Miện
 
 Đêm ba cõi nhập làm một, hoàng đế Aurelian ra lệnh khóa cổng và chỉ giữ lại những người "xứng đáng". Bảy năm sau, cả triều đình vẫn đứng im trong tư thế hoàn hảo. Bên ngoài cổng, tiếng gõ cửa chưa bao giờ dừng.
 
-### 9.1 Bản đồ
+#### Bản đồ
 
 ![Sơ đồ Khu 1](img/ban-do-khu-1.png)
 
@@ -237,7 +253,7 @@ Màu sắc đi từ sáng lạnh ở khu 1, xuống tối nóng ở khu 5, rồi
 
 **Ví dụ về một phòng ẩn.** Trong hành lang có bức chân dung hoàng đế, khung vàng thiếu một góc. Hai triều thần hóa đá gần đó đều quay mặt về phía bức tranh. Góc khung nằm trong kho đồ tịch thu, với dòng mô tả: "bị tịch thu vì họa sư nộp tranh chưa trọn". Lắp góc khung vào, bức tranh xoay ra thành cửa dẫn tới xưởng của chính họa sư ấy. Câu đố, manh mối và nhân vật cùng kể một chuyện: người không chịu nổi sự dở dang đã tự nhốt mình sau một bức tranh dở dang.
 
-### 9.2 Người bị bỏ qua sẽ quay lại
+#### Người bị bỏ qua sẽ quay lại
 
 Ba cận thần giữ ba mảnh của Vương Miện Gãy, thần khí khắc chế Aurelian. Trước cửa phòng trùm có ba ngọn nến, mỗi ngọn còn cháy là một mảnh chưa về tay người chơi.
 
@@ -247,11 +263,11 @@ Ba cận thần giữ ba mảnh của Vương Miện Gãy, thần khí khắc ch
 
 Nhờ vậy độ khó của trận trùm do chính người chơi quyết định qua cách khám phá, và ba ngọn nến báo trước điều đó trước khi bước vào.
 
-### 9.3 Bẫy là một phần của cung điện
+#### Bẫy là một phần của cung điện
 
 Khu 1 có gai sàn, tường bắn tên, lưỡi con lắc, sàn sập, dây chuông báo động và tượng có tia nhìn. Bẫy nào cũng báo trước ít nhất nửa giây hoặc nhìn thấy sẵn. Bẫy tác động lên cả quái, nên người chơi có thể đẩy địch vào chính cái bẫy dành cho mình.
 
-## 10. Trận trùm: Aurelian, Hoàng Đế Ngai Vàng
+### Trận trùm: Aurelian, Hoàng Đế Ngai Vàng
 
 ![Aurelian ngồi lên ngai ở giai đoạn hai, vương miện và bức tường sau lưng đã nứt](img/phase2.jpg)
 
@@ -271,22 +287,7 @@ Khu 1 có gai sàn, tường bắn tên, lưỡi con lắc, sàn sập, dây chu
 
 **Sau trận,** hắn quỳ xuống. Nếu được tha, hắn gỡ vương miện, tự tay mở cánh cổng đã khóa bảy năm, và người chơi thấy cổng mở thật trên bản đồ. Nếu bị giết, người chơi nhặt vương miện lên và thấy mình phản chiếu trong đó. Ngoài cổng, tiếng gõ vẫn chưa dừng.
 
-## 11. Hình ảnh và âm thanh
-
-![Đài Sám Hối dưới chân Chuông Gọi Tên](img/dai.jpg)
-
-**Hình ảnh.** Thế giới phải đẹp đến mức đáng tiếc, vì mọi thứ xấu xí ở đây từng là một đức tính.
-
-- **Thứ tự ưu tiên:** đọc được đòn, rồi dẫn đường, rồi cảm xúc, rồi mới tới kể chuyện.
-- **Mọi cửa kính vẽ cùng một ông vua.** Người chơi hiểu cả tháp chỉ thờ một người mà không cần câu thoại nào.
-- **Kẻ địch là người hóa đá.** Bị thương thì họ nứt ra ánh vàng, ngã xuống thì vỡ thành cẩm thạch, vàng lá và kính màu, đúng những chất liệu dựng nên cung điện.
-- **Mỗi hệ có một hình riêng:** lửa bay lên, băng rơi, máu nhỏ giọt, chất độc sủi bọt. Nhìn hình cũng nhận ra hệ, không cần dựa vào màu.
-
-![Sảnh Tiệc Đông Cứng, nơi bữa tiệc dừng lại từ bảy năm trước](img/tiec.jpg)
-
-**Âm thanh.** Mỗi tiếng động dựng theo chất liệu của vật: đá khô và ngắn, thép sáng và ngân, kính vỡ thành nhiều hạt nhỏ. Đỡ đòn thành công có tiếng ngân trong nhất game, vì đó là khoảnh khắc đáng thưởng nhất. Bốn tín hiệu báo đòn là bốn âm khác hẳn nhau. Độ vang thay đổi theo phòng: ngoài sân thoáng, trong sảnh sâu.
-
-## 12. Kiểm chứng cân bằng
+### Kiểm chứng cân bằng
 
 Độ khó được kiểm bằng người chơi giả lập chạy trên đúng luật của game. Mỗi người chơi giả lập có một xác suất trả lời đúng khi địch ra đòn. Bảng dưới là kết quả với cùng chỉ số và cùng cặp Kiếm và Giáo, mỗi dòng 40 trận.
 
@@ -303,21 +304,56 @@ Khu 1 có gai sàn, tường bắn tên, lưỡi con lắc, sàn sập, dây chu
 
 Người chơi giả lập đo được độ khó tương đối, không đo được cảm giác hồi hộp hay sự nản lòng của người thật.
 
-## 13. Bản chơi trên web
+## 8. Mỹ thuật và âm thanh
 
-| Hạng mục | Thiết kế toàn game | Bản web |
+### 8.1 Quy tắc hình ảnh
+
+![Đài Sám Hối dưới chân Chuông Gọi Tên](img/dai.jpg)
+
+Thế giới phải đẹp đến mức đáng tiếc, vì mọi thứ xấu xí ở đây từng là một đức tính.
+
+- **Thứ tự ưu tiên:** đọc được đòn, rồi dẫn đường, rồi cảm xúc, rồi mới tới kể chuyện.
+- **Mọi cửa kính vẽ cùng một ông vua.** Người chơi hiểu cả tháp chỉ thờ một người mà không cần câu thoại nào.
+- **Kẻ địch là người hóa đá.** Bị thương thì họ nứt ra ánh vàng, ngã xuống thì vỡ thành cẩm thạch, vàng lá và kính màu, đúng những chất liệu dựng nên cung điện.
+- **Mỗi hệ có một hình riêng:** lửa bay lên, băng rơi, máu nhỏ giọt, chất độc sủi bọt. Nhìn hình cũng nhận ra hệ, không cần dựa vào màu.
+
+![Sảnh Tiệc Đông Cứng, nơi bữa tiệc dừng lại từ bảy năm trước](img/tiec.jpg)
+
+### 8.2 Âm thanh
+
+Mỗi tiếng động dựng theo chất liệu của vật: đá khô và ngắn, thép sáng và ngân, kính vỡ thành nhiều hạt nhỏ. Đỡ đòn thành công có tiếng ngân trong nhất game, vì đó là khoảnh khắc đáng thưởng nhất. Bốn tín hiệu báo đòn là bốn âm khác hẳn nhau. Độ vang thay đổi theo phòng: ngoài sân thoáng, trong sảnh sâu.
+
+## 9. Hướng dẫn người chơi
+
+| Lúc nào | Game làm gì |
+|---|---|
+| Mọi đòn của địch | Một trong bốn tín hiệu, mỗi loại có màu, hình và âm thanh riêng; vòng tròn quanh tín hiệu đầy dần tới lúc đòn ra |
+| Mini boss chặn đường đầu tiên | Cận Vệ Bất Khả Sai dạy đỡ đòn, Quan Thu Thuế dạy né đòn |
+| Khi vũ khí còn lại sẵn sàng kích nổ | Biểu tượng hệ trên kẻ địch nhấp nháy |
+| Trước cửa phòng trùm | Ba ngọn nến báo còn bao nhiêu mảnh Vương Miện Gãy chưa lấy, tức trận trùm sẽ khó tới đâu |
+| Đường chính | Ngắn, rõ, không cần vũ khí đặc biệt; người chơi mới luôn tới được phòng trùm |
+
+## 10. Điều khiển và giao diện
+
+Game khó vì đối thủ, không khó vì nút bấm. Người chơi điều khiển bằng bàn phím và chuột, tay cầm, hoặc cảm ứng trên bản web; các thông số cảm giác tay ở mục 6.2.
+
+Trên màn hình: thanh máu, thanh Nộ, hai ô vũ khí đang mang, số lượt Bình Thánh Thủy; trên kẻ địch mạnh có thêm thanh Thế và biểu tượng hệ đang tích.
+
+## 11. Phạm vi
+
+| | Bản chơi thử | Thiết kế toàn game |
 |---|---|---|
-| Bản đồ | 7 khu và khu cuối | Khu 1 trọn vẹn cùng Đài Sám Hối, 12 phòng |
-| Vũ khí | 14 | 14. Có thể mượn tất cả ngay từ đầu |
-| Hệ và phản ứng | 7 hệ, 10 phản ứng | Đầy đủ |
-| Mini boss và trùm | 49 mini boss, 8 trùm | 7 mini boss, Aurelian, và một trận bí mật |
-| Cây kỹ năng | 53 ô | 9 ô tiêu biểu |
-| Cái kết | 8 | Hai kết của khu 1: Tha hoặc Giết |
-| Âm thanh | Tiếng động và nhạc riêng từng khu, từng trùm | Tiếng động |
+| Bản đồ | Khu 1 trọn vẹn cùng Đài Sám Hối, 12 phòng | 7 khu và khu cuối |
+| Vũ khí | 14. Có thể mượn tất cả ngay từ đầu | 14 |
+| Hệ và phản ứng | Đầy đủ | 7 hệ, 10 phản ứng |
+| Mini boss và trùm | 7 mini boss, Aurelian, và một trận bí mật | 49 mini boss, 8 trùm |
+| Cây kỹ năng | 9 ô tiêu biểu | 53 ô |
+| Cái kết | Hai kết của khu 1: Tha hoặc Giết | 8 |
+| Âm thanh | Tiếng động | Tiếng động và nhạc riêng từng khu, từng trùm |
 
-## Bảng thuật ngữ
+## 12. Thuật ngữ
 
-| Từ | Nghĩa |
+| Thuật ngữ | Nghĩa |
 |---|---|
 | **Thế** | Sức đứng vững của mini boss và trùm. Cạn thì choáng |
 | **Nộ** | Năng lượng tích khi giao tranh, dùng để hồi máu hoặc tung Ult |
