@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kịch Truyền Thanh – bản chơi thử</title>
+<style>
+  :root { --giay:#f4ecd8; --muc:#2b2118; --vang:#f2c14e; --do:#b8432f; --go:#6b4a2b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI", Arial, sans-serif; background:#1d1712; color:var(--giay); }
+  #game { max-width:1000px; margin:0 auto; padding:12px; }
+  #tren { display:grid; grid-template-columns:1fr 210px; gap:10px; }
+  #tuongTuong { position:relative; height:340px; border-radius:22px 26px 20px 24px; overflow:hidden; color:var(--muc);
+    background:var(--giay); box-shadow:inset 0 0 60px rgba(90,60,20,.35), 0 8px 24px #0008; border:2px solid #c9b48a; }
+  #tuongTuong::before { content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
+    background:repeating-linear-gradient(0deg, transparent 0 27px, rgba(90,120,170,.13) 27px 28px), radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.5), transparent 60%); }
+  #tuongTuong::after { content:"💭"; position:absolute; right:10px; bottom:6px; font-size:28px; opacity:.5; }
+  .butChi { filter:url(#butChi) saturate(.85) contrast(1.05); }
+  #phongCanh { position:absolute; inset:0; font-size:64px; opacity:.35; display:flex; align-items:flex-end; justify-content:space-around; padding-bottom:20px; }
+  #nhanVat { position:absolute; left:0; right:0; bottom:60px; display:flex; justify-content:center; gap:40px; font-size:56px; }
+  .doVat { position:absolute; font-size:58px; transition:opacity .8s, transform .5s; animation:veNet .7s ease-out both; z-index:1; filter:url(#butChi) saturate(.85); }
+  @keyframes veNet { from { clip-path:inset(0 100% 0 0); transform:rotate(-6deg) scale(.9); } to { clip-path:inset(0 0 0 0); transform:none; } }
+  .doVat.lac { animation:veNet .7s ease-out both, lac 2.6s ease-in-out .7s infinite; }
+  @keyframes lac { 50% { transform:translateY(-6px) rotate(2deg); } }
+  #chuThich { position:absolute; left:12px; right:12px; top:10px; font-size:18px; font-style:italic; font-family:"Comic Sans MS","Segoe Print","Segoe UI",cursive; background:rgba(255,253,245,.85); border-radius:12px; padding:6px 12px; min-height:34px; z-index:2; box-shadow:0 2px 6px rgba(0,0,0,.15); }
+  #ben { background:linear-gradient(#3a2c20,#2a2018); border-radius:14px; padding:10px; font-size:14px; box-shadow:0 8px 24px #0008; }
+  #ben details { margin-top:8px; } #ben summary { cursor:pointer; color:var(--vang); }
+  #soTay { font-size:12.5px; max-height:150px; overflow:auto; margin:4px 0 0; padding-left:16px; }
+  #soTay li { margin:2px 0; } #soTay .chua { opacity:.45; }
+  #ongBay { font-size:62px; text-align:center; }
+  .thanh { height:12px; background:#443629; border-radius:6px; overflow:hidden; margin:4px 0 10px; }
+  .thanh > div { height:100%; background:var(--vang); transition:width .3s; }
+  #kichBan li { margin:4px 0; }
+  #kichBan li.dat { color:#8fd18f; } #kichBan li.hong { color:#f08a7a; }
+  #dai { margin:10px 0; background:linear-gradient(#5a3c22,#3d2815); border:3px solid #24170c; border-radius:16px; padding:10px 14px; min-height:62px; font-size:19px; display:flex; align-items:center; gap:12px; box-shadow:inset 0 2px 0 #7a5634, 0 6px 16px #0008; }
+  #loa { width:46px; height:46px; border-radius:50%; flex:0 0 46px; background:repeating-radial-gradient(circle, #2a1a0c 0 2px, #6b4a2b 2px 4px); box-shadow:0 0 0 3px #24170c; transition:transform .08s; }
+  #loa.rung { transform:scale(1.12); }
+  #song { display:flex; gap:3px; align-items:flex-end; height:28px; flex:0 0 60px; }
+  #song i { width:6px; background:var(--vang); border-radius:3px; height:4px; transition:height .1s; }
+  #dai .ai { color:var(--vang); font-weight:bold; white-space:nowrap; }
+  #oLang { flex:0 0 140px; height:26px; border-radius:13px; background:#333; position:relative; overflow:hidden; display:none; }
+  #oLang.mo { display:block; background:#5a4a1a; }
+  #oLang > div { position:absolute; inset:0; width:100%; background:var(--vang); transition:width linear; }
+  #ban { display:grid; grid-template-columns:repeat(6, 1fr); gap:8px; border-radius:14px; padding:12px;
+    background:repeating-linear-gradient(90deg, #7a5230 0 34px, #6b4628 34px 36px, #835a35 36px 70px); box-shadow:inset 0 3px 8px #0006, 0 6px 16px #0008; }
+  #ban button { position:relative; font-size:15px; padding:8px 4px; border-radius:12px; border:2px solid #3b2614; background:linear-gradient(#f3e6c8,#dcc79c); color:var(--muc); cursor:pointer; line-height:1.15; box-shadow:0 3px 0 #3b2614; transition:transform .06s, box-shadow .06s; }
+  #ban button:active, #ban button.bam { transform:translateY(3px); box-shadow:0 0 0 #3b2614; }
+  #ban button .phim { position:absolute; top:3px; left:6px; font-size:11px; font-weight:bold; opacity:.55; }
+  #ban button .icon { font-size:28px; display:block; }
+  #ban button:disabled { opacity:.35; cursor:not-allowed; }
+  #ban button.nhay { outline:3px solid var(--vang); }
+  #manHinh { position:fixed; inset:0; background:rgba(15,11,8,.93); display:flex; align-items:center; justify-content:center; z-index:5; }
+  #manHinh .hop { max-width:640px; max-height:90vh; overflow:auto; background:var(--giay); color:var(--muc); border-radius:18px; padding:24px 28px; box-shadow:0 10px 40px #000; }
+  #nhacLanDau { position:absolute; left:50%; transform:translateX(-50%); bottom:calc(100% + 8px); background:var(--vang); color:var(--muc); padding:8px 14px; border-radius:12px; font-weight:bold; white-space:nowrap; animation:nhun 1s ease-in-out infinite; z-index:4; }
+  @keyframes nhun { 50% { transform:translate(-50%, -5px); } }
+  #manHinh h1, #manHinh h2 { margin-top:0; }
+  #manHinh button { font-size:18px; padding:10px 22px; border-radius:10px; border:none; background:var(--do); color:#fff; cursor:pointer; margin:6px 6px 0 0; }
+  .nho { font-size:13px; opacity:.75; }
+</style>
+</head>
+<body>
+<div id="game">
+  <div id="tren">
+    <div id="tuongTuong">
+      <div id="phongCanh" class="butChi"></div>
+      <div id="nhanVat" class="butChi"></div>
+      <div id="chuThich">Trí tưởng tượng của ông Bảy</div>
+    </div>
+    <div id="ben">
+      <div id="ongBay">👴</div>
+      <div>Ông Bảy tỉnh ngủ</div>
+      <div class="thanh"><div id="thanhTinh" style="width:100%"></div></div>
+      <b>Kịch bản gốc</b> <span id="tenCanh" class="nho"></span>
+      <ul id="kichBan" style="padding-left:18px;margin:6px 0"></ul>
+      <div class="nho">Bấm món đồ (hoặc phím in góc nút) khi ô vàng hiện ra. Rê chuột lên món đồ để nghe thử.</div>
+      <details><summary>📒 Sổ tay của bạn</summary><ul id="soTay"></ul></details>
+    </div>
+  </div>
+  <div id="dai"><div id="loa"></div><div id="song"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="ai" id="ai">📻</span><span id="loi" style="flex:1">…</span><div id="oLang"><div id="oLangChay"></div></div></div>
+  <div style="position:relative"><div id="ban"></div></div>
+</div>
+<div id="manHinh"><div class="hop" id="hop"></div></div>
+<svg width="0" height="0" style="position:absolute"><filter id="butChi"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter></svg>
+
+<script>
+"use strict";
+// ================= ÂM THANH (tổng hợp, không cần file) =================
+let ac = null;
+function amThanh() { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); return ac; }
+let demNhieu = null;                                  // tạo một lần, dùng lại cho mọi tiếng động
+function nhieu(dur) {
+  const a = amThanh();
+  if (!demNhieu) { demNhieu = a.createBuffer(1, a.sampleRate * 2.5, a.sampleRate); const d = demNhieu.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  const s = a.createBufferSource(); s.buffer = demNhieu; s.loopStart = Math.random(); return s;
+}
+function bao(g, t0, a1, len) { g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(a1, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + len); }
+function phatNhieu(t0, len, kieu, tan, vol) {
+  const a = amThanh(), s = nhieu(len + 0.05), f = a.createBiquadFilter(), g = a.createGain();
+  f.type = kieu; f.frequency.value = tan; s.connect(f); f.connect(g); g.connect(a.destination);
+  bao(g, t0, vol, len); s.start(t0); s.stop(t0 + len + 0.05); return f;
+}
+function phatTon(t0, len, loai, f0, f1, vol) {
+  const a = amThanh(), o = a.createOscillator(), g = a.createGain();
+  o.type = loai; o.frequency.setValueAtTime(f0, t0); o.frequency.exponentialRampToValueAtTime(f1, t0 + len);
+  o.connect(g); g.connect(a.destination); bao(g, t0, vol, len); o.start(t0); o.stop(t0 + len + 0.05);
+}
+const TIENG = {
+  ung:   t => { phatTon(t, .35, "sine", 180, 50, .6); phatNhieu(t, .5, "lowpass", 900, .5); },
+  mua:   t => { phatNhieu(t, 1.6, "highpass", 2500, .25); },
+  sam:   t => { phatNhieu(t, 1.8, "lowpass", 160, .9); phatTon(t, 1.2, "sine", 60, 35, .4); },
+  gio:   t => { const f = phatNhieu(t, 1.4, "bandpass", 400, .35); f.frequency.linearRampToValueAtTime(1400, t + 1.2); },
+  ga:    t => { [0, .18, .36].forEach((d, i) => phatTon(t + d, .16 + i * .1, "square", 700 + i * 120, 500 + i * 300, .12)); },
+  cho:   t => { [0, .3].forEach(d => phatTon(t + d, .15, "sawtooth", 420, 180, .25)); },
+  ngua:  t => { for (let i = 0; i < 6; i++) phatNhieu(t + i * .16 + (i % 2) * .05, .05, "bandpass", 1800, .5); },
+  chuong:t => { [0, .25].forEach(d => { phatTon(t + d, .6, "sine", 2100, 2050, .25); phatTon(t + d, .5, "sine", 3150, 3100, .1); }); },
+  cua:   t => { phatTon(t, 1.0, "sawtooth", 220, 330, .12); phatTon(t + .5, .6, "sawtooth", 300, 200, .1); },
+  bich:  t => { phatTon(t, .25, "sine", 110, 40, .9); phatNhieu(t, .12, "lowpass", 300, .6); },
+  boing: t => { const a = amThanh(), o = a.createOscillator(), g = a.createGain(), l = a.createOscillator(), lg = a.createGain();
+                o.frequency.setValueAtTime(200, t); o.frequency.exponentialRampToValueAtTime(600, t + .5);
+                l.frequency.value = 18; lg.gain.value = 40; l.connect(lg); lg.connect(o.frequency);
+                o.connect(g); g.connect(a.destination); bao(g, t, .35, .7); o.start(t); l.start(t); o.stop(t + .8); l.stop(t + .8); },
+  votay: t => { for (let i = 0; i < 26; i++) phatNhieu(t + Math.random() * 1.2, .03, "bandpass", 1500 + Math.random() * 1500, .3); },
+};
+function phat(id) { const a = amThanh(); if (a.state === "suspended") a.resume(); TIENG[id](a.currentTime + 0.02); rungLoa(); }
+function rungLoa() {                                   // loa radio rung, sóng nhảy
+  const loa = document.getElementById("loa"), cot = document.querySelectorAll("#song i"); let n = 0;
+  const iv = setInterval(() => { loa.classList.toggle("rung"); cot.forEach(c => c.style.height = (4 + Math.random() * 24) + "px");
+    if (++n > 10) { clearInterval(iv); loa.classList.remove("rung"); cot.forEach(c => c.style.height = "4px"); } }, 80);
+}
+
+// ================= 12 MÓN ĐỒ =================
+const PHIM = ["Q","W","E","R","T","Y","A","S","D","F","G","H"];
+const MON = [
+  { id:"ung", ten:"Thau nước", tieng:"“Ùm”", icon:"🪣" },
+  { id:"mua", ten:"Giấy bóng kính", tieng:"Mưa rào", icon:"🌧️" },
+  { id:"sam", ten:"Tấm tôn", tieng:"Sấm", icon:"⚡" },
+  { id:"gio", ten:"Quạt nan", tieng:"Gió thổi", icon:"🌬️" },
+  { id:"ga", ten:"Còi gà", tieng:"Gà gáy", icon:"🐓" },
+  { id:"cho", ten:"Diễn viên phụ", tieng:"Chó sủa", icon:"🐕" },
+  { id:"ngua", ten:"Hai gáo dừa", tieng:"Ngựa phi", icon:"🐎" },
+  { id:"chuong", ten:"Chuông xe đạp", tieng:"Leng keng", icon:"🚲" },
+  { id:"cua", ten:"Bản lề rỉ", tieng:"Cửa kẽo kẹt", icon:"🚪" },
+  { id:"bich", ten:"Bao cát", tieng:"“Bịch”", icon:"🪨" },
+  { id:"boing", ten:"Lò xo", tieng:"“Boing”", icon:"🌀" },
+  { id:"votay", ten:"Cả phòng thu", tieng:"Vỗ tay", icon:"👏" },
+];
+// Nghĩa gốc của mỗi tiếng, khi khoảng lặng không có tổ hợp riêng (GDD 01 mục 3.2, bước 3)
+const NGHIA_GOC = {
+  ung:   S => ({ txt:"Một cái ao hiện ra ngay giữa cảnh, ai cũng ngơ ngác.", them:"🫧", cuoi:true }),
+  mua:   S => { S.mua = true; return { txt:"Trời đổ mưa rào, đường trơn, có vũng nước.", them:"🌧️" }; },
+  sam:   S => ({ txt:"Sấm nổ đùng đùng, mọi người núp hết.", them:"⚡", cuoi:true }),
+  gio:   S => ({ txt:"Một cơn gió thổi, đồ nhẹ bay tứ tung, mây tan.", them:"🍃" }),
+  ga:    S => S.dem ? (S.dem = false, { txt:"Gà gáy: đêm biến thành ngày!", them:"☀️" }) : { txt:"Một con gà khổng lồ đứng giữa cảnh. Chẳng để làm gì.", them:"🐓", to:true, cuoi:true },
+  cho:   S => ({ txt:"Một con chó chạy vào cảnh, sủa ầm ĩ.", them:"🐕" }),
+  ngua:  S => ({ txt:"Một con ngựa phi tới, đứng gặm cỏ.", them:"🐎" }),
+  chuong:S => ({ txt:"Một chiếc xe đạp từ đâu xuất hiện.", them:"🚲" }),
+  cua:   S => ({ txt:"Một cánh cửa mở ra giữa chỗ chẳng có bức tường nào.", them:"🚪", cuoi:true }),
+  bich:  S => ({ txt:"Có gì đó rơi “bịch” xuống đất. Không ai biết là gì.", them:"🪨" }),
+  boing: S => ({ txt:"Một cái lò xo khổng lồ nảy tưng tưng giữa cảnh.", them:"🌀", cuoi:true }),
+  votay: S => ({ txt:"Một đám đông hiện ra vỗ tay rào rào.", them:"👏" }),
+};
+
+// ================= BA CẢNH (GDD 02) =================
+const CANH = [
+ {
+  ten:"Cảnh 1 · Hẹn ở bến sông", nen:"🌊🌾🛶🌾🌊", vai:"🧑 👩", dem:true,
+  mo:["ung","bich","boing","ngua","chuong","cho"],
+  dieu:[ ["Hai người đứng trên bờ", S => S.toi && S.anh === "bo"], ["Có trăng", S => S.dem], ["Khăn được trả lại", S => S.khan === "tra"] ],
+  nhip:[
+   { ai:"Người dẫn", loi:"Đêm trăng, bến sông. Chị Lan đứng chờ anh Tư…" },
+   { ai:"Anh Tư", loi:"Tối nay anh tới bến sông bằng… bằng…", lang:{
+      chuong:S => (S.toi = true, { txt:"Anh Tư đạp xe leng keng tới bến.", them:"🚲", tot:true }),
+      ngua:  S => (S.toi = true, { txt:"Anh Tư cưỡi ngựa phi tới, oai như tướng.", them:"🐎", tot:true }),
+      ung:   S => (S.toi = true, { txt:"Anh Tư bơi tới bến, ướt như chuột lột.", them:"💦", cuoi:true }),
+      boing: S => (S.toi = true, { txt:"Anh Tư nảy từ trên trời rơi xuống ngay bến!", them:"🌀", cuoi:true }),
+      bich:  S => (S.toi = true, { txt:"Anh Tư té cái bịch ngay đầu bến.", them:"🤕", cuoi:true }),
+      cho:   S => (S.toi = true, { txt:"Một con chó kéo ống quần anh Tư lôi tới bến.", them:"🐕", cuoi:true }),
+      im:    S => (S.toi = false, { txt:"Anh Tư… không tới. Chị Lan đứng chờ một mình." }) } },
+   { ai:"Chị Lan", loi:"Ôi, chiếc khăn rơi khỏi tay em!", lang:{
+      cho:   S => (S.khan = "cho", { txt:"Con chó lao ra ngậm chiếc khăn.", them:"🐕", tot:true }),
+      ung:   S => (S.khan = "song", { txt:"Chiếc khăn rơi xuống sông, trôi lềnh bềnh.", them:"🧣" }),
+      boing: S => (S.khan = "troi", { txt:"Chiếc khăn nảy vút lên trời, mắc lên mặt trăng!", them:"🧣", cuoi:true }),
+      bich:  S => (S.khan = "dat", { txt:"Chiếc khăn rơi bịch xuống đất. Nặng dữ vậy?", them:"🧣", cuoi:true }),
+      ngua:  S => (S.khan = "mat", { txt:"Con ngựa chạy tới… ăn mất chiếc khăn.", them:"🐎", cuoi:true }),
+      chuong:S => (S.khan = "dat", { txt:"Một chiếc xe đạp cán qua chiếc khăn, lấm lem.", them:"🚲" }),
+      im:    S => (S.khan = "mat", { txt:"Chiếc khăn bay đi mất trong đêm." }) } },
+   { ai:"Anh Tư", loi:"Để anh nhảy xuống…", lang:{
+      ung:   S => S.khan === "song" ? (S.khan = "tra", S.anh = "bo", { txt:"Anh Tư lặn xuống sông, vớt được khăn, leo lên bờ.", them:"🧣", tot:true })
+                                    : (S.anh = "song", { txt:"Anh Tư rơi tõm xuống sông. Lặn mãi chẳng thấy gì.", them:"💦", cuoi:true }),
+      boing: S => (S.khan === "troi" || S.khan === "cho") ? (S.khan = "tra", S.anh = "bo", { txt:"Anh Tư nảy vút lên chụp được khăn, đáp xuống bờ!", them:"🧣", tot:true })
+                                    : (S.anh = "trang", { txt:"Anh Tư nảy lên… tận mặt trăng. Bye bye.", them:"🌕", cuoi:true, ketLuon:true }),
+      bich:  S => S.khan === "dat" ? (S.khan = "tra", S.anh = "bo", { txt:"Anh Tư té bịch xuống đất, nhưng nhặt được khăn.", them:"🤕", tot:true, cuoi:true })
+                                    : (S.anh = "bo", { txt:"Anh Tư rơi bịch lên bờ đá, u đầu.", them:"🤕", cuoi:true }),
+      cho:   S => S.khan === "cho" ? (S.khan = "tra", S.anh = "bo", { txt:"Con chó tự ngậm khăn mang tới cho anh Tư.", them:"🐕", tot:true })
+                                    : (S.anh = "bo", { txt:"Con chó sủa anh Tư. Anh không dám nhảy nữa.", them:"🐕" }),
+      ngua:  S => (S.anh = "di", { txt:"Anh Tư nhảy lên ngựa… phi đi mất. Chị Lan: ??", them:"🐎", cuoi:true, ketLuon:true }),
+      chuong:S => (S.anh = "bo", { txt:"Anh Tư đạp xe ra chợ mua khăn mới. Không phải khăn cũ.", them:"🚲", cuoi:true }),
+      im:    S => (S.anh = "bo", S.khan === "cho" ? (S.khan = "tra", { txt:"Anh Tư đứng ngó. May mà con chó mang khăn tới." }) : { txt:"Anh Tư đứng ngó. Chẳng ai nhảy cả." }) } },
+   { ai:"Chị Lan", loi:"Đêm nay trời đẹp quá…", lang:{
+      im:    S => ({ txt:"Trăng lên. Hai người ngồi bên nhau.", them:"🌕", tot:true, imDung:true }) } },
+  ],
+  ket:S => S.anh === "trang" ? "Chàng trai trên cung trăng" : S.anh === "di" ? "Phi ngựa bỏ người yêu" : S.khan === "tra" && S.toi ? "Hẹn hò trọn vẹn" : S.khan === "mat" ? "Chiếc khăn biến mất" : "Hẹn hò dang dở",
+ },
+ {
+  ten:"Cảnh 2 · Rượt kẻ trộm ở chợ đêm", nen:"🏮🧺🏮🧺🏮", vai:"👵 🦹", dem:true,
+  mo:["ung","bich","boing","ngua","chuong","cho","mua","ga","cua","sam"],
+  dieu:[ ["Kẻ trộm bị bắt", S => S.bat], ["Giỏ được trả cho bà Năm", S => S.gio === "tra"], ["Không ai bị thương", S => !S.thuong] ],
+  nhip:[
+   { ai:"Người dẫn", loi:"Chợ đêm đông đúc. Bà Năm xách giỏ đi mua cá…" },
+   { ai:"Bà Năm", loi:"Trời ơi, nó giật cái giỏ của tôi!", lang:{
+      mua:   S => (S.mua = true, { txt:"Trời đổ mưa rào. Đường trơn, có vũng nước lớn.", them:"🌧️", tot:true }),
+      sam:   S => ({ txt:"Sấm nổ, cả chợ giật mình núp dưới sạp, không ai đuổi kẻ trộm.", them:"⚡", cuoi:true }),
+      im:    S => ({ txt:"Kẻ trộm ôm giỏ chạy biến vào đám đông." }) } },
+   { ai:"Kẻ trộm", loi:"Ha ha, không ai đuổi kịp tao!", lang:{
+      cho:   S => (S.duoi = true, { txt:"Con chó lao theo kẻ trộm, sủa inh ỏi.", them:"🐕", tot:true }),
+      ngua:  S => (S.duoi = true, { txt:"Ông bán cá nhảy lên ngựa đuổi theo.", them:"🐎", tot:true }),
+      chuong:S => ({ txt:"Một chiếc xe đạp hiện ra, kẻ trộm nhảy lên đạp… xe tuột xích, đứng im tại chỗ.", them:"🚲", cuoi:true }),
+      ga:    S => (S.dem = false, S.duoi = true, { txt:"Gà gáy, trời sáng bừng! Kẻ trộm đứng sững vì bị nhìn thấy, cả chợ kịp đuổi theo.", them:"☀️", tot:true }),
+      im:    S => ({ txt:"Không ai đuổi. Kẻ trộm thong thả chạy." }) } },
+   { ai:"Kẻ trộm", loi:"Chạy qua vũng nước này là thoát…", lang:{
+      ung:   S => S.mua ? (S.te = true, { txt:"Kẻ trộm trượt chân, té ùm vào vũng nước mưa!", them:"💦", tot:true, cuoi:true })
+                        : { txt:"Một cái ao hiện ra… kẻ trộm nhảy qua được. Lần sau gọi mưa trước nhé.", them:"🫧" },
+      bich:  S => (S.te = true, S.thuong = true, { txt:"Kẻ trộm té bịch xuống đá, đau điếng.", them:"🤕" }),
+      boing: S => ({ txt:"Kẻ trộm nảy vút qua vũng nước. Còn nhanh hơn trước!", them:"🌀", cuoi:true }),
+      cua:   S => (S.thoat = true, { txt:"Một cánh cửa mở giữa đường, kẻ trộm chui qua biến mất!", them:"🚪", cuoi:true, ketLuon:true }),
+      im:    S => ({ txt:"Kẻ trộm nhảy qua vũng nước nhẹ nhàng." }) } },
+   { ai:"Kẻ trộm", loi:"Tao trốn vào nhà này!", lang:{
+      cua:   S => (S.bat = !S.thoat, { txt:"Cánh cửa đóng sập lại! Kẻ trộm kẹt bên ngoài, bị tóm gọn.", them:"🚪", tot:true }),
+      cho:   S => (S.bat = S.te || S.duoi, { txt:"Con chó chặn cửa, kẻ trộm đứng im giơ tay.", them:"🐕", tot:true }),
+      sam:   S => ({ txt:"Sấm nổ, kẻ trộm núp chung với… bà Năm.", them:"⚡", cuoi:true }),
+      im:    S => (S.bat = S.te, { txt:S.te ? "Kẻ trộm còn ướt sũng, bò dậy không nổi, bị bắt." : "Kẻ trộm chui vào nhà, đóng cửa." }) } },
+   { ai:"Bà Năm", loi:"Giỏ của tôi đâu rồi?", lang:{
+      cho:   S => (S.gio = "tra", { txt:"Con chó ngậm giỏ mang về cho bà Năm.", them:"🧺", tot:true }),
+      votay: S => (S.gio = S.bat ? "tra" : "mat", { txt:S.bat ? "Cả chợ vỗ tay, trả giỏ cho bà." : "Cả chợ vỗ tay… nhưng giỏ đâu?", them:"👏" }),
+      boing: S => (S.gio = "troi", { txt:"Cái giỏ bay vút lên trời.", them:"🧺", cuoi:true }),
+      im:    S => (S.gio = S.bat ? "tra" : "mat", { txt:S.bat ? "Kẻ trộm trả lại giỏ." : "Giỏ mất tiêu." }) } },
+  ],
+  ket:S => S.thoat ? "Cánh cửa thần kỳ" : S.gio === "troi" ? "Giỏ bay lên trời" : S.bat && S.te ? "Kẻ trộm ướt sũng" : S.bat ? "Bắt được rồi!" : "Chợ đêm mất trộm",
+ },
+ {
+  ten:"Cảnh 3 · Đám cưới", nen:"🎎🌸🏠🌸🎎", vai:"👰 🤵 🥴", dem:false,
+  mo:MON.map(m => m.id),
+  dieu:[ ["Cô dâu chú rể trao nhẫn", S => S.nhan === "tay" && !S.bo], ["Khách vỗ tay", S => S.voTay], ["Trời không mưa", S => !S.mua] ],
+  nhip:[
+   { ai:"Người dẫn", loi:"Sân nhà trang trí đỏ rực. Ông mai đã… hơi say." },
+   { ai:"Ông mai", loi:"Hôm nay trời… trời… (nấc cụt)", lang:{
+      gio:   S => ({ txt:"Gió thổi, trời trong xanh.", them:"🍃", tot:true }),
+      mua:   S => (S.mua = true, { txt:"Mưa rào trút xuống, khách chạy tán loạn!", them:"🌧️", cuoi:true }),
+      sam:   S => (S.mua = true, { txt:"Sấm nổ, mưa ập tới, rạp cưới sũng nước.", them:"⚡", cuoi:true }),
+      im:    S => ({ txt:"Trời vẫn đẹp. Ông mai tự cười một mình.", tot:true, imDung:true }) } },
+   { ai:"Chú rể", loi:"Nhẫn… nhẫn đâu rồi?", lang:{
+      chuong:S => (S.nhan = "be", { txt:"Thằng bé đạp xe leng keng mang nhẫn tới.", them:"🚲", tot:true }),
+      ngua:  S => (S.bo = true, S.nhan = "be", { txt:"Chú rể cưỡi ngựa đi tìm nhẫn, bỏ cô dâu đứng một mình.", them:"🐎", cuoi:true }),
+      cho:   S => (S.nhan = "be", { txt:"Con chó chạy tới, trong miệng ngậm hộp nhẫn.", them:"🐕", tot:true }),
+      im:    S => (S.nhan = "be", { txt:"Thằng bé lững thững mang nhẫn tới. Chậm rì." }) } },
+   { ai:"Người dẫn", loi:"Thằng bé vấp chân, chiếc nhẫn văng về phía cái giếng…", lang:{
+      boing: S => (S.nhan = "tay", { txt:"Chiếc nhẫn nảy lên, rơi gọn vào tay cô dâu!", them:"💍", tot:true }),
+      ung:   S => (S.nhan = "gieng", { txt:"Chiếc nhẫn rơi tõm xuống giếng.", them:"💦", cuoi:true }),
+      bich:  S => (S.nhan = "mat", { txt:"Chiếc nhẫn rơi bịch… trúng đầu ông mai, rồi lăn mất tiêu.", them:"🤕", cuoi:true }),
+      im:    S => (S.nhan = "gieng", { txt:"Chiếc nhẫn lăn xuống giếng." }) } },
+   { ai:"Ông mai", loi:"Xin mời… hai họ… (ngủ gật)", lang:{
+      votay: S => (S.voTay = true, { txt:"Khách vỗ tay rào rào, ông mai giật mình tỉnh dậy.", them:"👏", tot:true }),
+      ga:    S => ({ txt:"Một con gà khổng lồ đứng giữa sân, làm chứng đám cưới.", them:"🐓", to:true, cuoi:true }),
+      im:    S => ({ txt:"Ông mai ngáy khò khò. Cả sân im phăng phắc." }) } },
+   { ai:"Cô dâu", loi:"Em đồng ý!", lang:{
+      votay: S => (S.voTay = true, { txt:"Cả sân vỗ tay, pháo giấy bay đầy trời.", them:"🎉", tot:true }),
+      cua:   S => (S.bo = true, { txt:"Một cánh cửa mở giữa sân, cô dâu bước qua và biến mất.", them:"🚪", cuoi:true, ketLuon:true }),
+      im:    S => ({ txt:"Hai người trao nhau nụ cười.", tot:true, imDung:true }) } },
+  ],
+  ket:S => S.bo ? "Đám cưới vắng một người" : S.mua ? "Đám cưới dưới mưa" : S.nhan === "tay" && S.voTay ? "Trăm năm hạnh phúc" : "Đám cưới của con gà",
+ },
+];
+
+// ================= SỔ TAY (lưu trong trình duyệt) =================
+const MOI_KET = [["Hẹn hò trọn vẹn","Chàng trai trên cung trăng","Phi ngựa bỏ người yêu","Chiếc khăn biến mất","Hẹn hò dang dở"],
+                 ["Bắt được rồi!","Kẻ trộm ướt sũng","Cánh cửa thần kỳ","Giỏ bay lên trời","Chợ đêm mất trộm"],
+                 ["Trăm năm hạnh phúc","Đám cưới của con gà","Đám cưới dưới mưa","Đám cưới vắng một người"]];
+let luu = { ket:[[],[],[]], toHop:{}, daHuongDan:false };
+try { luu = Object.assign(luu, JSON.parse(localStorage.getItem("ktt-luu") || "{}")); } catch (e) {}
+function ghiLuu() { try { localStorage.setItem("ktt-luu", JSON.stringify(luu)); } catch (e) {} }
+function veSoTay() {
+  const tongToHop = CANH.reduce((n, c, i) => n + c.nhip.filter(x => x.lang).reduce((m, x) => m + Object.keys(x.lang).filter(k => k !== "im").length, 0), 0);
+  const daThay = Object.keys(luu.toHop).length;
+  let h = `<li><b>Tổ hợp riêng đã thấy: ${daThay}/${tongToHop}</b></li>`;
+  CANH.forEach((c, i) => { h += `<li><b>${c.ten.split(" · ")[0]}</b>: ${MOI_KET[i].map(k => luu.ket[i].includes(k) ? "✔ " + k : `<span class="chua">❓ ???</span>`).join(" · ")}</li>`; });
+  $("soTay").innerHTML = h;
+}
+
+// ================= TRẠNG THÁI =================
+const $ = id => document.getElementById(id);
+let chiSoCanh = 0, S = {}, tinh = 100, boTrongLien = 0, dangLang = null, nhipHienTai = 0, nhatKy = [], soKet = {}, saoCanh = [];
+const THOI_GIAN_LANG = 2500;
+
+function veBan(moKhoa) {
+  const ban = $("ban"); ban.innerHTML = "";
+  MON.forEach(m => {
+    const b = document.createElement("button");
+    b.innerHTML = `<span class="phim">${PHIM[MON.indexOf(m)]}</span><span class="icon">${m.icon}</span>${m.tieng}<br><span class="nho">${m.ten}</span>`;
+    b.disabled = !moKhoa.includes(m.id);
+    b.onmouseenter = () => { if (!b.disabled && !dangLang) phat(m.id); };
+    b.onclick = () => chon(m.id);
+    b.dataset.id = m.id; ban.appendChild(b);
+  });
+}
+addEventListener("keydown", e => {
+  const i = PHIM.indexOf(e.key.toUpperCase()); if (i < 0 || e.repeat) return;
+  const b = document.querySelector(`#ban button[data-id=${MON[i].id}]`); if (!b || b.disabled) return;
+  b.classList.add("bam"); setTimeout(() => b.classList.remove("bam"), 120); chon(MON[i].id);
+});
+function capNhatOng() {
+  $("thanhTinh").style.width = Math.max(0, tinh) + "%";
+  $("ongBay").textContent = tinh > 70 ? "👴😄" : tinh > 35 ? "👴🙂" : tinh > 0 ? "👴🥱" : "👴😴";
+}
+function themDoVat(icon, to) {
+  const tt = $("tuongTuong"), cu = tt.querySelectorAll(".doVat");
+  if (cu.length >= 6) { cu[0].style.opacity = 0; setTimeout(() => cu[0].remove(), 800); }   // tối đa 6 món, món cũ nhất mờ đi
+  const s = document.createElement("span"); s.className = "doVat" + (Math.random() < .5 ? " lac" : ""); s.textContent = icon;
+  if (to) s.style.fontSize = "130px";
+  s.style.left = (8 + Math.random() * 78) + "%"; s.style.top = (22 + Math.random() * 45) + "%";
+  tt.appendChild(s);
+}
+function veKichBan(xong) {
+  const c = CANH[chiSoCanh];
+  $("kichBan").innerHTML = c.dieu.map(([t, f]) => `<li class="${xong ? (f(S) ? "dat" : "hong") : ""}">${xong ? (f(S) ? "✔ " : "✘ ") : "☐ "}${t}</li>`).join("");
+}
+function batDauCanh() {
+  const c = CANH[chiSoCanh];
+  S = { dem:c.dem }; tinh = 100; boTrongLien = 0; nhipHienTai = 0; nhatKy[chiSoCanh] = [];
+  $("tenCanh").textContent = c.ten;
+  $("phongCanh").textContent = c.nen; $("nhanVat").textContent = c.vai;
+  $("tuongTuong").querySelectorAll(".doVat").forEach(e => e.remove());
+  $("tuongTuong").style.background = c.dem ? "#c9c3d9" : "#f4ecd8";
+  $("chuThich").textContent = "Trí tưởng tượng của ông Bảy";
+  veBan(c.mo); veKichBan(false); capNhatOng();
+  setTimeout(chayNhip, 900);
+}
+function noi(ai, loi) { $("ai").textContent = ai + ":"; $("loi").textContent = loi; }
+function chayNhip() {
+  const c = CANH[chiSoCanh];
+  if (nhipHienTai >= c.nhip.length) return ketCanh();
+  const n = c.nhip[nhipHienTai];
+  noi(n.ai, n.loi);
+  if (!n.lang) { nhipHienTai++; return setTimeout(chayNhip, 2300); }
+  setTimeout(() => {                                   // diễn viên hắng giọng rồi mở khoảng lặng
+    noi(n.ai, n.loi + "  (e hèm…)");
+    dangLang = { nhip:n, xong:false };
+    const o = $("oLang"), chay = $("oLangChay");
+    o.classList.add("mo"); chay.style.transition = "none"; chay.style.width = "100%";
+    requestAnimationFrame(() => { chay.style.transition = `width ${THOI_GIAN_LANG}ms linear`; chay.style.width = "0%"; });
+    document.querySelectorAll("#ban button:not(:disabled)").forEach(b => b.classList.add("nhay"));
+    if (!luu.daHuongDan) { const h = document.createElement("div"); h.id = "nhacLanDau"; h.textContent = "⬇ Ô vàng hiện ra rồi! Bấm một món đồ trước khi ô hết"; $("ban").parentElement.appendChild(h); }
+    dangLang.hen = setTimeout(() => chon("im"), THOI_GIAN_LANG);
+  }, 1100);
+}
+function chon(id) {
+  if (!dangLang || dangLang.xong) { if (id !== "im") phat(id); return; }
+  dangLang.xong = true; clearTimeout(dangLang.hen);
+  $("oLang").classList.remove("mo"); document.querySelectorAll("#ban button").forEach(b => b.classList.remove("nhay"));
+  const nh = $("nhacLanDau"); if (nh) { nh.remove(); if (id !== "im") { luu.daHuongDan = true; ghiLuu(); } }
+  const n = dangLang.nhip; dangLang = null;
+  let kq;
+  if (id === "im") { kq = n.lang.im(S); if (kq.imDung) boTrongLien = 0; else { boTrongLien++; tinh -= 35; } }   // không bấm ở khoảng lặng có lời giải "không bấm" là đúng
+  else {
+    phat(id); boTrongLien = 0;
+    const rieng = n.lang[id] && n.lang[id](S);
+    if (rieng) { luu.toHop[chiSoCanh + "|" + nhipHienTai + "|" + id] = 1; ghiLuu(); veSoTay(); }
+    kq = rieng || NGHIA_GOC[id](S);   // tổ hợp riêng → nghĩa gốc
+    if (!n.lang[id]) kq.txt += " Diễn viên: “Ơ… thì… cứ thế đi!”";
+  }
+  if (kq.cuoi) tinh = Math.min(100, tinh + 10);
+  if (kq.tot) tinh = Math.min(100, tinh + 5);
+  if (kq.them) themDoVat(kq.them, kq.to);
+  $("tuongTuong").style.background = S.dem ? "#c9c3d9" : "#f4ecd8";
+  $("chuThich").textContent = kq.txt;
+  nhatKy[chiSoCanh].push(kq.txt);
+  capNhatOng();
+  if (tinh <= 0 && boTrongLien >= 2) return setTimeout(ongNgu, 1600);   // chạm 0 ở lần bỏ trống này và lần ngay trước cũng bỏ trống
+  if (kq.ketLuon) return setTimeout(ketCanh, 2600);                     // nhân vật chính biến mất hẳn: cảnh kết luôn
+  nhipHienTai++; setTimeout(chayNhip, 2600);
+}
+function ongNgu() {
+  noi("📻", "rè rè… (ông Bảy ngủ gật, tắt radio)");
+  manHinh(`<h2>Ông Bảy ngủ gật mất rồi 😴</h2><p>Bạn để trống hai khoảng lặng liền nhau khi ông đã buồn ngủ. Radio tắt.</p>
+    <button onclick="dong();batDauCanh()">Chơi lại cảnh này</button>`);
+}
+function ketCanh() {
+  const c = CANH[chiSoCanh]; veKichBan(true);
+  const sao = c.dieu.filter(([, f]) => f(S)).length, ten = c.ket(S);
+  saoCanh[chiSoCanh] = Math.max(saoCanh[chiSoCanh] || 0, sao);
+  (soKet[chiSoCanh] = soKet[chiSoCanh] || new Set()).add(ten);
+  if (!luu.ket[chiSoCanh].includes(ten)) { luu.ket[chiSoCanh].push(ten); ghiLuu(); } veSoTay();
+  setTimeout(() => manHinh(`<h2>${c.ten} – hết cảnh</h2>
+    <p style="font-size:30px;margin:6px 0">${"⭐".repeat(sao)}${"☆".repeat(3 - sao)}</p>
+    <p>Cảnh kết: <b>“${ten}”</b></p>
+    <ul>${c.dieu.map(([t, f]) => `<li>${f(S) ? "✔" : "✘"} ${t}</li>`).join("")}</ul>
+    <p class="nho">Sổ cảnh kết: ${MOI_KET[chiSoCanh].map(k => luu.ket[chiSoCanh].includes(k) ? "✔ " + k : "❓ ???").join(" · ")} (${luu.ket[chiSoCanh].length}/${MOI_KET[chiSoCanh].length})</p>
+    <button onclick="dong();batDauCanh()">Chơi lại để tìm kết khác</button>
+    ${chiSoCanh < CANH.length - 1 ? `<button onclick="dong();chiSoCanh++;batDauCanh()">Cảnh tiếp theo</button>` : `<button onclick="dong();phimKet()">Ông Bảy kể lại</button>`}`), 1500);
+}
+function phimKet() {                                      // tua nhanh: chỉ giữ các lần bấm và kết quả, khoảng 30–45 giây
+  const canhs = CANH.map((c, i) => ({ c, i })).filter(x => nhatKy[x.i] && nhatKy[x.i].length);
+  const dong = canhs.flatMap(x => [{ tieuDe:x.c.ten, nen:x.c.nen }, ...nhatKy[x.i].map(t => ({ t, nen:x.c.nen }))]);
+  const buoc = Math.max(1100, Math.min(2200, 38000 / Math.max(1, dong.length)));
+  let k = 0;
+  const chay = () => {
+    if (k >= dong.length) {
+      const hay = (nhatKy.flat().find(t => /gà|trăng|cánh cửa|lò xo/.test(t)) || "anh Tư tới bến").replace(/[.!]$/, "");
+      return manHinh(`<h2>Hết phim 🎞️</h2><p><i>“Hay nhất là đoạn: ${hay.charAt(0).toLowerCase() + hay.slice(1)}”</i>, ông Bảy vừa kể vừa cười.</p>
+        ${CANH.map((c, i) => `<p>${c.ten} ${"⭐".repeat(saoCanh[i] || 0)} · ${soKet[i] ? [...soKet[i]].join(", ") : "chưa chơi"}</p>`).join("")}
+        <button onclick="location.reload()">Về màn tiêu đề</button>`);
+    }
+    const d = dong[k++];
+    manHinh(`<h2>Sáng hôm sau, ông Bảy kể lại cho đứa cháu… 👴🧒</h2><div style="font-size:54px;opacity:.5">${d.nen}</div>
+      <p style="font-size:${d.tieuDe ? 26 : 20}px;min-height:70px">${d.tieuDe ? "<b>" + d.tieuDe + "</b>" : d.t}</p><p class="nho">tua nhanh ▶▶ ${k}/${dong.length}</p>`);
+    setTimeout(chay, d.tieuDe ? 900 : buoc);
+  };
+  chay();
+}
+function manHinh(html) { $("hop").innerHTML = html; $("manHinh").style.display = "flex"; }
+function dong() { $("manHinh").style.display = "none"; }
+
+veSoTay();
+manHinh(`<h1>📻 Kịch Truyền Thanh</h1>
+  <p>8 giờ tối, giờ kịch trên đài tỉnh. Bạn là người làm tiếng động trong phòng thu.</p>
+  <p>Ở nhà, <b>ông Bảy</b> đang nghe radio. Ông nghe thấy gì thì trong đầu hiện ra cái đó. Diễn viên cứ đọc sai, bạn phải chèn tiếng động để kéo câu chuyện về đúng kịch bản.</p>
+  <p>👉 Khi <b>ô vàng</b> hiện ra, bấm một món đồ trên bàn (chuột hoặc phím <b>Q W E R T Y / A S D F G H</b>). Cùng một tiếng, mỗi chỗ ra một nghĩa khác.</p>
+  <p>📒 Sổ tay ghi lại mọi tổ hợp và cảnh kết bạn đã tìm ra. Có những kết chỉ hiện khi bạn cố tình làm hỏng.</p>
+  <p class="nho">Bản chơi thử · đồ họa và âm thanh tạm (emoji, tiếng tổng hợp)</p>
+  <button onclick="amThanh().resume();dong();chiSoCanh=0;batDauCanh()">Lên sóng</button>
+  <p class="nho" style="margin-top:14px">Chọn cảnh:
+    <button onclick="amThanh().resume();dong();chiSoCanh=0;batDauCanh()" style="font-size:14px;padding:6px 12px">Cảnh 1</button>
+    <button onclick="amThanh().resume();dong();chiSoCanh=1;batDauCanh()" style="font-size:14px;padding:6px 12px">Cảnh 2</button>
+    <button onclick="amThanh().resume();dong();chiSoCanh=2;batDauCanh()" style="font-size:14px;padding:6px 12px">Cảnh 3</button></p>`);
+</script>
+</body>
+</html>

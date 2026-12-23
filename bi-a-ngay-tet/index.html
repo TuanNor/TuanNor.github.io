@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bi-a Ngày Tết – bản chơi thử</title>
+<style>
+  body { margin:0; background:#3a0d0d; color:#fff3d6; font-family:"Segoe UI", Arial, sans-serif; display:flex; flex-direction:column; align-items:center; }
+  #khung { position:relative; margin-top:8px; }
+  canvas { display:block; border-radius:16px; box-shadow:0 0 0 4px #c9932f; cursor:crosshair; background:#7a2a1d; }
+  #hud { width:960px; display:flex; gap:18px; align-items:center; padding:8px 0; font-size:15px; }
+  .thanh { flex:1; } .thanh .nen { height:14px; background:#2a0a0a; border-radius:7px; overflow:hidden; } .thanh .day { height:100%; transition:width .15s; }
+  #phu { font-size:13px; opacity:.8; width:960px; }
+  #huongDan { position:absolute; left:50%; top:14px; transform:translateX(-50%); background:#fff3d6; color:#3a0d0d; font-weight:bold; padding:8px 16px; border-radius:12px; box-shadow:0 4px 12px #0007; display:none; pointer-events:none; font-size:16px; }
+  #sao { font-size:15px; }
+  #manHinh { position:absolute; inset:0; background:rgba(40,8,8,.9); display:flex; align-items:center; justify-content:center; border-radius:16px; }
+  .hop { max-width:600px; background:#fff3d6; color:#3a0d0d; border-radius:16px; padding:22px 26px; }
+  .hop h1, .hop h2 { margin-top:0; } .hop img { width:100%; border-radius:10px; border:6px solid #fff; box-shadow:0 2px 8px #0006; }
+  .hop button { font-size:18px; padding:10px 22px; border:none; border-radius:10px; background:#c0392b; color:#fff; cursor:pointer; margin:8px 8px 0 0; }
+  .nho { font-size:13px; opacity:.75; }
+</style>
+</head>
+<body>
+<div id="hud">
+  <b id="tenBua">Mùng 1</b>
+  <div class="thanh">Ngượng 😳<div class="nen"><div class="day" id="thNguong" style="background:#e74c3c;width:0"></div></div></div>
+  <div class="thanh">Lẻn ra cửa 🚪<div class="nen"><div class="day" id="thLen" style="background:#f1c40f;width:0"></div></div></div>
+  <span id="sao" title="Mục tiêu của bữa"></span>
+</div>
+<div id="khung">
+  <canvas id="c" width="960" height="600"></canvas>
+  <div id="huongDan"></div>
+  <div id="manHinh"><div class="hop" id="hop"></div></div>
+</div>
+<div id="phu">Rê chuột xoay khay mứt · bấm chuột đúng lúc câu hỏi chạm khay để đập mạnh · <b>P</b> tạm dừng · dội câu hỏi trúng <b>chỗ nhột</b> để họ hàng quay sang nói với nhau · Move mouse to turn the tray, click to smash.</div>
+<script>
+"use strict";
+const cv = document.getElementById("c"), g = cv.getContext("2d"), W = cv.width, H = cv.height;
+const M = 50;                                   // 1 m = 50 px
+const CHU_DE = {
+  tien:  { icon:"💰", vi:"Lương năm nay bao nhiêu?", en:"How much do you earn?" },
+  xe:    { icon:"🛵", vi:"Bao giờ mua xe?", en:"When will you buy a motorbike?" },
+  yeu:   { icon:"❤️", vi:"Có người yêu chưa?", en:"Got a sweetheart yet?" },
+  hoc:   { icon:"📚", vi:"Thi được mấy điểm?", en:"What were your grades?" },
+  nau:   { icon:"🍲", vi:"Món này ai nấu đó?", en:"Who cooked this?" },
+  co:    { icon:"♟️", vi:"Hôm qua ai thắng ván cờ?", en:"Who won chess yesterday?" },
+};
+// GDD 02 mục 1 (đã chốt): hay hỏi / nhột / khi nhột thì quay sang ai
+const HO = {
+  hai:  { ten:"Bác Hai", mat:"👨‍🦳", hoi:"tien", nhot:"co",  cai:"tu",  cau:"Ván hôm qua chú ăn gian!" },
+  tu:   { ten:"Chú Tư",  mat:"🧔",   hoi:"xe",   nhot:"xe",  cai:"hai", cau:"Xe em mới thay pô đó anh!" },
+  ba:   { ten:"Cô Ba",   mat:"👩",   hoi:"yeu",  nhot:"hoc", cai:"nam", cau:"Con chị đậu thủ khoa nhé!" },
+  nam:  { ten:"Thím Năm",mat:"👩‍🦱", hoi:"hoc",  nhot:"nau", cai:"ba",  cau:"Canh này em nấu mà!" },
+  sau:  { ten:"Dượng Sáu",mat:"👴",  hoi:"co",   nhot:"tien",cai:"tu",  cau:"Chú Tư, cho anh mượn ít tiền…" },
+  ut:   { ten:"Chị Út",  mat:"👧",   hoi:"nau",  nhot:"yeu", cai:"ba",  cau:"Còn cô thì sao, hồi đó…" },
+};
+const BUA = [
+  { ten:"Mùng 1 · Nhà nội", ban:[[480,280,170]], ghe:["hai","tu","ba_noi"], em:false, lixi:false, nhip:4.0, toc:4, cua:[480,585],
+    ngoi:[[330,200],[630,200],[480,105]] },
+  { ten:"Mùng 2 · Nhà ngoại", ban:[[480,270,190]], ghe:["ba","nam","sau","ut","ba_noi"], em:true, lixi:true, nhip:2.0, toc:5, cua:[930,560],
+    ngoi:[[300,300],[320,150],[480,80],[640,150],[660,300]] },
+  { ten:"Mùng 3 · Tiệc cả họ", ban:[[300,270,150],[680,250,150]], ghe:["hai","tu","ba","nam","sau","ut","ba_noi"], em:true, lixi:true, nhip:1.2, toc:6, cua:[930,40],
+    ngoi:[[170,200],[300,110],[420,190],[560,170],[680,90],[800,170],[200,350]] },
+];
+const NGUOI_CHOI = { x:480, y:520, r:26 };
+let hat = [], rung = 0, chamLai = 1, tamDung = false, soLanTrung = 0, maxBan = 0, buocHD = 0, nenVe = null, ketQuaSao = {};
+try { ketQuaSao = JSON.parse(localStorage.getItem("biaTet-sao") || "{}"); } catch (e) {}
+let dungLen = 0, dongBang = 0, bua = 0, nguoi = [], bi = [], hieuUng = [], nguong = 0, len = 0, tGio = 0, tHoi = 0, ngung = 0, chuot = { x:480, y:300 }, bamLuc = -9,
+    em = null, chuoiDaiNhat = { n:0, cap:"" }, dangChoi = false, tCuoi = 0, daBiet = {}, ghePos = { x:480, y:520 };
+
+function khoiTaoBua() {
+  const b = BUA[bua];
+  nguoi = b.ghe.map((id, i) => ({ id, x:b.ngoi[i][0], y:b.ngoi[i][1], r:28, ban:0, dong:0, sapHoi:0, nghi:2 + Math.random() * 2,
+    ...(id === "ba_noi" ? { ten:"Bà nội", mat:"👵", baNoi:true } : HO[id]) }));
+  em = b.em ? { goc:0, toc:0.6, r:18 } : null;
+  bi = []; hieuUng = []; nguong = 0; len = 0; tGio = 0; tHoi = 1.5; ngung = 0; chuoiDaiNhat = { n:0, cap:"" };
+  ghePos = { x:NGUOI_CHOI.x, y:NGUOI_CHOI.y };
+  document.getElementById("tenBua").textContent = b.ten; dangChoi = true;
+  hat = []; soLanTrung = 0; maxBan = 0; buocHD = bua === 0 ? 1 : 0; nenVe = veNenSan();
+  huongDan(bua === 0 ? "🖱️ Rê chuột: khay mứt xoay theo. Chờ câu hỏi bay tới…" : "");
+  veMucTieu();
+}
+const askers = () => nguoi.filter(p => !p.baNoi);
+function huongDan(chu) { const e = document.getElementById("huongDan"); e.textContent = chu; e.style.display = chu ? "block" : "none"; }
+function mucTieu() { const n = askers().length, can = n >= 4 ? 4 : 2;
+  return [["Lẻn ra được cửa", len >= 100], [`Có lúc ${can} người cùng rôm rả`, maxBan >= can], ["Bị hỏi trúng không quá 2 lần", soLanTrung <= 2]]; }
+function veMucTieu() { document.getElementById("sao").innerHTML = mucTieu().map(([t, ok]) => `<span title="${t}">${ok ? "⭐" : "☆"}</span>`).join(""); }
+// nền vẽ sẵn một lần mỗi bữa (đỡ vẽ lại mỗi khung hình)
+function veNenSan() {
+  const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d"), b = BUA[bua];
+  for (let i = 0; i < W; i += 60) { x.fillStyle = i / 60 % 2 ? "#913626" : "#86301f"; x.fillRect(i, 0, 60, H); }
+  const v = x.createRadialGradient(W / 2, H / 2, 200, W / 2, H / 2, 620); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(30,0,0,.55)"); x.fillStyle = v; x.fillRect(0, 0, W, H);
+  x.font = "40px 'Segoe UI Emoji','Apple Color Emoji',sans-serif"; x.textAlign = "center"; x.textBaseline = "middle";
+  [["🌼", 40, 40], ["🌸", W - 40, H - 40], ["🏮", 120, 30], ["🏮", W - 120, 30], ["🪭", 40, H - 50]].forEach(([e, ex, ey]) => x.fillText(e, ex, ey));
+  x.font = "46px 'Segoe UI Emoji','Apple Color Emoji',sans-serif"; x.fillText("🚪", b.cua[0], b.cua[1]);
+  b.ban.forEach(([bx, by, r]) => {
+    x.fillStyle = "rgba(0,0,0,.35)"; x.beginPath(); x.ellipse(bx + 8, by + 14, r, r * .8, 0, 0, 7); x.fill();
+    const go = x.createLinearGradient(bx - r, by - r, bx + r, by + r); go.addColorStop(0, "#7a4e26"); go.addColorStop(1, "#4a2c12");
+    x.fillStyle = go; x.beginPath(); x.ellipse(bx, by, r, r * .8, 0, 0, 7); x.fill();
+    const kh = x.createRadialGradient(bx - 30, by - 30, 10, bx, by, r); kh.addColorStop(0, "#f6dcaa"); kh.addColorStop(1, "#d9b070");
+    x.fillStyle = kh; x.beginPath(); x.ellipse(bx, by, r - 14, (r - 14) * .8, 0, 0, 7); x.fill();
+    x.strokeStyle = "rgba(160,40,30,.35)"; x.lineWidth = 3; x.beginPath(); x.ellipse(bx, by, r - 26, (r - 26) * .8, 0, 0, 7); x.stroke();
+    x.font = "30px 'Segoe UI Emoji','Apple Color Emoji',sans-serif";
+    [["🍚", -40, 0], ["🥟", 30, -20], ["🍲", 10, 30], ["🍊", -10, -38], ["🥢", 48, 24]].forEach(([e, dx, dy]) => x.fillText(e, bx + dx, by + dy));
+  });
+  return c;
+}
+function phao(x0, y0, n, mau) { for (let i = 0; i < n; i++) { const a = Math.random() * 7, v = 60 + Math.random() * 220;
+  hat.push({ x:x0, y:y0, vx:Math.cos(a) * v, vy:Math.sin(a) * v - 80, t:.8 + Math.random() * .6, mau:mau || ["#f1c40f", "#e74c3c", "#fff3d6", "#ff9f43"][i % 4] }); } }
+const theo = id => nguoi.find(p => p.id === id);
+
+// ---------- âm thanh: nhạc nhiều lớp, mỗi người đang bận thêm một lớp ----------
+let ac, lop = [], buoc = 0;
+const NOT = [0, 2, 4, 7, 9, 12, 9, 7], GOC = 293.66;           // ngũ cung, giai điệu tự viết
+function batNhac() {
+  ac = new (window.AudioContext || window.webkitAudioContext)();
+  for (let i = 0; i < 5; i++) { const gn = ac.createGain(); gn.gain.value = 0; gn.connect(ac.destination); lop.push(gn); }
+  lop[0].gain.value = .12;
+  setInterval(() => {
+    const t = ac.currentTime + .05, n = NOT[buoc % 8];
+    not(lop[0], "triangle", GOC * 2 ** (n / 12), t, .2);                          // lớp 0: giai điệu (đàn tranh tạm)
+    if (buoc % 2 === 0) not(lop[1], "sine", GOC / 2 * 2 ** (NOT[(buoc >> 1) % 8] / 12 % 1), t, .35); // lớp 1: bè trầm nhẹ
+    if (buoc % 4 === 2) tieng(lop[2], t);                                           // lớp 2: trống nhỏ
+    if (buoc % 4 === 0) not(lop[3], "square", GOC * 2 * 2 ** (NOT[(buoc + 3) % 8] / 12), t, .1); // lớp 3: kèn phụ
+    not(lop[4], "sine", GOC * 4 * 2 ** (NOT[(buoc + 5) % 8] / 12), t, .08);          // lớp 4: chuông lấp lánh
+    buoc++;
+  }, 220);
+}
+function not(dich, loai, f, t, d) { const o = ac.createOscillator(), e = ac.createGain(); o.type = loai; o.frequency.value = f;
+  e.gain.setValueAtTime(.0001, t); e.gain.exponentialRampToValueAtTime(1, t + .01); e.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(e); e.connect(dich); o.start(t); o.stop(t + d + .05); }
+function tieng(dich, t) { const b = ac.createBuffer(1, 2205, 44100), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+  const s = ac.createBufferSource(); s.buffer = b; s.connect(dich); s.start(t); }
+function cop(f) { if (!ac) return; const o = ac.createOscillator(), e = ac.createGain(); o.frequency.value = f; o.type = "square";
+  const t = ac.currentTime; e.gain.setValueAtTime(.2, t); e.gain.exponentialRampToValueAtTime(.001, t + .08); o.connect(e); e.connect(ac.destination); o.start(t); o.stop(t + .1); }
+function capNhatNhac() { if (!ac) return; const k = askers().filter(p => p.ban > 0).length;
+  lop.forEach((l, i) => { if (i) l.gain.value += ((i <= k ? (i === 1 ? .1 : .07) : 0) - l.gain.value) * .1; }); }
+
+// ---------- khay mứt ----------
+function khay() {
+  const a = Math.atan2(chuot.y - ghePos.y, chuot.x - ghePos.x), cx = ghePos.x + Math.cos(a) * 46, cy = ghePos.y + Math.sin(a) * 46;
+  const L = 1.0 * M / 2, tx = -Math.sin(a), ty = Math.cos(a);
+  return { a, x1:cx - tx * L, y1:cy - ty * L, x2:cx + tx * L, y2:cy + ty * L, nx:Math.cos(a), ny:Math.sin(a) };
+}
+function khoangCachDoan(px, py, k) {
+  const dx = k.x2 - k.x1, dy = k.y2 - k.y1, t = Math.max(0, Math.min(1, ((px - k.x1) * dx + (py - k.y1) * dy) / (dx * dx + dy * dy)));
+  return Math.hypot(px - (k.x1 + t * dx), py - (k.y1 + t * dy));
+}
+
+// ---------- câu hỏi ----------
+function hoi(p) {
+  if (buocHD === 1) { buocHD = 2; huongDan("🛡️ Câu hỏi tới! Nghiêng khay để dội nó trúng người khác, đừng để trúng bạn."); }
+  const tx = ghePos.x + (Math.random() - .5) * 40, ty = ghePos.y, d = Math.hypot(tx - p.x, ty - p.y), v = BUA[bua].toc * M;
+  bi.push({ x:p.x, y:p.y, vx:(tx - p.x) / d * v, vy:(ty - p.y) / d * v, r:17, chuDe:p.hoi, tu:p.id, nay:0, loai:"hoi", xuyen:0, chuaNgoi:0.25 });
+}
+function dap(p, chuoi) {
+  const dich = theo(p.cai);
+  if (!dich) return;
+  const d = Math.hypot(dich.x - p.x, dich.y - p.y), v = 6 * M;
+  bi.push({ x:p.x, y:p.y, vx:(dich.x - p.x) / d * v, vy:(dich.y - p.y) / d * v, r:14, tu:p.id, dich:dich.id, loai:"dap", nay:0, chuoi, cau:p.cau, chuaNgoi:0.2 });
+}
+function choBan(p, chuoi) {
+  const moi = p.ban <= 0;
+  p.ban = moi ? 6 : p.ban + 3;
+  if (moi) {
+    const dangBanDs = askers().filter(q => q.ban > 0);
+    if (dangBanDs.length > chuoiDaiNhat.n) chuoiDaiNhat = { n:dangBanDs.length, cap:dangBanDs.slice(0, 2).map(q => q.ten).join(" và ") };
+    hieuUng.push({ x:p.x, y:p.y - 50, chu:"💢 " + p.cau, t:2.2, nho:true });
+    dap(p, chuoi);                                             // người mới bận thì đáp sang người hay cãi
+  }
+  const dangBan = askers().filter(q => q.ban > 0).length;
+  maxBan = Math.max(maxBan, dangBan); veMucTieu();
+  if (moi) phao(p.x, p.y, 14);
+  if (dangBan >= 5 && ngung <= 0) { ngung = 3; hieuUng.push({ x:W / 2, y:H / 2 - 40, chu:"CẢ MÂM RÔM RẢ!", t:2, to:true }); phao(W / 2, H / 2, 80); rung = .4; }
+  else if (dangBan >= 3 && moi) { hieuUng.push({ x:W / 2, y:H / 2 - 40, chu:"Rôm rả!", t:1.4, to:true }); phao(W / 2, H / 2 - 40, 30); }
+}
+
+function capNhat(dt) {
+  const b = BUA[bua];
+  tGio += dt; if (ngung > 0) ngung -= dt;
+  // ai hỏi tiếp
+  tHoi -= dt;
+  if (tHoi <= 0 && ngung <= 0) {
+    const ung = askers().filter(p => p.ban <= 0 && p.dong <= 0 && p.nghi <= 0 && p.sapHoi <= 0);
+    if (ung.length) { const p = ung[Math.random() * ung.length | 0]; p.sapHoi = 0.8; }
+    tHoi = b.nhip;
+  }
+  if (dongBang > 0) dongBang -= dt;
+  nguoi.forEach(p => {
+    if (dongBang <= 0) p.ban = Math.max(0, p.ban - dt); p.dong = Math.max(0, p.dong - dt); p.nghi = Math.max(0, p.nghi - dt);
+    if (p.sapHoi > 0) { p.sapHoi -= dt; if (p.sapHoi <= 0) { if (p.ban <= 0 && p.dong <= 0) hoi(p); p.nghi = 4; } }
+    if (p.baNoi && b.lixi && Math.random() < dt / 9) {                     // bà thỉnh thoảng thả lì xì
+      const d = Math.hypot(ghePos.x - p.x, ghePos.y - p.y);
+      bi.push({ x:p.x, y:p.y, vx:(ghePos.x - p.x) / d * 140, vy:(ghePos.y - p.y) / d * 140, r:15, loai:"lixi", nay:0 });
+    }
+  });
+  if (em) { em.goc += em.toc * dt; const t = b.ban[0]; em.x = t[0] + Math.cos(em.goc) * (t[2] + 40); em.y = t[1] + Math.sin(em.goc) * (t[2] + 40) * .8; }
+
+  const k = khay();
+  bi = bi.filter(o => {
+    o.x += o.vx * dt; o.y += o.vy * dt; if (o.chuaNgoi) o.chuaNgoi = Math.max(0, o.chuaNgoi - dt);
+    // tường phòng
+    if (o.x < o.r || o.x > W - o.r) { o.vx *= -1; o.x = Math.max(o.r, Math.min(W - o.r, o.x)); o.nay++; }
+    if (o.y < o.r || o.y > H - o.r) { o.vy *= -1; o.y = Math.max(o.r, Math.min(H - o.r, o.y)); o.nay++; }
+    if (o.nay > 3) { hieuUng.push({ x:o.x, y:o.y, chu:"😄", t:.8 }); return false; }   // tối đa 3 lần nảy rồi tan
+    // khay
+    if (o.loai === "hoi" && khoangCachDoan(o.x, o.y, k) < o.r + 4 && (o.vx * k.nx + o.vy * k.ny) < 0) {
+      const dot = o.vx * k.nx + o.vy * k.ny; o.vx -= 2 * dot * k.nx; o.vy -= 2 * dot * k.ny;
+      if (tGio - bamLuc <= 0.15) { o.vx *= 1.6; o.vy *= 1.6; o.xuyen = 1; cop(880); hieuUng.push({ x:o.x, y:o.y, chu:"ĐẬP!", t:.6 }); rung = .18; phao(o.x, o.y, 12, "#ffe08a"); }
+      else { o.vx *= .9; o.vy *= .9; cop(440); }
+      o.tu = "minh"; o.nay = 0; o.chuaNgoi = 0;
+    }
+    // em họ chặn đường
+    if (em && Math.hypot(o.x - em.x, o.y - em.y) < o.r + em.r && o.loai === "hoi") {
+      const nx = (o.x - em.x) / Math.hypot(o.x - em.x, o.y - em.y), ny = (o.y - em.y) / Math.hypot(o.x - em.x, o.y - em.y);
+      const dot = o.vx * nx + o.vy * ny; if (dot < 0) { o.vx -= 2 * dot * nx; o.vy -= 2 * dot * ny; o.nay++; em.toc = Math.min(1.6, em.toc + .15); hieuUng.push({ x:em.x, y:em.y - 30, chu:"hí hí", t:.8 }); }
+    }
+    // trúng người chơi
+    if (Math.hypot(o.x - ghePos.x, o.y - ghePos.y) < o.r + NGUOI_CHOI.r) {
+      if (o.loai === "lixi") { nguong = Math.max(0, nguong - 30); hieuUng.push({ x:ghePos.x, y:ghePos.y - 40, chu:"🧧 −30 ngượng", t:1.2 }); return false; }
+      if (o.loai === "hoi") { nguong += 20; tCuoi = 0; dungLen = 1; soLanTrung++; veMucTieu(); rung = .25; hieuUng.push({ x:ghePos.x, y:ghePos.y - 40, chu:"😳 " + CHU_DE[o.chuDe].vi, t:1.4 }); return false; }
+      if (o.loai === "dap") return true;                       // câu đáp không bao giờ nhắm vào bạn
+    }
+    if (o.loai === "lixi") return o.y < H;
+    // trúng họ hàng (vùng trúng rộng hơn hình 6 px)
+    for (const p of nguoi) {
+      if (o.chuaNgoi > 0 && p.id === o.tu) continue;
+      if (Math.hypot(o.x - p.x, o.y - p.y) > o.r + p.r + 6) continue;
+      if (o.loai === "dap") { if (p.id !== o.dich) continue; choBan(p, o.chuoi); return false; }
+      if (p.baNoi) { dongBang = 3; nguoi.forEach(q => { if (!q.baNoi) { q.dong = 3; q.sapHoi = 0; } }); hieuUng.push({ x:p.x, y:p.y - 40, chu:"Ăn đi các con! 🥢", t:2 }); return false; }
+      if (o.chuDe === p.nhot) {
+        if (!daBiet[p.id]) { daBiet[p.id] = true; hieuUng.push({ x:p.x, y:p.y + 50, chu:"Phát hiện chỗ nhột!", t:1.6, nho:true }); }
+        if (buocHD === 2) { buocHD = 3; huongDan("👏 Trúng chỗ nhột! Người đó quay sang nói với người khác. Nhiều người bận thì bạn lẻn được."); setTimeout(() => { if (buocHD === 3) huongDan(""); }, 5000); }
+        choBan(p, { ds:new Set() }); return false;
+      }
+      if (o.xuyen > 0) { o.xuyen--; continue; }                // đập mạnh: xuyên qua 1 người không nhột
+      if (p.ban > 0) { p.ban += 3; return false; }
+      // không nhột: hỏi lại bạn, bay nhanh hơn
+      const d = Math.hypot(ghePos.x - p.x, ghePos.y - p.y), v = Math.hypot(o.vx, o.vy) + M;
+      o.vx = (ghePos.x - p.x) / d * v; o.vy = (ghePos.y - p.y) / d * v; o.tu = p.id; o.chuaNgoi = .2; o.nay = 0; o.chuDe = p.hoi;
+      hieuUng.push({ x:p.x, y:p.y - 44, chu:"Hỏi lại nè!", t:1 });
+    }
+    return true;
+  });
+
+  tCuoi += dt; if (dongBang > 0) {} else if (tCuoi > 0.3) nguong = Math.max(0, nguong - 7 * dt);
+  const dsHoi = askers(), ban = dsHoi.filter(p => p.ban > 0).length;
+  if (dongBang > 0) {} else if (dungLen > 0) dungLen -= dt; else if (ban === dsHoi.length && ban > 0) len += 3 * dt; else if (ban >= Math.ceil(dsHoi.length / 2) && ban > 0) len += 1.5 * dt;
+  const cua = b.cua; ghePos.x = NGUOI_CHOI.x + (cua[0] - NGUOI_CHOI.x) * len / 100; ghePos.y = NGUOI_CHOI.y + (cua[1] - NGUOI_CHOI.y) * len / 100;
+  hieuUng.forEach(h => h.t -= dt); hieuUng = hieuUng.filter(h => h.t > 0);
+  document.getElementById("thNguong").style.width = Math.min(100, nguong) + "%";
+  document.getElementById("thLen").style.width = Math.min(100, len) + "%";
+  capNhatNhac();
+  if (nguong >= 100) ketBua(false); else if (len >= 100) ketBua(true);
+}
+
+function emoji(t, x, y, s) { g.font = s + "px 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(t, x, y); }
+function chu(t, x, y, s, mau, dam) { g.font = (dam ? "bold " : "") + s + "px 'Segoe UI', Arial"; g.textAlign = "center"; g.textBaseline = "middle"; g.lineWidth = 4; g.strokeStyle = "#3a0d0d"; g.strokeText(t, x, y); g.fillStyle = mau; g.fillText(t, x, y); }
+function ve() {
+  g.save();
+  if (rung > 0) g.translate((Math.random() - .5) * 14 * rung / .4, (Math.random() - .5) * 14 * rung / .4);
+  if (nenVe) g.drawImage(nenVe, 0, 0); else { g.fillStyle = "#8a3324"; g.fillRect(0, 0, W, H); }
+  nguoi.forEach(p => {
+    if (daBiet[p.id] && !p.baNoi) { g.globalAlpha = .45; emoji(CHU_DE[p.nhot].icon, p.x + 30, p.y + 30, 22); g.globalAlpha = 1; }
+    g.fillStyle = "rgba(0,0,0,.3)"; g.beginPath(); g.ellipse(p.x + 4, p.y + p.r, p.r, p.r * .35, 0, 0, 7); g.fill();
+    if (p.sapHoi > 0) { g.strokeStyle = "rgba(255,230,120,.9)"; g.lineWidth = 4; g.beginPath(); g.arc(p.x, p.y, p.r + 10 + Math.sin(tGio * 20) * 3, 0, 7); g.stroke(); }
+    g.fillStyle = p.ban > 0 ? "#e67e22" : p.dong > 0 ? "#27ae60" : "#c0392b"; g.beginPath(); g.arc(p.x, p.y, p.r + 4, 0, 7); g.fill();
+    g.strokeStyle = "#f6d28a"; g.lineWidth = 2; g.stroke();
+    emoji(p.mat, p.x, p.y, 40); chu(p.ten, p.x, p.y + 40, 13, "#fff3d6");
+    if (p.sapHoi > 0) emoji(CHU_DE[p.hoi].icon, p.x, p.y - 44, 26);
+    if (p.ban > 0) chu("💬 " + Math.ceil(p.ban) + "s", p.x, p.y - 42, 13, "#ffe08a", true);
+    if (p.dong > 0) emoji("🥢", p.x, p.y - 42, 22);
+  });
+  if (em) { emoji("👦", em.x, em.y, 32); }
+  bi.forEach(o => {
+    (o.vet = o.vet || []).push([o.x, o.y]); if (o.vet.length > 8) o.vet.shift();
+    o.vet.forEach(([vx, vy], i) => { g.globalAlpha = i / 16; g.fillStyle = o.loai === "dap" ? "#e74c3c" : "#fff3d6"; g.beginPath(); g.arc(vx, vy, o.r * i / 8, 0, 7); g.fill(); });
+    g.globalAlpha = 1; g.shadowColor = o.loai === "dap" ? "#ff4d4d" : "#fff6c0"; g.shadowBlur = 12;
+    g.fillStyle = o.loai === "dap" ? "#e74c3c" : o.loai === "lixi" ? "#f1c40f" : "#fff3d6";
+    g.beginPath(); g.arc(o.x, o.y, o.r, 0, 7); g.fill();
+    g.shadowBlur = 0;
+    if (o.loai === "hoi") emoji(CHU_DE[o.chuDe].icon, o.x, o.y, 20); else if (o.loai === "lixi") emoji("🧧", o.x, o.y, 18); else emoji("💢", o.x, o.y, 16);
+  });
+  hat.forEach(h => { g.globalAlpha = Math.min(1, h.t * 2); g.fillStyle = h.mau; g.fillRect(h.x, h.y, 5, 5); }); g.globalAlpha = 1;
+  // đường dội dự đoán: 1 lần nảy kế tiếp, mờ
+  const k = khay();
+  g.globalAlpha = .25; g.strokeStyle = "#fff"; g.setLineDash([6, 6]);
+  bi.filter(o => o.loai === "hoi" && o.tu !== "minh").forEach(o => {
+    const dot = o.vx * k.nx + o.vy * k.ny; if (dot >= 0) return;
+    const rx = o.vx - 2 * dot * k.nx, ry = o.vy - 2 * dot * k.ny, mx = (k.x1 + k.x2) / 2, my = (k.y1 + k.y2) / 2;
+    g.beginPath(); g.moveTo(mx, my); g.lineTo(mx + rx * .6, my + ry * .6); g.stroke();
+  });
+  g.setLineDash([]); g.globalAlpha = 1;
+  emoji("🧑", ghePos.x, ghePos.y, 42); chu("Bạn", ghePos.x, ghePos.y + 32, 12, "#fff3d6");
+  g.strokeStyle = "#f1c40f"; g.lineWidth = 9; g.lineCap = "round"; g.beginPath(); g.moveTo(k.x1, k.y1); g.lineTo(k.x2, k.y2); g.stroke();
+  hieuUng.forEach(h => h.to ? chu(h.chu, h.x, h.y, 42, "#ffe08a", true) : h.nho ? chu(h.chu, h.x, h.y, 14, "#fff", false) : chu(h.chu, h.x, h.y, 17, "#fff", true));
+  if (chamLai < .9) { g.fillStyle = `rgba(255,240,200,${(1 - chamLai) * .18})`; g.fillRect(0, 0, W, H); }
+  g.restore();
+}
+
+let truoc = 0;
+function vong(t) {
+  const dt = Math.min(.05, (t - truoc) / 1000 || 0); truoc = t;
+  if (!document.hidden && !tamDung) {
+    const gan = dangChoi && bi.some(o => o.loai === "hoi" && o.tu !== "minh" && Math.hypot(o.x - ghePos.x, o.y - ghePos.y) < 110);
+    chamLai += ((gan ? .55 : 1) - chamLai) * Math.min(1, dt * 10);                 // câu hỏi tới gần: thời gian chậm lại một chút
+    if (dangChoi) capNhat(dt * chamLai);
+    hat.forEach(h => { h.x += h.vx * dt; h.y += h.vy * dt; h.vy += 300 * dt; h.t -= dt; }); hat = hat.filter(h => h.t > 0);
+    if (rung > 0) rung -= dt;
+    ve();
+  }
+  requestAnimationFrame(vong);
+}
+addEventListener("keydown", e => { if ((e.key === "p" || e.key === "P" || e.key === "Escape") && dangChoi) { tamDung = !tamDung; if (tamDung) { g.fillStyle = "rgba(0,0,0,.5)"; g.fillRect(0, 0, W, H); chu("TẠM DỪNG · bấm P để chơi tiếp", W / 2, H / 2, 30, "#fff3d6", true); } } });
+cv.addEventListener("mousemove", e => { const r = cv.getBoundingClientRect(); chuot = { x:(e.clientX - r.left) * W / r.width, y:(e.clientY - r.top) * H / r.height }; });
+cv.addEventListener("mousedown", () => { bamLuc = tGio; });
+
+const hop = document.getElementById("hop"), man = document.getElementById("manHinh");
+function hien(html) { hop.innerHTML = html; man.style.display = "flex"; }
+function dong() { man.style.display = "none"; }
+function ketBua(thang) {
+  dangChoi = false;
+  if (!thang) return hien(`<h2>Bị bắt trả lời rồi! 😳</h2><p>Bạn bị hỏi trúng quá nhiều, bị kéo về ghế. Chơi lại bữa này nhé.</p><button onclick="dong();khoiTaoBua()">Chơi lại</button>`);
+  const mt = mucTieu(), sao = mt.filter(m => m[1]).length; ketQuaSao[bua] = Math.max(ketQuaSao[bua] || 0, sao);
+  try { localStorage.setItem("biaTet-sao", JSON.stringify(ketQuaSao)); } catch (e) {}
+  const bangSao = `<p style="font-size:26px;margin:4px 0">${"⭐".repeat(sao)}${"☆".repeat(3 - sao)}</p><ul class="nho" style="text-align:left">${mt.map(([t, ok]) => `<li>${ok ? "✔" : "✘"} ${t}</li>`).join("")}</ul>`;
+  const anh = cv.toDataURL("image/jpeg", .8);
+  const cap = chuoiDaiNhat.n >= 2 ? `${chuoiDaiNhat.cap}… có lúc ${chuoiDaiNhat.n} người cùng rôm rả` : "Cả nhà mải ăn, không ai để ý bạn đã đi";
+  if (bua < BUA.length - 1) hien(`<h2>Lẻn thành công! 🚪</h2><img src="${anh}"><p><i>${BUA[bua].ten}: ${cap}. Ghế của bạn trống trơn.</i></p>${bangSao}<button onclick="dong();khoiTaoBua()">Chơi lại lấy thêm sao</button><button onclick="dong();bua++;khoiTaoBua()">Bữa tiếp theo</button>`);
+  else hien(`<h2>Bạn ra tới cổng…</h2><img src="${anh}"><p>Bà nội gọi với theo: <b>“Cháu đi đâu đó, vô ăn cơm!”</b></p><p>Cả nhà quay ra cười, chừa sẵn một chỗ cho bạn ở giữa. Họ hỏi vì nhớ và thương, đâu phải để làm khó.</p>${bangSao}<p class="nho">Tổng sao: ${Object.values(ketQuaSao).reduce((a, b) => a + b, 0)}/9</p><button onclick="location.reload()">Chơi lại từ đầu</button>`);
+}
+hien(`<h1>🧧 Bi-a Ngày Tết</h1><p>Câu hỏi của họ hàng bay tới như những quả bi. Bạn <b>không trả lời</b>, chỉ <b>dội</b> chúng bằng khay mứt.</p>
+  <p>Dội trúng <b>chỗ nhột</b> của một người, người đó quay sang cãi hoặc khoe với người khác. Khi nhiều người đang bận, ghế của bạn lẻn dần ra cửa.</p>
+  <p>🖱️ Rê chuột xoay khay · Bấm chuột đúng lúc chạm để đập mạnh · <b>P</b> tạm dừng · Bị hỏi trúng nhiều quá thì thua.</p>
+  <p>⭐ Mỗi bữa có 3 mục tiêu: lẻn ra được, làm nhiều người cùng rôm rả, và ít bị hỏi trúng. Câu hỏi tới sát khay thì thời gian chậm lại một chút cho bạn kịp nhắm.</p>
+  <p class="nho">Gợi ý: chỗ nhột bị ẩn, trúng một lần sẽ hiện mờ trên ghế. Câu “🛵” của chú Tư dội ngược vào chính chú thử xem. Bà nội có cái hay riêng.<br>Bản chơi thử · hình và tiếng tạm.</p>
+  <button onclick="batNhac();dong();khoiTaoBua()">Vào mâm</button>`);
+requestAnimationFrame(vong);
+</script>
+</body>
+</html>
