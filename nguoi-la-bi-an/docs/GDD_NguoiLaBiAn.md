@@ -1,6 +1,6 @@
 # Người Lạ Bí Ẩn
 
-**Tài liệu thiết kế game** · Phiên bản 0.3 · Tháng 12/2026
+**Tài liệu thiết kế game** · Tháng 12/2026
 
 Tác giả: Tuấn (TuanNor), Game Designer
 
@@ -311,7 +311,7 @@ Màn đám tang chia hai phần: bên trái là cảnh, bên phải là câu d�
 
 ## 11. Phạm vi
 
-| | Bản chơi thử (0.3) | Tầm nhìn bản đầy đủ |
+| | Bản chơi thử | Tầm nhìn bản đầy đủ |
 |---|---|---|
 | Đám tang | 9 | Khoảng 30 |
 | Địa điểm | 3 | 3–4, thêm nhà thờ họ |
