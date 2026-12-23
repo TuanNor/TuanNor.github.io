@@ -181,5 +181,5 @@ Trên màn hình: cuốn băng quay ở trên cùng, danh sách các đoạn bê
 | Tiếng nền | Âm thanh phía sau lời nói; là manh mối để sắp thứ tự |
 | Đoạn lạ | Đoạn của một cuốn băng khác lẫn vào |
 | Cầu nối | Đoạn chứa cả hai loại tiếng nền, nối hai phần của cuốn băng |
-| Dán băng | Chốt thứ tự đã sắp |
+| Dán băng | Xác nhận thứ tự đã sắp |
 | Ông Bảy | Chủ tiệm cũ, người để lại mười một cuốn băng |
