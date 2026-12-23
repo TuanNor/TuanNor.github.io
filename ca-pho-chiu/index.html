@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Cả Phố Chịu</title>
+<meta name="claude:search" content="Cả Phố Chịu là game giải đố hài chơi trên trình duyệt. Người chơi giữ một tiệm cho mượn bảo bối: mỗi món bẻ một luật vật lý của con phố, và phải làm mọi người trên phố chịu được cùng lúc. Phố Việt Nam vẽ 2D nhiều màu, 24 ngày chơi, phố chia hai khúc và chế độ ngẫu nhiên. Logic puzzle, comedy, physics-bending gadgets.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Bạn giữ tiệm cho mượn bảo bối. Mỗi món bẻ một luật vật lý, nhưng một người mượn thì cả phố cùng chịu. Giải đố hài, 24 ngày và phố ngẫu nhiên.">
+<meta property="og:type" content="website"><meta property="og:title" content="Cả Phố Chịu"><meta property="og:description" content="Bạn giữ tiệm cho mượn bảo bối. Mỗi món bẻ một luật vật lý, nhưng một người mượn thì cả phố cùng chịu.">
+<meta property="og:url" content="https://tuannor.github.io/ca-pho-chiu/"><meta property="og:image" content="https://tuannor.github.io/assets/play/cover-ca-pho-chiu.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="preload" href="fonts/baloo-vietnamese-800.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Cả Phố Chịu</h1><button id="bngay"><span class="dai">Chọn </span>ngày</button><button id="bso">Sổ<span class="dai"> tai nạn</span></button><button id="btieng">Tiếng: bật</button></header>
+<canvas id="canh" role="img" aria-label="Con phố đang chịu các luật bạn cho mượn"></canvas>
+<main><div class="dong"><div><h2 id="ten"></h2><p id="ke"></p></div></div><div id="khach"></div></main>
+<div class="ke"><p id="luat" aria-live="polite"></p><div id="mon"></div><div class="nut"><button id="undo">Lùi lại</button><button id="lai">Làm lại</button><button id="goiy">Gợi ý</button><button id="chot" disabled></button></div></div>
+<dialog id="hop"></dialog>
+<script src="rules.js"></script><script src="scene.js"></script><script src="game.js"></script>
+</body></html>
