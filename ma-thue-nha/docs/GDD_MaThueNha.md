@@ -1,44 +1,81 @@
 # Ma Thuê Nhà
-### Game Design Document · Bản portfolio · Tuấn (TuanNor) · 12/2026
 
-> Chơi ngay trên trình duyệt: [tuannor.github.io/ma-thue-nha](https://tuannor.github.io/ma-thue-nha/). Tài liệu có nói trước cái kết ở mục 6.
+**Tài liệu thiết kế game** · Tháng 12/2026
 
-![Mẹ của khách thuê nhìn thấy con ma qua cuộc gọi hình và tưởng là con dâu](img/ma-1.jpg)
+Tác giả: Tuấn (TuanNor), Game Designer
 
-## 1. Game này là gì
+Bản chơi thử: [tuannor.github.io/ma-thue-nha](https://tuannor.github.io/ma-thue-nha/)
 
-| | |
+![Mẹ của khách thuê nhìn thấy con ma qua cuộc gọi hình và tưởng là con dâu.](img/ma-1.jpg)
+
+## 1. Tóm tắt
+
+- **Là gì:** game hài kinh dị đảo vai. Bạn là con ma phòng trọ muốn đuổi khách thuê, mà không khách nào sợ ma.
+- **Người chơi làm gì:** bấm vào đồ trong phòng để ma quậy, đọc phản ứng của khách để tìm ra họ thật sự sợ gì, rồi quậy đúng trò vào lúc có người khác nhìn vào phòng.
+- **Bài toán chính:** nỗi sợ đời thường (tiền điện, mất wifi, người thân) mạnh hơn ma, và đúng lúc quan trọng hơn đúng trò.
+- **Bản chơi thử:** 6 khách thuê, 12 trò quậy, 57 thảm hoạ để tìm, mỗi đêm tối đa gần 3 phút, chạy trên trình duyệt. Tài liệu có nói trước cái kết ở mục 6.6.
+- **Nền tảng hướng tới:** trình duyệt trên máy tính và điện thoại, chơi một người.
+
+## 2. Giới thiệu
+
+| Mục | Nội dung |
 |---|---|
-| **Một câu** | Bạn là con ma phòng trọ muốn đuổi khách thuê, mà không khách nào sợ ma |
-| **Thể loại** | Hài kinh dị đảo vai, dò luật và canh thời điểm |
-| **Nền tảng** | Trình duyệt, chơi bằng chuột hoặc cảm ứng |
-| **Thời lượng** | 6 khách thuê, mỗi đêm tối đa gần 3 phút |
-| **Người chơi** | Người Việt từng ở trọ, thích game ngắn và hài tình huống |
+| Thể loại | Hài kinh dị đảo vai, dò luật và canh thời điểm |
+| Góc nhìn | 2D, một căn phòng trọ nhìn thẳng |
+| Nền tảng | Trình duyệt, chơi bằng chuột hoặc cảm ứng |
+| Người chơi mục tiêu | Người Việt từng ở trọ, thích game ngắn và hài tình huống |
+| Thời lượng | 6 khách thuê, mỗi đêm tối đa 175 giây |
+| Game tham chiếu | *Ghost Master* (con ma doạ người sống), *Papers, Please* (mỗi ngày một người mới với luật riêng) |
 
-**Vai của người chơi.** Bạn không phải con ma đáng sợ. Bạn là một con ma ba mươi năm tuổi nghề, làm đúng mọi bài bản mà vẫn bị bỏ qua. Cảm giác cần đạt là khoảnh khắc vỡ lẽ: *"À, thì ra nó sợ cái này!"*
+**Nguồn cảm hứng.** Game kinh dị thường hỏi "làm sao để sống sót qua đêm". Game này đứng ở phía bên kia và hỏi một câu khác: người đang sống trước mặt bạn thật sự sợ điều gì?
 
-**Điểm lạ.** Game kinh dị thường hỏi "làm sao để sống sót qua đêm". Game này đứng ở phía bên kia và hỏi một câu khác: người đang sống trước mặt bạn thật sự sợ điều gì?
+### Cảm giác của người chơi (Player Fantasy)
 
-## 2. Trụ cột thiết kế
+Bạn không phải con ma đáng sợ. Bạn là **một con ma ba mươi năm tuổi nghề, làm đúng mọi bài bản mà vẫn bị bỏ qua.** Cảm giác cần đạt là khoảnh khắc vỡ lẽ: "À, thì ra nó sợ cái này!"
 
-| Trụ cột | Dùng để quyết định điều gì |
-|---|---|
-| **Nỗi sợ đời thường mạnh hơn ma** | Giữa một trò doạ rùng rợn và một trò đụng tới tiền điện, sóng wifi, người thân, trò thứ hai mới có tác dụng |
-| **Đúng lúc quan trọng hơn đúng trò** | Cùng một trò, làm lúc khách ở một mình và làm lúc có người khác nhìn vào cho hai kết quả khác hẳn nhau |
-| **Đoán sai cũng phải buồn cười** | Mỗi trò với mỗi khách có lời thoại riêng, nên thử sai vẫn được một câu đùa và một manh mối |
-| **Mỗi khách lật lại bài học cũ** | Cách đuổi được người trước thường làm người sau thích ở hơn |
+## 3. Trụ cột thiết kế
 
-## 3. Một đêm diễn ra thế nào
+| Trụ cột | Ý nghĩa | Phép thử khi thêm một tính năng |
+|---|---|---|
+| **Nỗi sợ đời thường mạnh hơn ma** | Trò đụng tới tiền điện, sóng wifi, người thân có tác dụng hơn trò rùng rợn | Trò mới chỉ đáng sợ kiểu phim ma mà không đụng tới đời sống thật thì xếp sau |
+| **Đúng lúc quan trọng hơn đúng trò** | Cùng một trò, lúc khách một mình và lúc có người nhìn vào cho kết quả khác hẳn | Tính năng thưởng cho bấm nhanh, bấm nhiều thì bỏ |
+| **Đoán sai cũng phải buồn cười** | Mỗi trò với mỗi khách có lời thoại riêng | Một trò thử sai mà không có câu đùa và manh mối thì viết thêm thoại |
+| **Mỗi khách lật lại bài học cũ** | Cách đuổi được người trước thường làm người sau thích ở hơn | Khách mới chỉ cần lặp lại cách cũ thì đổi luật riêng |
 
-1. Cô chủ trọ dẫn khách tới. Ba câu thoại giới thiệu tính nết và gài manh mối đầu tiên.
-2. Người chơi bấm vào đồ trong phòng để ma quậy. Mỗi trò tốn một ngọn lửa ma.
-3. Khách phản ứng bằng lời thoại, nét mặt và thanh "Muốn dọn đi".
-4. Người chơi tạo ra lúc có người khác nhìn vào phòng, rồi quậy đúng trò để gây ra **thảm hoạ**.
-5. Thanh đầy trước khi trời sáng thì khách dọn đi. Trời sáng trước thì khách vui vẻ ký tiếp hợp đồng.
+**Game không có:** máu me, hù doạ bất ngờ nhắm vào người chơi, điểm theo tốc độ, màn hướng dẫn riêng.
 
-## 4. Luật chơi
+## 4. Vòng chơi chính
 
-### 4.1 Mười hai trò quậy
+```
+ Chủ trọ dẫn khách tới ──► Quậy đồ trong phòng ──► Đọc phản ứng ──► Chờ người khác nhìn vào ──► Thảm hoạ
+           ▲                                                                                        │
+           └───────── thanh "Muốn dọn đi" đầy: khách dọn đi, khách mới tới; trời sáng trước: chơi lại ◄┘
+```
+
+| Bước | Người chơi làm gì | Người chơi cảm thấy gì |
+|---|---|---|
+| Khách tới | Nghe ba câu thoại giới thiệu tính nết, có gài manh mối đầu tiên | Tò mò |
+| Quậy | Bấm vào đồ trong phòng; mỗi trò tốn một ngọn lửa ma | Thử nghiệm |
+| Đọc phản ứng | Xem lời thoại, nét mặt và thanh "Muốn dọn đi" | "À" hoặc bật cười |
+| Chờ thời cơ | Tạo ra hoặc đợi lúc có người khác nhìn vào phòng | Hồi hộp |
+| Thảm hoạ | Quậy đúng trò đúng lúc: một cảnh hài ngắn, thanh nhảy vọt | Sướng |
+
+Thanh đầy trước khi trời sáng thì khách dọn đi. Trời sáng trước thì khách vui vẻ ký tiếp hợp đồng.
+
+## 5. Tính năng và trụ cột
+
+| Tính năng | Trụ cột phục vụ | Vì sao |
+|---|---|---|
+| Hai nhóm trò: kiểu ma và đời thường | Nỗi sợ đời thường mạnh hơn ma | Người chơi phải đổi hướng khỏi cách doạ quen thuộc |
+| Lửa ma và thời gian nghỉ của đồ vật | Đúng lúc quan trọng hơn đúng trò | Không bấm bừa cả phòng được |
+| Thảm hoạ khi có người nhìn vào | Đúng lúc quan trọng hơn đúng trò | Một trò đúng lúc bằng mấy trò lúc khách một mình |
+| Lời thoại riêng cho từng trò với từng khách | Đoán sai cũng phải buồn cười | Thử sai vẫn có câu đùa và manh mối |
+| Luật riêng của từng khách | Mỗi khách lật lại bài học cũ | Không có một cách thắng dùng cho mọi người |
+| Sổ tay ma | Đoán sai cũng phải buồn cười | Thưởng cho việc xem hết chuyện, không cho tốc độ |
+
+## 6. Hệ thống
+
+### 6.1 Mười hai trò quậy
 
 | Nhóm | Các trò |
 |---|---|
@@ -47,19 +84,22 @@
 
 Đồ vật nào bấm được đều có tên trò hiện ra khi rê chuột tới, nên người chơi không phải đoán chỗ bấm. Thứ cần đoán là phản ứng của khách.
 
-### 4.2 Lửa ma
+### 6.2 Lửa ma
 
 Ma giữ tối đa 3 ngọn lửa, mỗi ngọn cháy lại sau 2,7 giây. Cùng một món đồ phải nghỉ 3,5 giây mới quậy tiếp được.
 
 Ba ngọn vừa đủ cho một chuỗi ngắn, ví dụ gọi điện, chờ người bên kia nhìn, rồi hiện trong gương. Lửa hồi nhanh để người chơi luôn có việc làm, nhưng không đủ nhanh để bấm bừa cả phòng.
 
-### 4.3 Doạ một mình và doạ trước mặt người khác
+### 6.3 Doạ một mình và doạ trước mặt người khác
 
-Khi khách ở một mình, trò trúng nỗi sợ chỉ làm thanh tăng vài phần trăm, cao nhất khoảng 6%. Trò trật thì thanh tụt. Lặp lại cùng một trò thì lần sau chỉ còn 60% tác dụng của lần trước.
+| Lúc quậy | Tác dụng |
+|---|---|
+| Khách ở một mình, trò trúng nỗi sợ | Thanh tăng vài phần trăm, cao nhất khoảng 6% |
+| Khách ở một mình, trò trật | Thanh tụt |
+| Lặp lại cùng một trò | Lần sau chỉ còn 60% tác dụng của lần trước |
+| **Có người khác nhìn vào**, trò đúng | Thảm hoạ: ống kính kéo lại gần, bảng tên đóng xuống, một đoạn hội thoại ngắn, thanh nhảy một lần 15–23% |
 
-Khi **có người khác nhìn vào** (mẹ gọi hình, sếp gọi, cô chủ trọ gõ cửa, đang livestream), trò đúng gây ra thảm hoạ: ống kính kéo lại gần, bảng tên đóng xuống, một đoạn hội thoại ngắn diễn ra và thanh nhảy một lần 15 đến 23%.
-
-Mỗi thảm hoạ chỉ tính đủ một lần. Nhờ vậy người chơi phải đi tìm cái tiếp theo, và nội dung hài được nhìn thấy nhiều hơn.
+Mỗi thảm hoạ chỉ tính đủ một lần, nên người chơi phải đi tìm cái tiếp theo và nội dung hài được nhìn thấy nhiều hơn.
 
 | Người nhìn vào | Trò của ma | Thảm hoạ |
 |---|---|---|
@@ -68,11 +108,11 @@ Mỗi thảm hoạ chỉ tính đủ một lần. Nhờ vậy người chơi ph�
 | Cô chủ trọ tới | Quay công tơ | **Giá điện mới**: từ nay bảy ngàn một ký |
 | Đang livestream | Gọi điện thoại | **Cả họ đang coi**: mẹ nhắc mặc quần dài vô |
 
-### 4.4 Sổ tay ma
+### 6.4 Sổ tay ma
 
 Cả game có 57 thảm hoạ. Sổ tay ghi lại những cái đã tìm được của từng khách. Số sao cuối màn dựa vào sổ tay chứ không dựa vào tốc độ: từ 60% là 2 sao, từ 80% là 3 sao. Người chơi được khuyến khích chơi lại để xem thêm chuyện, không phải để bấm nhanh hơn.
 
-## 5. Sáu khách thuê
+### 6.5 Sáu khách thuê
 
 | Khách | Sợ gì | Luật riêng |
 |---|---|---|
@@ -83,34 +123,30 @@ Cả game có 57 thảm hoạ. Sổ tay ghi lại những cái đã tìm đượ
 | **Long**, thợ săn ma | Mất người xem | Máy quay bật thì ma là vàng, máy tắt thì anh chỉ là đứa nhát gan |
 | **Cụ Bền**, tám mươi tư tuổi | Phải đi viện dưỡng lão | Đảo ngược hoàn toàn: giữ cụ ở lại bằng việc tốt |
 
-**Vì sao xếp theo thứ tự này.** Anh Tí dạy luật gốc: ma không ăn thua, tiền điện mới đáng sợ. Cô Hạnh dạy cách gọi cô chủ trọ một cách có chủ đích. Thầy Bảy đảo luật gốc vì có người sợ ma thật. Khoa và My bắt người chơi tự tạo ra lúc có người nhìn. Long trộn cả hai bằng một máy quay lúc bật lúc tắt. Cụ Bền dùng lại đúng những thao tác cũ cho mục đích ngược lại.
-
-![Màn cuối: ma vẽ hoa lên tường cho cụ Bền](img/ma-2.jpg)
-
-## 6. Câu chuyện
+### 6.6 Câu chuyện
 
 Năm khách đầu kể một chuyện cười lặp lại: ma đuổi được người, rồi nhận hoá đơn tiền phòng của chính mình. Cô chủ trọ không sợ ma, chỉ thấy thêm một người phải đóng tiền.
 
 Khách thứ sáu cho câu chuyện một ý nghĩa khác. Cụ Bền nghe phòng có ma thì mừng: "Có người ở chung là mừng rồi." Con trai cụ muốn đón cụ đi. Mọi trò quậy đổi tên và đổi nghĩa: tường chảy máu thành vẽ hoa, tiếng khóc thành hát ru, ăn vụng tủ lạnh thành dọn cơm.
 
+![Màn cuối: ma vẽ hoa lên tường cho cụ Bền.](img/ma-2.jpg)
+
 Giữ được cụ ở lại, con ma nghe câu hỏi mà ba mươi năm không ai hỏi: "Cháu ăn cơm chưa?" Game mở đầu bằng "Phòng này của TÔI" và khép lại bằng việc chia phòng cho một người.
 
-## 7. Người chơi học bằng cách nào
+## 7. Tiến trình và độ khó
 
-- **Không có màn hướng dẫn riêng.** Khách đầu tiên phản ứng với trò kiểu ma bằng sự dửng dưng, đủ để người chơi đổi hướng.
-- **Con ma là người gợi ý.** Khi đoán trúng hoặc trật lần đầu, nó tự nói thành lời: "Ơ… nó không sợ mình?"
-- **Khi có người nhìn vào, ma nhắc một lần** rằng đây là lúc đáng quậy nhất.
-- **Thua có gợi ý đúng chỗ thiếu.** Game xem người chơi chưa thử điều gì rồi nói đúng điều đó, ví dụ chưa gọi điện thoại lần nào.
+Thứ tự sáu khách là một chuỗi bài học, mỗi người lật lại bài học trước:
 
-## 8. Hình ảnh và âm thanh
+| Khách | Dạy điều gì |
+|---|---|
+| Anh Tí | Luật gốc: ma không ăn thua, tiền điện mới đáng sợ |
+| Cô Hạnh | Gọi cô chủ trọ tới một cách có chủ đích |
+| Thầy Bảy | Đảo luật gốc: có người sợ ma thật |
+| Khoa và My | Người chơi phải tự tạo ra lúc có người nhìn |
+| Long | Trộn cả hai bằng một máy quay lúc bật lúc tắt |
+| Cụ Bền | Dùng lại đúng những thao tác cũ cho mục đích ngược lại |
 
-**Hình ảnh** theo hướng rạp cắt giấy: nhân vật là những lớp giấy có viền sáng và bóng đổ. Phòng trọ có gạch bông, tường bong lộ gạch, vạch đếm ngày của con ma khắc trên tường. Mỗi khách đổi màu tường và đồ đạc, nhìn là biết đang ở màn nào.
-
-**Ma nổi bật bằng ánh sáng, không bằng máu me.** Quầng xanh ngọc chỉ dành cho ma và đồ vật ma chạm được. Riêng màn cụ Bền, quầng sáng trên đồ vật chuyển sang vàng ấm.
-
-**Âm thanh** đứng về phía đời thường: công tơ quay, vòi nhỏ giọt, máy tính tiền của cô chủ. Nhân vật nói bằng giọng bập bẹ theo đúng vần và dấu của câu thoại, mỗi người một cao độ.
-
-## 9. Cân bằng độ khó
+### Cân bằng độ khó
 
 Độ khó được đo bằng máy chơi thử tự động, mỗi kiểu chơi 40 đêm với từng khách. Mục tiêu: hiểu luật thì thắng chắc, còn bám vào một cách duy nhất thì không thể thắng.
 
@@ -124,3 +160,59 @@ Giữ được cụ ở lại, con ma nghe câu hỏi mà ba mươi năm không 
 | Cụ Bền | 30% | 0% | 0% | 100%, khoảng 60 giây |
 
 Hai cột 0% cho thấy muốn thắng phải kết hợp cả hai nhóm trò với đúng thời điểm. Một đêm dài 175 giây, hơn gấp đôi thời gian cần khi đã hiểu, nên người mới có đủ chỗ để thử sai.
+
+## 8. Mỹ thuật và âm thanh
+
+### 8.1 Quy tắc hình ảnh
+
+- Rạp cắt giấy: nhân vật là những lớp giấy có viền sáng và bóng đổ.
+- Phòng trọ có gạch bông, tường bong lộ gạch, vạch đếm ngày của con ma khắc trên tường.
+- Ma nổi bật bằng ánh sáng, không bằng máu me: quầng xanh ngọc chỉ dành cho ma và đồ vật ma chạm được.
+
+### 8.2 Ý đồ của từng khách
+
+Mỗi khách đổi màu tường và đồ đạc, nhìn là biết đang ở màn nào. Riêng màn cụ Bền, quầng sáng trên đồ vật chuyển từ xanh ngọc sang vàng ấm: cùng những món đồ ấy, nhưng ma đã chạm vào chúng với một ý khác.
+
+### 8.3 Âm thanh
+
+Âm thanh đứng về phía đời thường: công tơ quay, vòi nhỏ giọt, máy tính tiền của cô chủ. Nhân vật nói bằng giọng bập bẹ theo đúng vần và dấu của câu thoại, mỗi người một cao độ.
+
+## 9. Hướng dẫn người chơi
+
+| Lúc nào | Game làm gì |
+|---|---|
+| Khách đầu tiên | Không có màn hướng dẫn riêng; anh Tí dửng dưng với trò kiểu ma, đủ để người chơi đổi hướng |
+| Lần đầu đoán trúng hoặc trật | Con ma tự nói thành lời: "Ơ… nó không sợ mình?" |
+| Lần đầu có người nhìn vào | Ma nhắc một lần rằng đây là lúc đáng quậy nhất |
+| Khi thua | Game xem người chơi chưa thử điều gì rồi nói đúng điều đó, ví dụ chưa gọi điện thoại lần nào |
+| Mọi lúc | Rê chuột lên đồ vật là hiện tên trò |
+
+## 10. Điều khiển và giao diện
+
+| Thao tác | Chuột | Cảm ứng |
+|---|---|---|
+| Xem tên trò | Rê chuột lên đồ vật | – |
+| Quậy | Bấm vào đồ vật | Chạm vào đồ vật |
+
+Trên màn hình: ba ngọn lửa ma, thanh "Muốn dọn đi", đồng hồ tới sáng, lời thoại và nét mặt của khách. Sổ tay ma xem được ở màn chọn khách và cuối mỗi đêm, và được lưu lại giữa các lần chơi.
+
+## 11. Phạm vi
+
+| | Bản chơi thử |
+|---|---|
+| Khách thuê | 6 |
+| Trò quậy | 12 (5 kiểu ma, 7 đời thường) |
+| Thảm hoạ | 57 |
+| Người nhìn vào | Mẹ gọi hình, sếp gọi, cô chủ trọ, livestream, và các tình huống riêng của từng khách |
+| Nền tảng | Trình duyệt trên máy tính và điện thoại |
+
+## 12. Thuật ngữ
+
+| Thuật ngữ | Nghĩa |
+|---|---|
+| Trò quậy | Việc ma làm với một đồ vật trong phòng |
+| Lửa ma | Thứ ma tiêu để quậy; tối đa 3 ngọn |
+| Thanh "Muốn dọn đi" | Đầy trước khi trời sáng thì khách dọn đi |
+| Người nhìn vào | Người ngoài phòng đang thấy cảnh trong phòng: qua cuộc gọi, livestream, hay gõ cửa |
+| Thảm hoạ | Cảnh hài xảy ra khi quậy đúng trò lúc có người nhìn vào |
+| Sổ tay ma | Nơi ghi các thảm hoạ đã tìm được; quyết định số sao |
