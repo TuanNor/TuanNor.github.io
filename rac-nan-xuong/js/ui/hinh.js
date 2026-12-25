@@ -1,0 +1,38 @@
+// Bộ hình nhỏ của giao diện: vẽ tay bằng SVG, cùng nét mực, cùng hướng sáng (trên trái). Tên trùng trường `icon` của toa và bài thuốc. (Studio Xanh - giao diện giữ)
+const V = (s, o = '') => `<svg viewBox="0 0 64 64" aria-hidden="true" ${o}><g fill="none" stroke="#1a1420" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">${s}</g></svg>`;
+const S = 'stroke="none"', T = 'stroke="#fff" stroke-width="3" opacity=".75"';
+
+export const HINH = {
+  /** Một ngón tay ấn khẽ lên miếng cao: nhẹ tay. */
+  nhetay: `<svg viewBox="0 0 60 56" aria-hidden="true"><g stroke="#1a1420" stroke-width="3.400" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M5 44Q30 36 55 44L53 53H7Z" fill="#e6b98f"/><path d="M24 40Q21 22 14 14 22 3 34 6 48 9 47 22 46 32 34 30L33 40Q29 45 24 40Z" fill="#e9ae84"/><path d="M34 30Q28 26 30 19M9 33q-4-3-3-8M52 34q4-4 2-9"/></g></svg>`,
+  // ---- bài thuốc
+  'chen-giac': V(`<path d="M13 49V35q0-20 19-20t19 20v14q0 6-6 6H19q-6 0-6-6z" fill="#cdeef6"/><rect x="25" y="6" width="14" height="10" rx="4" fill="#9fd3e2"/><path d="M32 49q-9-3-6-12 3 1 4 4 5-5 2-12 10 7 8 15-2 6-8 5z" fill="#ff9d3f" stroke-width="2.6"/><path d="M19 36q1-11 9-13" ${T}/><path d="M9 56h46"/>`),
+  'mieng-cao': V(`<path d="M10 18q0-6 6-6h26l12 12v22q0 6-6 6H16q-6 0-6-6z" fill="#e6b98f"/><path d="M42 12v8q0 4 4 4h8z" fill="#fff"/><g fill="#a8703f" ${S}>${[[20, 24], [30, 24], [20, 33], [30, 33], [40, 33], [20, 42], [30, 42], [40, 42]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2"/>`).join('')}</g><path d="M15 20q0-3 4-3h12" ${T}/>`),
+  'cay-kim': V(`<path d="M8 56L34 30" stroke-width="7"/><path d="M8 56L34 30" stroke="#eef5fb" stroke-width="2.6"/><path d="M33 31L53 11" stroke-width="13"/><path d="M33 31L53 11" stroke="#c98a4c" stroke-width="7"/><path d="M36 24l5 5M41 19l5 5M46 14l5 5" stroke-width="2.6"/><path d="M8 12l6 5M6 24h7M20 6l2 7" stroke="#6a58a6"/>`),
+  'chai-dau': V(`<path d="M20 26q0-5 5-6v-6h14v6q5 1 5 6v26q0 6-6 6H26q-6 0-6-6z" fill="#3fae93"/><rect x="23" y="5" width="18" height="10" rx="3" fill="#e8edf0"/><path d="M20 31h24v17H20z" fill="#f3efdf"/><path d="M32 34q5 5 5 8a5 5 0 0 1-10 0q0-3 5-8z" fill="#2fe0a5" stroke-width="2.4"/><path d="M25 27v-2" ${T}/>`),
+  'hon-da': V(`<path d="M8 50q0-9 12-10h24q12 1 12 10 0 7-10 7H18Q8 57 8 50z" fill="#59606e"/><path d="M15 36q0-8 10-8h15q9 0 9 8 0 5-8 5H23q-8 0-8-5z" fill="#7b8494"/><path d="M22 23q0-6 7-6h7q6 0 6 6 0 5-6 5h-8q-6 0-6-5z" fill="#a3adbb"/><path d="M15 49q2-4 8-4M22 33q2-2 5-2" ${T}/><path d="M18 14q-4-4 0-8M46 14q4-4 0-8" stroke="#ff8a3c"/>`),
+  // ---- toa thuốc
+  'hu-cao': V(`<path d="M12 28h40l3 8v13q0 7-7 7H16q-7 0-7-7V36z" fill="#f3e3c2"/><rect x="11" y="11" width="42" height="17" rx="5" fill="#d9823b"/><path d="M20 12v7M28 12v10M36 12v10M44 12v7"/><path d="M22 41h4M38 41h4M27 47q5 4 10 0"/><path d="M15 34h8" ${T}/>`),
+  'chan-bong': V(`<path d="M9 40h46v11q0 6-6 6H15q-6 0-6-6z" fill="#7d9ee0"/><path d="M12 40V24q0-8 9-8h26q8 0 8 8v16z" fill="#a9c2f0"/><path d="M12 29q20 8 43 0M9 48h46"/><g fill="#fff" ${S}><circle cx="22" cy="23" r="2.4"/><circle cx="34" cy="25" r="2.4"/><circle cx="46" cy="22" r="2.4"/><circle cx="20" cy="53" r="2"/><circle cx="32" cy="53" r="2"/><circle cx="44" cy="53" r="2"/></g>`),
+  'cau-noi': V(`<path d="M12 40Q32 2 52 40" stroke-width="12"/><path d="M12 40Q32 2 52 40" stroke="#ffc21a" stroke-width="5.6"/><circle cx="12" cy="44" r="8.4" fill="#ffc21a"/><circle cx="52" cy="44" r="8.4" fill="#ffc21a"/><path d="M24 44l3-6 6-2 6 3 2 6-3 6-6 2-6-3z" fill="#ff3355"/>`),
+  'gang-tay': V(`<path d="M14 32q-1-14 7-14 5 0 6 6 0-10 6-10t7 9q1-7 6-6t6 9v11q0 14-14 14H28q-13 0-14-13z" fill="#aab6c3"/><path d="M20 58h26V48H20z" fill="#5f6c7b"/><path d="M27 24v11M40 23v11M14 34q8 6 16 2"/><path d="M19 25v5" ${T}/>`),
+  'song-rung': V(`<circle cx="32" cy="38" r="8" fill="#2fe0a5"/><path d="M18 46a16 16 0 0 1 28 0" transform="rotate(180 32 40)" stroke="#6a58a6"/><path d="M17 30a18 18 0 0 1 30 0M10 24a26 26 0 0 1 44 0M5 17a33 33 0 0 1 54 0" stroke="#5cc4dc" stroke-width="4"/><path d="M12 56h8l3-5 5 8 4-6h20"/>`),
+  'binh-ruou': V(`<path d="M18 20h28v5q9 4 9 14v12q0 6-6 6H15q-6 0-6-6V39q0-10 9-14z" fill="#e2f1f5"/><path d="M9.500 37h45v13q0 6-6 6H15.500q-6 0-6-6z" fill="#c4803d" stroke-width="2.4"/><rect x="16" y="9" width="32" height="11" rx="4" fill="#6a58a6"/><path d="M32 30v12M32 42l-7 9M32 42l7 9M32 35l-7 2M32 35l7 2" stroke="#f9e8bb" stroke-width="4"/>`),
+  'la-ngai': V(`<path d="M32 5q8 8 4 17 9-5 17 1-5 10-15 10 7 5 5 13-9 0-11-8-2 8-11 8-2-8 5-13-10 0-15-10 8-6 17-1-4-9 4-17z" fill="#7fae7c"/><path d="M32 59V20M32 33l-9-6M32 33l9-6"/>`),
+  'giot-dau': V(`<path d="M32 6q19 22 19 34a19 19 0 0 1-38 0q0-12 19-34z" fill="#2fe0a5"/><path d="M21 40q1 8 8 11" ${T}/>`),
+  'dan-nay': V(`<path d="M5 14l15 30 14-22 13 20" stroke-dasharray="1 8" stroke-width="5" stroke="#6a58a6"/><circle cx="50" cy="45" r="10" fill="#3f7cff"/><path d="M45 42q1-3 4-4" ${T}/><path d="M13 53h14M58 60H40"/>`),
+  'chiec-dep': V(`<path d="M12 41Q6 23 21 12 36 3 46 13q12 13 3 29-7 16-21 14Q15 54 12 41z" fill="#f1e6c8"/><path d="M14 34q14-16 36-3l-3 12q-14-10-29 2z" fill="#d8c79c"/><g fill="#7a6a48" ${S}>${[[25, 17], [33, 14], [40, 18], [23, 24], [31, 21], [28, 50], [35, 49]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.1"/>`).join('')}</g>`),
+  'ly-tra': V(`<path d="M14 16h36l-5 38q-1 4-5 4H24q-4 0-5-4z" fill="#e2f1f5"/><path d="M16.500 27h31l-3.500 26q-.6 3-4 3H24q-3.400 0-4-3z" fill="#b9793a" stroke-width="2.4"/><path d="M22 33l8-3 3 8-8 3zM35 41l7-2 2 7-7 2z" fill="#eaf8fb" stroke-width="2.4"/><path d="M36 26L42 5h9"/><path d="M20 21h6" ${T}/>`),
+  'dai-lung': V(`<path d="M5 24q27-9 54 0v20q-27 9-54 0z" fill="#4a5f8f"/><path d="M23 20v28M41 20v28"/><path d="M14 23v24M50 23v24" stroke="#c7d3ee" stroke-width="3"/><rect x="26" y="27" width="12" height="14" rx="3" fill="#e6b98f"/><path d="M9 28v10" ${T}/>`),
+  'hai-goi': V(`<path d="M24 8h28v26H24z" fill="#c99a63"/><path d="M38 8v26M24 21h28" stroke="#fff" stroke-width="3"/><path d="M10 28h32v28H10z" fill="#e0b681"/><path d="M26 28v28M10 42h32" stroke="#fff" stroke-width="3"/><path d="M26 28q-9-9-10-2t10 2q9-9 10-2t-10 2"/>`),
+  'chen-thuoc': V(`<path d="M7 30h50q0 20-15 26H22Q7 50 7 30z" fill="#f1efe4"/><ellipse cx="32" cy="30" rx="25" ry="7" fill="#4b2f22"/><path d="M13 39h38" stroke="#3a64b0" stroke-width="3"/><path d="M22 18q-5-5 0-11M32 17q-5-5 0-11M42 18q-5-5 0-11" stroke="#6a58a6"/>`),
+  // ---- trong trận
+  luot: V(`<path d="M22 50h30q6 0 6-6 0-6-10-8-8-2-12-12l-13 6q3 9-1 20z" fill="#f3f4f8"/><path d="M22 50h34M36 24l5 9M31 27l5 8"/><path d="M22 50h36v4H22z" fill="#3f7cff"/><path d="M4 26h13M8 36h10M3 46h13" stroke-width="4"/>`),
+  dung: V('<path d="M22 15v34M42 15v34" stroke-width="10"/>'),
+  rang: V('<path d="M32 8l4 1 1 7 6 3 6-4 5 5-4 6 3 6 7 1v8l-7 1-3 6 4 6-5 5-6-4-6 3-1 7h-8l-1-7-6-3-6 4-5-5 4-6-3-6-7-1v-8l7-1 3-6-4-6 5-5 6 4 6-3 1-7z" fill="#b7c6c8"/><circle cx="32" cy="37" r="9" fill="#eaf0ea"/>', 'style="transform:translateY(-4%)"'),
+  ngon: V('<path d="M26 58q-12-12-14-18-1-5 4-5 3 0 8 6V14q0-6 5-6t5 6v16q3-3 6-1 4-2 6 1 6-1 6 6v8q0 8-5 14z" fill="#fff"/><path d="M34 30v6M41 31v6M47 33v5"/>'),
+  chuot: V('<rect x="16" y="8" width="32" height="48" rx="16" fill="#fff"/><path d="M32 8v20h16v-4q0-16-16-16z" fill="#ffc21a"/><path d="M16 28h32M32 8v20"/>'),
+};
+/** Trái tim của HUD: lành thì liền, trật thì nứt đôi. */
+export const TIM = `<svg viewBox="0 0 40 38" aria-hidden="true"><path class="v" d="M20 35Q3 23 3 12.500 3 4 11 4q6 0 9 6 3-6 9-6 8 0 8 8.500Q37 23 20 35z"/><path class="s" d="M9.500 13q0-4 4-4.500"/><path class="n" d="M20 10l-4 7 6 4-5 6 3 8"/></svg>`;
+export const hinh = ten => HINH[ten] || HINH['mieng-cao'];

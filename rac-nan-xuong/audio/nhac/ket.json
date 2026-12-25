@@ -1,0 +1,45 @@
+{
+ "bpm": 80,
+ "nhip": 4,
+ "phach": 4,
+ "chia": 4,
+ "dau": 0.5,
+ "loopStart": 0.5,
+ "loopEnd": 84.5,
+ "dai": 85.0,
+ "giong": "Fa trưởng",
+ "not": [
+  65,
+  67,
+  69,
+  72,
+  74,
+  77,
+  79,
+  81,
+  84,
+  86
+ ],
+ "doan": [
+  {
+   "ten": "Phòng khám buổi sáng",
+   "tu": 0.5
+  },
+  {
+   "ten": "Thầy nằm xuống, khách cũ xếp hàng",
+   "tu": 12.5
+  },
+  {
+   "ten": "Nở ra",
+   "tu": 36.5
+  },
+  {
+   "ten": "Đàn bầu một mình",
+   "tu": 60.5
+  },
+  {
+   "ten": "Khép nhẹ",
+   "tu": 78.5
+  }
+ ]
+}

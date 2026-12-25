@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>RẮC! Phòng khám cột sống quái vật</title><meta name="description" content="Game bắn súng 3D hoạt hình chơi ngay trên trình duyệt, máy tính lẫn điện thoại. Bạn là thầy nắn xương tí hon, vác súng mát-xa bắn mềm từng khớp trên lưng quái vật khổng lồ rồi nhảy lên đạp một cú cho cả cột sống kêu RẮC. Sáu bệnh nhân, sáu trận trùm: thằn lằn văn phòng, rết giao hàng, bọ cạp bế con, người đá, rắn nuốt cục tức, cụ rùa cõng thị trấn. Quái vật không ác, chúng chỉ đau lưng. Trò chơi tiếng Việt, vui, ấm, đã tay.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#04141c"><meta property="og:type" content="website"><meta property="og:title" content="RẮC! Phòng khám cột sống quái vật"><meta property="og:description" content="Bạn là thầy nắn xương tí hon: bắn mềm từng khớp trên lưng quái vật khổng lồ rồi đạp một cú cho cả cột sống kêu RẮC. 6 bệnh nhân, chơi trên điện thoại và máy tính."><meta property="og:url" content="https://tuannor.github.io/rac-nan-xuong/"><meta property="og:image" content="https://tuannor.github.io/assets/play/cover-rac-nan-xuong.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../assets/play/icon-rac-nan-xuong.png"><link rel="apple-touch-icon" href="../assets/play/icon-rac-nan-xuong.png">
+<style>
+html,body{margin:0;height:100%;background:#04141c}
+#nap{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:26px;background:radial-gradient(circle at 50% 44%,#17546a,#0a2b3a 46%,#04141c 86%);color:#c9f6ff;font:700 18px/1.3 "Baloo 2",system-ui,sans-serif;text-align:center;transition:opacity .3s}
+#nap.xong{opacity:0;pointer-events:none}#nap svg{width:min(560px,84vw);height:auto;overflow:visible}
+#nap g g{transform:translateY(var(--y)) rotate(var(--x));transition:transform .32s cubic-bezier(.3,2.2,.5,1)}#nap g g path,#nap g g rect{fill:#ff3355;stroke:#ffd3da;transition:fill .2s,stroke .2s}
+#nap g g.thang{transform:none}#nap g g.thang path,#nap g g.thang rect{fill:#2fe0a5;stroke:#dcfff1}
+#nap button{min-height:48px;padding:8px 22px;border:3px solid #1a1420;border-radius:8px;background:#e6b98f;color:#1a1420;font:inherit}
+#nap small{display:block;max-width:430px;margin:10px auto 0;font-weight:500;font-size:16px;line-height:1.4;color:#a9d9e6}#nap span{max-width:92vw}
+</style></head>
+<body><div id="nap" role="status"><svg viewBox="0 0 520 90" aria-hidden="true"><g stroke-width="2.6" stroke-linejoin="round"></g></svg><span id="napChu">Đang bật hộp đèn…</span></div>
+<script>
+// Màn chờ: mười hai đốt sống đang vẹo, tải tới đâu thẳng tới đó. Tiến độ đo thật theo số byte đã về máy.
+window.NAP=(()=>{const N=12,TONG=1680e3,G=document.querySelector('#nap g'),chu=document.getElementById('napChu'),nap=document.getElementById('nap');let ve=0,k=0,het=false,loi=false;const coi=new Set;
+G.innerHTML=Array.from({length:N},(_,i)=>`<svg x="${i*42+8}" y="14" width="1" height="1" overflow="visible"><g style="--y:${[9,-7,11,-10,6,-9,10,-6,8,-11,7,-8][i]}px;--x:${[-17,14,-11,19,-15,12,-19,16,-12,15,-18,13][i]}deg"><path d="M-5 -10L-9 -27Q-4 -32 1 -27L6 -10ZM-5 10L-9 27Q-4 32 1 27L6 10Z" opacity=".75"/><rect x="-13" y="-12" width="26" height="24" rx="6"/></g></svg>`).join('');
+G.querySelectorAll('svg').forEach(s=>s.setAttribute('y',45));const D=[...G.querySelectorAll('g')];
+const to=v=>{k=Math.max(k,Math.min(1,v));D.forEach((d,i)=>d.classList.toggle('thang',i<Math.round(k*N)))};
+const xem=e=>{if(coi.has(e.name)||/\/audio\//.test(e.name))return;coi.add(e.name);ve+=e.decodedBodySize||9000;to(ve/TONG*.96)};
+try{new PerformanceObserver(l=>l.getEntries().forEach(xem)).observe({type:'resource',buffered:true})}catch{}
+const xong=()=>{if(het)return;het=true;to(1);nap.classList.add('xong');setTimeout(()=>nap.remove(),320)};
+const doi=setInterval(()=>{if(window.RAC&&RAC.ready){clearInterval(doi);xong()}},120);
+setTimeout(()=>{if(!het&&!loi)chu.textContent='Mạng hơi chậm, ngồi thẳng lưng chờ chút nha…'},9000);
+const hong=vi=>{if(het||loi)return;loi=true;const b=document.createElement('button');b.textContent='Thử lại';b.onclick=()=>location.reload();chu.innerHTML=vi?(vi==='cu'?'Trình duyệt này cũ quá, chưa mở được game.':'Máy này chưa mở được hình 3D nên chưa khám được.')+'<small>Thử mở bằng Chrome, Edge hoặc Safari bản mới. Trên máy tính thì vào cài đặt trình duyệt, bật "tăng tốc phần cứng".</small>':'Chưa tải được game.<small>Coi lại mạng giùm rồi bấm thử lại nha.</small>';nap.append(b)};
+addEventListener('error',e=>{if(e.message&&!window.RAC)hong(e.error instanceof SyntaxError?'cu':'')});
+try{const c=document.createElement('canvas').getContext('webgl2');if(!c)hong('khong3d');else c.getExtension('WEBGL_lose_context')?.loseContext()}catch{hong('khong3d')}
+return{xong,hong}})();
+</script>
+<link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/hud.css"><link rel="stylesheet" href="css/man.css">
+<canvas id="cv"></canvas><script type="module" src="js/main.js" onerror="NAP.hong()"></script></body></html>

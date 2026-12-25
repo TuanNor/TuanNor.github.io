@@ -1,0 +1,53 @@
+{
+ "bpm": 175,
+ "nhip": 4,
+ "phach": 4,
+ "chia": 4,
+ "dau": 0.5,
+ "loopStart": 0.5,
+ "loopEnd": 77.3,
+ "dai": 77.8,
+ "giong": "La thứ",
+ "not": [
+  69,
+  72,
+  74,
+  76,
+  79,
+  81,
+  84,
+  86,
+  88
+ ],
+ "doan": [
+  {
+   "ten": "Đèn xanh",
+   "tu": 0.5
+  },
+  {
+   "ten": "A: chạy",
+   "tu": 5.986
+  },
+  {
+   "ten": "Phanh! đèn đỏ",
+   "tu": 27.929
+  },
+  {
+   "ten": "B: giao hàng (ska)",
+   "tu": 30.671
+  },
+  {
+   "ten": "C: trăm bước chân",
+   "tu": 47.129
+  },
+  {
+   "ten": "Phanh! thở dốc",
+   "tu": 58.1
+  },
+  {
+   "ten": "A': vượt đèn vàng",
+   "tu": 60.843
+  }
+ ],
+ "motip": "E5 E5 D5 C5 (3+3+1+1)"
+}
