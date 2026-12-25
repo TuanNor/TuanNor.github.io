@@ -1,0 +1,42 @@
+{
+ "bpm": 72,
+ "nhip": 4,
+ "phach": 4,
+ "chia": 4,
+ "dau": 0.5,
+ "loopStart": 0.5,
+ "loopEnd": 60.5,
+ "dai": 61.0,
+ "giong": "Mi thứ (ngả Son trưởng)",
+ "not": [
+  64,
+  67,
+  69,
+  71,
+  74,
+  76,
+  79,
+  81,
+  83,
+  86,
+  88
+ ],
+ "doan": [
+  {
+   "ten": "Tắt máy",
+   "tu": 0.5
+  },
+  {
+   "ten": "Thở",
+   "tu": 13.833
+  },
+  {
+   "ten": "Trời sáng",
+   "tu": 33.833
+  },
+  {
+   "ten": "Gục xuống bàn",
+   "tu": 53.833
+  }
+ ]
+}

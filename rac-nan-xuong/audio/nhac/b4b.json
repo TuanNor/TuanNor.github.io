@@ -1,0 +1,45 @@
+{
+ "bpm": 63,
+ "nhip": 4,
+ "phach": 4,
+ "chia": 3,
+ "dau": 0.5,
+ "loopStart": 0.5,
+ "loopEnd": 76.69048,
+ "dai": 77.19048,
+ "giong": "Son trưởng",
+ "not": [
+  67,
+  69,
+  71,
+  74,
+  76,
+  79,
+  81,
+  83,
+  86,
+  88
+ ],
+ "doan": [
+  {
+   "ten": "Hò xa dần",
+   "tu": 0.5
+  },
+  {
+   "ten": "Sáo một mình",
+   "tu": 11.929
+  },
+  {
+   "ten": "Bác và chim non",
+   "tu": 38.595
+  },
+  {
+   "ten": "Cùng ngồi nghỉ",
+   "tu": 57.643
+  },
+  {
+   "ten": "Lặng",
+   "tu": 72.881
+  }
+ ]
+}

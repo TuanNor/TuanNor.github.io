@@ -1,0 +1,30 @@
+/* Nền chung: màu, chất liệu, nút. Màn riêng ở man.css, giao diện trong trận ở hud.css.
+   Đỏ, vàng, xanh ngọc chỉ dùng đúng nghĩa: đau, chín, khỏi. Mọi thứ khác lấy từ tường sơn, giấy phiếu, mực tím, miếng cao. */
+:root{
+  --muc:#1a1420; --tim:#35206b; --tim2:#6a58a6;             /* mực đen của game, mực tím viết phiếu */
+  --giay:#eaf0ea; --giay2:#cfdcd3; --ke:#8fb8b2;             /* giấy phiếu khám */
+  --son:#226c74; --son2:#17505a; --voi:#d6e6e0; --voi2:#bdd3cd; /* tường: nửa dưới sơn, nửa trên quét vôi */
+  --cao:#e6b98f; --cao2:#c48a5c; --cao3:#f7dcbf;             /* vải miếng cao dán */
+  --dau:#ff3355; --chin:#ffc21a; --khoi:#2fe0a5; --xq:#c9f6ff; --xn:#04141c;
+  --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px); --sl:env(safe-area-inset-left,0px); --sr:env(safe-area-inset-right,0px);
+  --tua:"Dela Gothic One","Baloo 2",sans-serif; --thuong:"Baloo 2",system-ui,sans-serif; --viet:"Mali","Baloo 2",cursive; --no:"Bangers","Dela Gothic One",Impact,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--xn);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-family:var(--thuong);font-weight:500;color:var(--muc)}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none}
+h1,h2,h3,p{margin:0}
+.an{display:none!important}
+
+/* Nút chính: một miếng cao dán, vải nâu có lỗ thông hơi. */
+.cao{position:relative;min-height:52px;padding:13px 26px 15px;border:3px solid var(--muc);border-radius:11px 13px 10px 14px;background:radial-gradient(circle,rgba(120,70,30,.34) 0 1.3px,transparent 1.8px) 0 0/13px 13px,linear-gradient(174deg,var(--cao3),var(--cao) 70%);box-shadow:0 5px 0 var(--muc);font:400 19px/1.15 var(--tua);color:var(--muc);transform:rotate(-.8deg);transition:transform .07s,box-shadow .07s}
+.cao.to{font-size:clamp(20px,2.4vmin + 11px,30px);min-height:60px;padding:15px 34px 18px}
+.cao:hover{transform:rotate(-.8deg) translateY(-2px);box-shadow:0 7px 0 var(--muc)}
+.cao:active{transform:rotate(-.8deg) translateY(4px) scaleX(1.02);box-shadow:0 1px 0 var(--muc)}
+/* Nút phụ: nhãn giấy dán trên lọ thuốc. */
+.nhan{min-height:46px;padding:9px 18px;border:2.5px solid var(--muc);border-radius:4px;background:var(--giay);font:700 17px/1.2 var(--thuong);color:var(--tim);box-shadow:0 3px 0 var(--muc);transition:transform .07s,box-shadow .07s}
+.nhan:hover{background:#fff}.nhan:active{transform:translateY(3px);box-shadow:0 0 0 var(--muc)}
+.nhan.dang{background:var(--tim);color:#fff}
+/* Nút chữ: việc ít bấm. */
+.nutchu{min-height:44px;padding:8px 14px;border:0;background:none;color:inherit;font:700 16px/1.2 var(--thuong);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px var(--tim)}
