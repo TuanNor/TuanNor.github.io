@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ợ! Cá lớn nuốt cá bé</title>
+<meta name="claude:search" content="Ợ! là game giải đố xây tổ chơi ngay trên trang web: bạn là Tép Riu kẹt trong bụng một con cá, kéo từng cái đuôi cho con vật rơi xuống rồi bắt chúng nuốt lồng nhau, mỗi lớp bụng nhân thêm sức ợ, đủ sức thì được ợ ra ngoài. Có 9 vật chủ, mẹt hàng giữa đường, bảo bối, 40 thế câu đố và sổ sưu tầm đuôi. Hình kiểu tranh khắc gỗ Đông Hồ, nhạc hề chèo, chơi bằng chuột hoặc một ngón tay trên điện thoại.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f1e4c8">
+<meta name="description" content="Bạn là Tép Riu kẹt trong bụng một con cá. Cho cả đám trong bụng nuốt lồng nhau, mỗi lớp bụng nhân đôi sức ợ, đủ sức là được ợ ra ngoài. Chơi trên máy tính và điện thoại.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ợ! Cá lớn nuốt cá bé">
+<meta property="og:description" content="Bạn là Tép Riu kẹt trong bụng một con cá. Cho cả đám trong bụng nuốt lồng nhau, mỗi lớp bụng nhân đôi sức ợ, đủ sức là được ợ ra ngoài. Chơi trên máy tính và điện thoại.">
+<meta property="og:url" content="https://tuannor.github.io/o-ca-lon-nuot-ca-be/">
+<meta property="og:image" content="https://tuannor.github.io/assets/play/cover-o-ca-lon-nuot-ca-be.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/lalezar-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/lalezar-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/nen.css">
+<link rel="stylesheet" href="css/bia.css">
+<link rel="stylesheet" href="css/man.css">
+<link rel="stylesheet" href="css/to.css">
+</head>
+<body data-man="bia">
+<canvas id="san" aria-label="Trong bụng vật chủ: kéo đuôi, cho con to nuốt con nhỏ"></canvas>
+
+<!-- Bìa có sẵn chữ trong HTML để hiện ngay, trước khi hình và nhạc tải xong -->
+<main id="bia">
+  <canvas id="bia-ve" aria-hidden="true"></canvas>
+  <div class="bia-ten">
+    <h1 class="logo" aria-label="Ợ! Cá lớn nuốt cá bé"><span class="logo-tam" aria-hidden="true">Ợ!</span><canvas id="bia-logo" hidden></canvas></h1>
+    <p class="ten-phu lz">Cá lớn nuốt cá bé</p>
+    <p class="khauhieu">Có hai lối ra. Cố mà đi lối trên.</p>
+  </div>
+  <div class="bia-to" aria-hidden="true"></div>
+  <nav class="bia-nut" id="bia-nut" aria-label="Chọn cách chơi"><p class="phu" id="bia-cho">Đang cạy miệng cá…</p></nav>
+  <div class="bia-goc" id="bia-goc"></div>
+</main>
+
+<div id="to"></div>
+<div id="loinhan" role="status" aria-live="polite"></div>
+<noscript><p style="position:fixed;inset:auto 0 0;padding:16px;text-align:center">Trò này cần bật JavaScript mới chạy được.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

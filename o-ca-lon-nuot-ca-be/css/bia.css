@@ -1,0 +1,37 @@
+/* BÌA: tranh nền + tổ sống ở giữa, chữ và nút là DOM để hiện ngay và đọc được */
+#bia{position:fixed;inset:0;z-index:5;display:grid;overflow:hidden;
+  padding:calc(var(--t) + 10px) calc(var(--ph) + 16px) calc(var(--d) + 14px) calc(var(--tr) + 16px);
+  grid-template:"ten" auto "to" minmax(0,1fr) "nut" auto/minmax(0,1fr);justify-items:center}
+body:not([data-man=bia]) #bia{display:none}
+#bia-ve{position:absolute;inset:0;width:100%;height:100%}
+.bia-ten{grid-area:ten;position:relative;text-align:center;display:grid;justify-items:center}
+.logo{position:relative;height:min(23vh,190px);aspect-ratio:1;display:grid;place-items:center}
+.logo canvas{width:100%;height:100%}
+.logo-tam{font-size:min(17vh,140px);line-height:1;color:var(--son)}
+.cohinh .logo-tam{display:none}
+.ten-phu{font-size:clamp(1.5rem,6.6vw,2.2rem);line-height:1.05;margin-top:-.1em}
+.khauhieu{font-size:1.05rem;padding:.1em .8em}
+.bia-to{grid-area:to;width:100%;height:100%;position:relative;cursor:pointer}
+.bia-nut{grid-area:nut;position:relative;width:100%;max-width:430px;display:grid;gap:10px;justify-items:stretch;text-align:center}
+.bia-nut .lon{min-height:66px;font-size:1.75rem;flex-direction:column;gap:0}
+.bia-hang{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.bia-hang:has(>:nth-child(4)){grid-template-columns:1fr 1fr}      /* có chuyến dở thì thêm nút thứ tư: xếp 2×2 */
+.phu-n{flex-direction:column;gap:1px;min-height:58px;padding:.4em .35em .3em;font-size:1.16rem}
+.phu-n small{font-size:.875rem;line-height:1.05}
+.bia-goc{position:absolute;top:calc(var(--t) + 10px);right:calc(var(--ph) + 12px)}
+
+/* ngang: tổ sống bên trái, chữ và nút bên phải */
+@media(min-aspect-ratio:1/1){
+  #bia{grid-template:"to ten" minmax(0,1fr) "to nut" auto/minmax(0,1.35fr) minmax(300px,1fr);column-gap:3vw;padding-right:calc(var(--ph) + 5vw);padding-bottom:calc(var(--d) + 5vh)}
+  .bia-ten{align-self:center}
+  .logo{height:min(38vh,320px)}.logo-tam{font-size:min(28vh,230px)}
+  .ten-phu{font-size:clamp(1.6rem,3.2vw,3rem)}.khauhieu{font-size:clamp(1rem,1.35vw,1.3rem)}
+  .bia-nut{max-width:460px}
+}
+@media(orientation:landscape) and (max-height:520px){
+  #bia{grid-template-columns:minmax(0,1fr) minmax(330px,1fr);padding-block:calc(var(--t) + 8px) calc(var(--d) + 10px);column-gap:12px;padding-right:calc(var(--ph) + 20px)}
+  .logo{height:min(32vh,130px)}.logo-tam{font-size:26vh}
+  .ten-phu{font-size:1.5rem}
+  .bia-nut{gap:7px}.bia-nut .lon{min-height:54px;font-size:1.45rem}.phu-n{min-height:48px;font-size:1.05rem}
+  .bia-hang{gap:7px}
+}
