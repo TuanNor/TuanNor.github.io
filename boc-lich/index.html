@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Bóc Lịch</title>
+<meta name="description" content="Bạn ngồi tù vì xé một tờ lịch của nhà hàng xóm. Muốn mãn hạn thì xé tiếp: gom cùng một thứ, nối ngày liền, rồi giật dây bóc cả tường. Chơi ngay trên máy tính và điện thoại.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bóc Lịch">
+<meta property="og:description" content="Bạn ngồi tù vì xé một tờ lịch của nhà hàng xóm. Muốn mãn hạn thì xé tiếp: gom cùng một thứ, nối ngày liền, rồi giật dây bóc cả tường. Chơi ngay trên máy tính và điện thoại.">
+<meta property="og:url" content="https://tuannor.github.io/boc-lich/">
+<meta property="og:image" content="https://tuannor.github.io/assets/play/cover-boc-lich.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/play/icon-boc-lich.png">
+<meta name="theme-color" content="#2b2622">
+<style>
+  :root { --le-tren: env(safe-area-inset-top, 0px); --le-duoi: env(safe-area-inset-bottom, 0px); --le-trai: env(safe-area-inset-left, 0px); --le-phai: env(safe-area-inset-right, 0px); }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #2b2622; overscroll-behavior: none; }
+  #san { position: fixed; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  #gd { position: fixed; inset: 0; pointer-events: none; color: #f3ead6; font: 15px/1.4 system-ui; } #gd button { pointer-events: auto; }
+  /* MÀN CHỜ: một cuốn lịch treo tường, cứ nạp xong một chặng thì xé một tờ, từ thứ Hai tới Chủ Nhật. Vẽ bằng chữ và khối màu nên hiện ngay, không đợi tệp nào. */
+  #cho { position: fixed; inset: 0; z-index: 99; display: grid; place-content: center; justify-items: center; gap: 22px; background: #e9a92f radial-gradient(circle at 50% 42%, #f4c04d, #e0992a 75%); color: #4a2f12; font: 600 16px/1.35 Georgia, 'Times New Roman', serif; transition: opacity .26s; }
+  #cho.tat { opacity: 0; pointer-events: none; }
+  #cho .xapCho { position: relative; width: 164px; height: 204px; background: #b9b2a2; border-radius: 3px; box-shadow: 0 10px 22px rgba(70, 40, 0, .38), 4px 5px 0 -1px #cfc8b8, 7px 9px 0 -2px #bdb6a6; }
+  #cho .kepCho { position: absolute; left: -7px; right: -7px; top: -9px; height: 15px; z-index: 3; border-radius: 3px; background: linear-gradient(#cfd6da, #8d979d); box-shadow: 0 2px 4px rgba(0, 0, 0, .35); }
+  #cho .toCho { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; background: #f7f0df; color: var(--m); clip-path: polygon(0 0, 100% 0, 100% 97.5%, 94% 100%, 87% 98%, 79% 99.6%, 70% 97.6%, 61% 99.8%, 52% 98%, 43% 100%, 35% 97.8%, 26% 99.7%, 17% 98.1%, 9% 100%, 0 98%); }
+  #cho .toCho b { width: 100%; padding: 14px 0 9px; background: var(--m); color: #fbf4e4; text-align: center; font-size: 19px; letter-spacing: .4px; }
+  #cho .toCho i { font: 700 96px/1.28 Georgia, 'Times New Roman', serif; }
+  #cho .toCho:not(.roi) { transform-origin: 50% 0; animation: thoCho 1.5s ease-in-out infinite alternate; } @keyframes thoCho { from { transform: skewX(-.5deg); } to { transform: skewX(1.1deg) scaleY(.994); } }
+  #cho .toCho.roi { z-index: 2; animation: roiCho .46s cubic-bezier(.45, .05, .8, .45) forwards; } @keyframes roiCho { 18% { transform: rotate(-3deg) translateY(4px); } to { transform: translate(46px, 78vh) rotate(38deg); } }
+  #cho p { margin: 0; min-height: 1.35em; padding: 0 20px; text-align: center; } #cho button { font: inherit; padding: 9px 20px; border: 0; border-radius: 4px; background: #c4281f; color: #fff6e4; cursor: pointer; }
+  @media (max-height: 380px) { #cho { gap: 12px; } #cho .xapCho { transform: scale(.72); margin: -26px 0; } }
+  @media (prefers-reduced-motion: reduce) { #cho .toCho:not(.roi) { animation: none; } #cho .toCho.roi { animation: none; display: none; } }
+</style>
+</head>
+<body><div id="san"></div><div id="gd"></div>
+<div id="cho" role="status"><div class="xapCho"><span class="kepCho"></span></div><p>Đang treo lịch lên tường…</p></div>
+<script>
+// Màn chờ báo tiến độ THẬT: 1 trang mở · 2 mã đã chạy · 3 phông chữ · 4, 5 hình về dần · 6 sân khấu dựng xong · 7 khung hình đầu tiên. main.js gọi __cho.toi(n), __cho.xong(), __cho.hong().
+(function () {
+  var THU = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ Nhật'], MAU = ['#4b5866', '#1f5ca9', '#2b7b40', '#6a3c99', '#cf6a17', '#b1266c', '#c4281f'], DU = 29;
+  var cho = document.getElementById('cho'), xap = cho.querySelector('.xapCho'), chu = cho.querySelector('p'), dang = 0, muon = 1, to = null, dem = 0, hen = 0, het = null, tat = false;
+  function dat(n) { var t = document.createElement('div'); t.className = 'toCho'; t.style.setProperty('--m', MAU[n - 1]); t.innerHTML = '<b>' + THU[n - 1] + '</b><i>' + n + '</i>'; xap.insertBefore(t, xap.firstChild); return t; }
+  function buoc() { hen = 0; if (tat) return; if (dang < muon) { var cu = to; dang++; to = dat(dang); if (cu) { cu.classList.add('roi'); setTimeout(function () { cu.remove(); }, 480); } hen = setTimeout(buoc, het ? 60 : 150); } else if (het) dep(); }
+  function dep() { tat = true; cho.classList.add('tat'); setTimeout(function () { cho.remove(); }, 300); het(); }
+  function toi(n) { if (n > muon) muon = Math.min(7, n); if (!hen) buoc(); }
+  try { new PerformanceObserver(function (l) { l.getEntries().forEach(function (e) { if (/\.webp/.test(e.name)) dem++; }); if (tat || !dem) return; chu.textContent = 'Đang dán tường: ' + dem + ' mẩu giấy'; if (dang >= 3 || muon >= 3) toi(dem > DU * 0.66 ? 5 : dem > DU * 0.33 ? 4 : 3); }).observe({ type: 'resource', buffered: true }); } catch (e) { /* máy cũ: vẫn xé tờ theo các chặng khác */ }
+  window.__cho = { toi: toi, xong: function (ngay) { if (tat) return; if (ngay) { tat = true; cho.remove(); return; } het = function () {}; toi(7); if (!hen) buoc(); }, hong: function () { if (tat) return; chu.textContent = 'Lịch chưa treo lên được. Mạng có thể đang chập chờn.'; if (!cho.querySelector('button')) { var b = document.createElement('button'); b.textContent = 'Treo lại'; b.onclick = function () { location.reload(); }; cho.appendChild(b); } } };
+  toi(1); setTimeout(function () { if (!tat && muon < 6) chu.textContent = 'Mạng hơi chậm, vẫn đang treo lịch…'; }, 15000);
+})();
+</script>
+<script src="game.js" onerror="__cho.hong()"></script></body>
+</html>
