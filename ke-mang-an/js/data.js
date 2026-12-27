@@ -1,11 +1,11 @@
-// ===== DỮ LIỆU: số liệu lấy từ GDD Kẻ Mang Án v1.0 =====
+// ===== DỮ LIỆU: số liệu lấy từ GDD Kẻ Mang Án v1.2 =====
 const HE={thanh:{n:'Thánh',c:'#e9dcae'},hoa:{n:'Hỏa',c:'#d9703a'},loi:{n:'Lôi',c:'#9fb7e8'},am:{n:'Ám',c:'#9a78b8'},doc:{n:'Độc',c:'#8fa84e'},huyet:{n:'Huyết',c:'#b8434f'},bang:{n:'Băng',c:'#8ecbd6'}};
 // phản ứng: sec = sát thương tính bằng số giây đánh thường của vũ khí kích nổ
 const REACT={
  'bang>hoa':{n:'Tan Băng',sec:2},'hoa>bang':{n:'Sốc Nhiệt',sec:.5,stun:1},'doc>hoa':{n:'Nổ Khí Độc',sec:1.5,aoe:80},
  'huyet>doc':{n:'Nhiễm Trùng',sec:2,dot:5},'huyet>bang':{n:'Máu Đông',sec:.5,root:1},'thanh>loi':{n:'Sấm Phán Xét',sec:1,the:60},
  'bang>loi':{n:'Dẫn Điện',sec:.8,chain:2},'am>thanh':{n:'Soi Tội',sec:1.2,no:10},'huyet>am':{n:'Khát Máu',sec:1,buff:2},'thanh>hoa':{n:'Lửa Thanh Tẩy',sec:1.5,keep:3}};
-// rate đòn/giây, the mòn Thế, no Nộ mỗi đòn, r tầm; dmg đặt theo 16 sát thương/giây (nhóm Phụ 13)
+// rate đòn/giây, the mòn Thế, no Nộ mỗi đòn, r tầm; sát thương gốc ở DMG, theo KMA_05 mục 6.15
 const WEAPONS={
  kiem:{n:'Kiếm Hành Hương',he:'thanh',rate:1.6,the:10,no:2,r:66,pt:8,m:'STR',s:'DEX',shape:'sword',core:'Hợp Xướng Thánh',d:'Mục tiêu có Dấu ấn bị vũ khí khác đánh trúng thì cộng tầng; đủ 3 tầng nổ Thập Tự Giáng.',A:'Chữ Thập',B:'Hạ Kiếm Thánh',U:'Thập Tự Thánh'},
  giao:{n:'Giáo Lữ Khách',he:'hoa',rate:1.4,the:11,no:2.5,r:96,pt:9,m:'DEX',s:'STR',shape:'spear',core:'Vết Ghim',d:'Ném Giáo ghim mục tiêu: chịu thêm sát thương từ mọi nguồn.',A:'Đâm Thẳng',B:'Ném Giáo',U:'Mưa Giáo'},
@@ -21,8 +21,9 @@ const WEAPONS={
  cung:{n:'Cung Dài Thánh Đường',he:'loi',rate:1.4,the:6,no:1,r:0,pt:9,m:'DEX',s:'POT',shape:'bow',phu:1,reg:1,core:'Chuông Ngân',d:'Tên trúng mục tiêu có Dấu ấn cộng Tiếng; đủ 5 thì ngân.',A:'Tên Chuông',B:'Mũi Gió',U:'Chuông Mưa Tên'},
  phi:{n:'Phi Đao Khinh Miệt',he:'am',rate:2,the:4,no:.8,r:0,pt:6,m:'DEX',s:'POT',shape:'knife',phu:1,reg:.8,core:'Lưỡi Cắm',d:'Lưỡi trúng cắm lại; Đao Ghim giật nổ tất cả.',A:'Ném Ba Lưỡi',B:'Đao Ghim',U:'Thư Trăm Lưỡi'},
  bay:{n:'Bẫy Kẹp Bàn Tiệc',he:'doc',rate:1,the:10,no:2,r:48,pt:12,m:'WIL',s:'LUK',shape:'trap',phu:1,reg:.5,core:'Dư Vị',d:'Mỗi bẫy bắt trúng làm bẫy sau mạnh hơn.',A:'Đặt Bẫy',B:'Nhử Mồi',U:'Bàn Tiệc Cuối'}};
-for(const k in WEAPONS){const w=WEAPONS[k];w.id=k;w.dmg=(w.phu?13:16)/w.rate}
-const STATS={STR:'Sát thương vũ khí dùng STR',DEX:'Tốc độ đánh, chạy, hồi lướt',VIT:'+12 HP mỗi điểm',DEF:'Giảm sát thương nhận',POT:'Tích hệ và cơ chế nhanh hơn',WIL:'Năng lượng và tích Nộ',LUK:'+0,8% vàng mỗi điểm'};
+const DMG={kiem:9,giao:11.5,khien:11,truong:24,riu:16.5,roi:7.5,song:7,moc:13,dao:9,kim:6.5,luoi:9.5,cung:8.5,phi:6.5,bay:8.5};
+for(const k in WEAPONS){const w=WEAPONS[k];w.id=k;w.dmg=DMG[k]}
+const STATS={STR:'Sát thương vũ khí dùng STR',DEX:'Tốc độ đánh, chạy, hồi lướt',VIT:'+3 HP mỗi điểm',DEF:'Giảm sát thương nhận',POT:'Tích hệ và cơ chế nhanh hơn',WIL:'Năng lượng và tích Nộ',LUK:'+0,8% vàng mỗi điểm'};
 const NODES={ // cây kỹ năng rút gọn cho khu 1; mỗi ô 1 Ấn Sám Hối
  skB:['Skill B','Mở skill thứ hai của mọi vũ khí'],ult:['Ult','Mở ult của mọi vũ khí'],nhay:['Nhảy Đôi','Nhảy thêm một lần trên không'],dash:['Lướt Kép','+1 lượt lướt'],
  sam:['Lời Thú Nhận Ngắn','Sám Hối nhanh hơn 25%'],binh:['Nước Chuông Đầy','Bình Thánh Thủy hồi thêm 10%'],env:['Bước Cẩn Trọng','Giảm 20% sát thương bẫy'],ne:['Né Hoàn Hảo','Lướt sát đòn làm chậm thời gian'],phan:['Phản Đòn Mở Rộng','Cửa sổ parry dài hơn 0,08 giây (sau 1 boss)']};

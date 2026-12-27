@@ -6,6 +6,8 @@ Tác giả: Tuấn (TuanNor), Game Designer
 
 Bản chơi thử: [tuannor.github.io/ke-mang-an](https://tuannor.github.io/ke-mang-an/)
 
+Bảng tính sát thương và cân bằng: [Bang_Tinh_Ke_Mang_An.xlsx](https://tuannor.github.io/ke-mang-an/docs/Bang_Tinh_Ke_Mang_An.xlsx)
+
 ![Kẻ Mang Án đỡ trượng của hoàng đế Aurelian trong Sảnh Ngai Vàng.](img/bia.jpg)
 
 ## 1. Tóm tắt
@@ -121,14 +123,14 @@ Thanh Thế làm cho phòng thủ giỏi cũng là một cách tấn công. Ngư
 
 Nộ tăng khi đánh trúng, đỡ và né sát đòn. Nó dùng được cho hai việc:
 
-- **Sám Hối:** tốn 30 Nộ, giữ nút 0,8 giây, hồi 25% máu. Bị đánh trúng giữa chừng thì mất cả Nộ lẫn lượt hồi.
+- **Sám Hối:** tốn 30 Nộ, giữ nút 0,8 giây, hồi 25% máu. Bị đánh trúng giữa chừng thì mất Nộ đã tốn. Trong một trận mini boss hoặc trùm chỉ Sám Hối được 3 lần.
 - **Ult:** tốn 100 Nộ, là đòn mạnh nhất của vũ khí đang cầm.
 
-Người chơi luôn phải cân nhắc giữa an toàn lúc này và lợi thế lớn hơn về sau. Bình Thánh Thủy có 2 lượt, đầy lại khi nghỉ, là đường lui cho người chưa kịp tích Nộ.
+Người chơi luôn phải cân nhắc giữa an toàn lúc này và lợi thế lớn hơn về sau. Bình Thánh Thủy có 2 lượt, đầy lại khi nghỉ, là đường lui cho người chưa kịp tích Nộ. Giới hạn 3 lần giữ cho trận trùm luôn có thể thua: hồi máu mua thêm thời gian để học đòn, không thay được việc né đòn.
 
 ### 6.5 Mang hai món, đổi ngay trong trận
 
-Người chơi mang một cặp vũ khí và đổi qua lại bất cứ lúc nào. Mỗi món có hai chiêu, một Ult và một cơ chế riêng mở ở cấp 5. Đổi vũ khí sau khi đã đánh trúng ít nhất 3 đòn sẽ được thưởng Nộ, Năng lượng và một hiệu ứng ngắn. Nhờ điều kiện này, đổi liên tục mà không đánh thì không được gì.
+Người chơi mang một cặp vũ khí và đổi qua lại bất cứ lúc nào. Mỗi món có hai chiêu, một Ult và một cơ chế riêng mở ở cấp 5. Đổi vũ khí sau khi đã đánh trúng ít nhất 3 đòn sẽ được 4 Nộ, 15 Năng lượng và 3 giây gây thêm 20% sát thương, kèm một hiệu ứng riêng của vũ khí vừa cầm lên. Mỗi vũ khí chờ 7 giây mới thưởng lại, nên đổi liên tục mà không đánh thì không được gì.
 
 | Hệ | Vũ khí | Cơ chế riêng |
 |---|---|---|
@@ -151,8 +153,8 @@ Người chơi mang một cặp vũ khí và đổi qua lại bất cứ lúc n�
 
 ![Kích Lửa Thanh Tẩy lên Cận Vệ Bất Khả Sai](img/phan-ung.jpg)
 
-1. Mỗi đòn trúng làm đầy dần biểu tượng hệ cạnh thanh máu của địch, mất khoảng 8 giây đánh liên tục.
-2. Khi đầy, địch nhiễm hệ trong 6 giây và chịu tác dụng riêng, ví dụ hệ Băng làm chậm.
+1. Mỗi đòn trúng làm đầy dần biểu tượng hệ cạnh thanh máu của địch, mất khoảng 8 giây đánh liên tục. Mỗi vũ khí có vòng riêng, nên đổi vũ khí không làm mất phần đã tích.
+2. Khi đầy, địch nhiễm hệ trong 8 giây và chịu tác dụng riêng, ví dụ hệ Băng làm chậm.
 3. Trong lúc đó, **chiêu** của một vũ khí khác hệ trúng địch sẽ kích phản ứng, nếu hai hệ hợp nhau.
 
 Đòn thường không kích phản ứng, nên người chơi luôn chủ động chọn lúc nổ. Khi vũ khí còn lại đang sẵn sàng kích nổ, biểu tượng hệ nhấp nháy để báo.
@@ -174,13 +176,47 @@ Người chơi mang một cặp vũ khí và đổi qua lại bất cứ lúc n�
 
 Thứ tự có ý nghĩa: Băng trước Hỏa sau gây sát thương lớn, còn Hỏa trước Băng sau gây choáng. Hai vũ khí cùng hệ không có phản ứng, bù lại tích hệ nhanh hơn 30%.
 
-### 6.7 Giữ cân bằng
+### 6.7 Sát thương được tính thế nào
+
+> **Sát thương một đòn = Sát thương gốc × Chỉ số × Cấp vũ khí × Tình huống × Buff**
+
+| Thành phần | Cách tính | Ví dụ |
+|---|---|---|
+| Sát thương gốc | Riêng từng vũ khí, bảng dưới | Kiếm Hành Hương: 9 |
+| Chỉ số | 70% theo chỉ số chính, 30% theo chỉ số phụ; càng nhiều điểm thì mỗi điểm thêm càng ít | Chính 11, phụ 9: ×1,31 |
+| Cấp vũ khí | +1% mỗi cấp | Cấp 5: ×1,04 |
+| Tình huống | Phá Thế ×1,3 lên trùm và ×1,5 lên mini boss, đánh lúc trùm sơ hở ×1,3, chiêu gặp đúng trạng thái | Hạ Kiếm Thánh lên mục tiêu đã đánh dấu: 340% thay vì 240% |
+| Buff | Vừa đổi vũ khí: ×1,2 trong 3 giây | |
+
+Không có số ngẫu nhiên và không có chí mạng, nên người chơi luôn đoán trước được đòn của mình.
+
+| Vũ khí | Sát thương gốc | Đòn/giây | Sát thương/giây | Tầm | Vì sao đặt như vậy |
+|---|---|---|---|---|---|
+| Kiếm Hành Hương | 9 | 1,6 | 14,4 | 2 m | Cơ chế riêng mạnh nên đòn thường nhẹ hơn |
+| Giáo Lữ Khách | 11,5 | 1,4 | 16,1 | 3 m | Mốc chuẩn, đánh từ xa hơn kiếm |
+| Khiên Thập Tự | 11 | 1,5 | 16,5 | 1,6 m | Chậm mà chắc, sát thương lớn đến sau khi đỡ |
+| Vương Trượng Ngai Vàng | 24 | 0,7 | 16,8 | 2,4 m | Đòn nặng nhất, mòn Thế nhanh nhất |
+| Rìu Kho Vô Tận | 16,5 | 1,0 | 16,5 | 2,2 m | Đòn thường tích điểm để xả một nhát |
+| Kiếm Roi Hoa Hồng | 7,5 | 1,8 | 13,5 | 3,2 m | Tầm dài và nở hoa liên tục nên đòn nhẹ |
+| Song Đoản Kiếm Gương Vỡ | 7 | 2,4 | 16,8 | 1,5 m | Đánh sát, nhanh |
+| Móc Xích Đầu Bụng | 13 | 1,3 | 16,9 | 3,5 m | Tầm dài nhất nhóm cận chiến |
+| Đao Hành Quyết | 9 | 1,4 | 12,6 | 2,2 m | Nhát kết rất nặng nên đòn thường nhẹ nhất |
+| Kim Găm Ru Ngủ | 6,5 | 3,0 | 19,5 | 1,2 m | Phải đứng sát nên được bù cao nhất |
+| Lưỡi Hư Vô | 9,5 | 1,6 | 15,2 | 2,2 m | Mạnh dần theo vũ khí đi cùng |
+| Cung Dài Thánh Đường | 8,5 | 1,4 | 11,9 | 16 m | Đánh từ xa, an toàn |
+| Phi Đao Khinh Miệt | 6,5 | 2,0 | 13,0 | 10 m | Đánh từ xa, cắm dao rồi giật nổ |
+| Bẫy Kẹp Bàn Tiệc | 8,5 | 1,0 | 8,5 | 1,4 m | Đòn thường yếu, thêm bẫy 11 sát thương |
+
+Mốc chung là 16 sát thương mỗi giây. Vũ khí lệch khỏi mốc để bù cho cơ chế riêng và độ nguy hiểm khi dùng. Thước đo cân bằng là **cả cặp vũ khí trong một trận trùm**, không phải riêng đòn thường.
+
+### 6.8 Giữ cân bằng
 
 - Một phản ứng gây tối đa 2% máu trùm hoặc 5% máu mini boss, và chỉ lặp lại lên cùng mục tiêu sau 8 giây.
-- Toàn bộ phần hệ chiếm trung bình khoảng 10% tổng sát thương, cao nhất dưới 17%. Vũ khí và người cầm nó vẫn là phần chính.
+- Cặp vũ khí có phản ứng nhận trung bình 4,6% tổng sát thương từ hệ, cao nhất 10,1%. Vũ khí và người cầm nó vẫn là phần chính.
+- Vụ nổ của cơ chế riêng gây tối đa 3% máu trùm mỗi lần.
 - Không kẻ địch nào kháng riêng một hệ, để không cặp vũ khí nào bị loại ngay từ ngoài trận.
 
-### 6.8 Tiến trình nhân vật
+### 6.9 Tiến trình nhân vật
 
 | Hệ thống | Cho người chơi | Nguyên tắc |
 |---|---|---|
@@ -192,13 +228,13 @@ Thứ tự có ý nghĩa: Băng trước Hỏa sau gây sát thương lớn, cò
 
 Mỗi chỉ số gắn với một khu và được khu đó thử thách. Ví dụ, khu của Kiêu ngạo thử khả năng chịu đòn, còn khu của Đố kỵ phản lại những trạng thái người chơi gây ra.
 
-### 6.9 Ngã xuống
+### 6.10 Ngã xuống
 
 Khi ngã, người chơi tỉnh lại ở Chuông Nhỏ gần nhất. Tại chỗ ngã còn lại một **Bóng Án** giữ toàn bộ vàng đang mang. Mỗi lần ngã cũng thêm một bậc Án Khu, giảm 4% máu tối đa và cộng dồn tới 5 bậc. Hạ Bóng Án thì lấy lại vàng và bớt một bậc.
 
 Hình phạt đủ nặng để người chơi thận trọng, nhưng luôn có đường gỡ. Vàng gửi ở Chuông Nhỏ không bao giờ mất. Bóng Án của người ngã trong phòng trùm đứng ở cửa, nên không ai phải đánh nó giữa trận.
 
-### 6.10 Tha hoặc Giết
+### 6.11 Tha hoặc Giết
 
 | | Tha | Giết |
 |---|---|---|
@@ -289,18 +325,48 @@ Khu 1 có gai sàn, tường bắn tên, lưỡi con lắc, sàn sập, dây chu
 
 ### Kiểm chứng cân bằng
 
-Độ khó được kiểm bằng người chơi giả lập chạy trên đúng luật của game. Mỗi người chơi giả lập có một xác suất trả lời đúng khi địch ra đòn. Bảng dưới là kết quả với cùng chỉ số và cùng cặp Kiếm và Giáo, mỗi dòng 40 trận.
+Cân bằng được kiểm bằng hai phép thử với người chơi giả lập. Mỗi người chơi giả lập có một xác suất trả lời đúng khi địch ra đòn. Toàn bộ số liệu nằm trong [bảng tính Excel](https://tuannor.github.io/ke-mang-an/docs/Bang_Tinh_Ke_Mang_An.xlsx).
+
+#### Phép thử 1: khu 1 trên bản chơi thử
+
+Đánh Aurelian ngay trong bản chơi thử, cùng chỉ số và cùng cặp Kiếm và Giáo, mỗi dòng 40 trận.
 
 | Tỉ lệ trả lời đúng đòn | Thắng Aurelian | Thời gian trung bình của trận thắng | Máu còn lại khi thắng |
 |---|---|---|---|
-| 20% | 15% | 191 giây | 35% |
-| 40% | 53% | 173 giây | 48% |
-| 60% | 93% | 165 giây | 54% |
-| 80% | 98% | 154 giây | 61% |
+| 20% | 0% | Không có | Không có |
+| 40% | 5% | 84 giây | 21% |
+| 50% | 15% | 86 giây | 33% |
+| 60% | 47% | 88 giây | 51% |
+| 80% | 97% | 95 giây | 63% |
 
-- **Kỹ năng quyết định kết quả.** Chỉ số không đổi, riêng khả năng đọc đòn đưa tỉ lệ thắng từ 15% lên 98%. Đây là phép thử của trụ cột thứ nhất.
-- **Mini boss là bài luyện, không phải bức tường.** Người chơi giả lập ở mức 40% thắng từ 88% đến 100% số trận mini boss, mỗi trận khoảng 26 đến 45 giây.
-- **Vũ khí nào cũng đi hết được khu.** Cả 14 vũ khí đều hạ được Aurelian trong mô phỏng.
+- **Kỹ năng quyết định kết quả.** Chỉ số không đổi, riêng khả năng đọc đòn đưa tỉ lệ thắng từ 0% lên 97%. Đây là phép thử của trụ cột thứ nhất.
+- **Mini boss là bài luyện, không phải bức tường.** Ở mức 40%, người chơi giả lập thắng từ 90% đến 100% số trận mini boss, mỗi trận khoảng 18 đến 27 giây.
+- **Vũ khí nào cũng đi hết được khu.** Cả 14 vũ khí đều hạ được Aurelian.
+
+#### Phép thử 2: 88 cặp vũ khí với mọi trùm
+
+Một mô hình rút gọn của trận đánh, dùng đúng công thức và bộ chiêu của tài liệu thiết kế, cho cả 88 cặp vũ khí hợp lệ đánh từng trùm hàng trăm trận.
+
+| Trùm | Máu | Sát thương mỗi đòn | Thời gian hạ (người chơi khá) | Người mới thắng | Người chơi khá thắng |
+|---|---|---|---|---|---|
+| Aurelian | 2.200 | 22 | 102 giây | 47% | 100% |
+| Mammon | 2.600 | 24 | 110 giây | 33% | 100% |
+| Seraphine | 2.800 | 28 | 97 giây | 73% | 100% |
+| Invidia | 3.200 | 33 | 100 giây | 66% | 100% |
+| Gulaar | 4.000 | 42 | 105 giây | 80% | 100% |
+| Kharon | 3.800 | 38 | 89 giây | 68% | 100% |
+| Somnus | 4.400 | 50 | 103 giây | 95% | 100% |
+| Hỗn Độn | 6.000 | 40 | 143 giây | 34% | 100% |
+
+"Người mới" né được 68% số đòn, "người chơi khá" né được 82%. Somnus dễ né nhất vì đánh chậm nhất game; bù lại mỗi đòn của hắn đau nhất.
+
+![Độ khó từng trùm theo tỉ lệ né đòn](img/do-kho-trum.png)
+
+![Mỗi cặp vũ khí hạ trùm nhanh hay chậm hơn cặp giữa bảng](img/can-bang-88-cap.png)
+
+- **86 trong 88 cặp nằm trong khoảng 15%** so với cặp giữa bảng. Cặp nhanh nhất hơn 18%, cặp chậm nhất kém 14%, và không cặp nào không thắng nổi.
+- **Đổi vũ khí có lợi thật.** Dùng cả hai vũ khí gây nhiều hơn 12% đến 20% sát thương so với cầm mãi cây mạnh hơn, và người càng giỏi càng hưởng nhiều.
+- **Không nguồn sát thương nào lấn át.** Đòn thường 31%, chiêu 39%, Ult 15%, cơ chế riêng 13%, phần còn lại là hệ.
 
 Người chơi giả lập đo được độ khó tương đối, không đo được cảm giác hồi hộp hay sự nản lòng của người thật.
 
@@ -337,7 +403,7 @@ Mỗi tiếng động dựng theo chất liệu của vật: đá khô và ngắ
 
 Game khó vì đối thủ, không khó vì nút bấm. Người chơi điều khiển bằng bàn phím và chuột, tay cầm, hoặc cảm ứng trên bản web; các thông số cảm giác tay ở mục 6.2.
 
-Trên màn hình: thanh máu, thanh Nộ, hai ô vũ khí đang mang, số lượt Bình Thánh Thủy; trên kẻ địch mạnh có thêm thanh Thế và biểu tượng hệ đang tích.
+Trên màn hình: thanh máu, thanh Nộ, hai ô vũ khí đang mang, số lượt Bình Thánh Thủy, số lần Sám Hối còn lại khi vào trận lớn; trên kẻ địch mạnh có thêm thanh Thế và hai biểu tượng hệ đang tích.
 
 ## 11. Phạm vi
 

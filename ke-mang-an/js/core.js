@@ -27,7 +27,7 @@ function save(){try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}}
 function loadSave(){try{const s=JSON.parse(localStorage.getItem(SK));if(s&&s.v===1)return Object.assign(NEW(),s)}catch(e){}return null}
 const Sc=v=>(Math.min(v,20)*3+cl(v-20,0,20)*1.5+Math.max(0,v-40)*.75)/100;
 const has=r=>S.eq.includes(r),lvOf=w=>S.lv[w]||1,tier=w=>Math.min(6,lvOf(w)/5|0),capLv=()=>S.f.aurelian?10:5,notMax=()=>3+(S.f.aurelian?1:0);
-const mxHP=()=>Math.round((100+12*S.st.VIT)*(1-.04*S.an)),mxE=()=>50+4*S.st.WIL,defR=()=>Math.min(.6,S.st.DEF/(S.st.DEF+80));
+const mxHP=()=>Math.round((120+3*S.st.VIT)*(1-.04*S.an)),mxE=()=>50+4*S.st.WIL,defR=()=>Math.min(.6,S.st.DEF/(S.st.DEF+80));
 const wBase=w=>w.dmg*(1+.01*(lvOf(w.id)-1))*(1+.7*Sc(S.st[w.m])+.3*Sc(S.st[w.s]));
 const statCost=k=>Math.round(40*Math.pow(1.07,S.st[k]-5)),lvCost=n=>Math.round(100*Math.pow(1.12,n-1));
 const anTong=()=>S.deaths+2*S.sins;
