@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mổ xẻ game: Phantom Blade Zero | Tuấn (TuanNor)</title>
+<meta name="description" content="Võ hiệp tốc độ cao mà vẫn đọc được nhờ đòn có màu báo hiệu và một thanh tài nguyên dùng cho cả công lẫn thủ. Có phần mô hình điểm lưu giữa các giai đoạn trùm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="../">Tuấn (TuanNor)</a>
+    <nav aria-label="Mục chính" data-en-label="Main">
+      <a href="../#du-an" data-en="Projects">Dự án</a>
+      <a href="../#choi-ngay" data-en="Play now">Chơi ngay</a>
+      <a href="./" data-en="Teardowns">Mổ xẻ game</a>
+      <a href="../#lien-he" data-en="Contact">Liên hệ</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+      <button type="button" data-lang="vi" aria-pressed="true">VI</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main class="art">
+    <p class="crumb"><a href="./" data-en="← All teardowns">← Tất cả bài mổ xẻ</a></p>
+    <header class="art-head">
+      <p class="num" data-en="Teardown 21">Mổ xẻ 21</p>
+      <h1>Phantom Blade Zero</h1>
+      <p class="meta"><span class="tag" data-en="Action RPG · Wuxia">Nhập vai hành động · Võ hiệp</span> <span data-en="Version analysed: Patch 1.0304629 · December 2026">Phiên bản được phân tích: Bản 1.0304629 · tháng 12/2026</span></p>
+      <p class="sum" data-en="Fast wuxia combat kept readable by colour-coded attacks and one resource for both offence and defence. Includes a model of checkpoints between boss phases.">Võ hiệp tốc độ cao mà vẫn đọc được nhờ đòn có màu báo hiệu và một thanh tài nguyên dùng cho cả công lẫn thủ. Có phần mô hình điểm lưu giữa các giai đoạn trùm.</p>
+      <p class="dl"><a class="btn" href="files/MoXe_PhantomBladeZero.pdf" data-en="Download PDF">Tải PDF</a> <a class="btn" href="files/MoXe_PhantomBladeZero.docx" data-en="Download Word">Tải Word</a></p>
+      <p class="note" data-only="en" hidden>The full analysis below is in Vietnamese. The summary above is in English.</p>
+    </header>
+    <article class="prose" lang="vi">
+<p><strong>Phân tích dựa trên phiên bản 1.0304629 trên PC (1.304.642 trên PS5) tại thời điểm cuối tháng 12/2026, khoảng 2 tháng sau khi ra mắt ngày 29/10/2026.</strong> Game được công bố ngày ra là 9/9/2026 tại The Game Awards ngày 12/12/2025, rồi dời sang 29/10/2026 vào đầu tháng 6/2026 để làm thêm phần nhìn. Bản vá 1.0304629 ra ngày 28/11/2026 và là bản vá lớn mới nhất ở mốc phân tích.</p>
+<p>Phantom Blade Zero của studio S-GAME (Bắc Kinh) là game nhập vai hành động võ hiệp, dựng bằng Unreal Engine 5. Nhiều người gọi nó là “soulslike”, nhưng nhiều bài đánh giá nói ngược lại: nhịp đánh nhanh, nhiều đòn nối, gần với game hành động kiểu đối kháng hơn là kiểu đánh chậm, đổi đòn từng nhát. Điều đáng học nằm ở cách game làm cho tốc độ cao vẫn đọc được: mỗi đòn nguy hiểm của địch có màu báo hiệu, và mỗi màu chỉ có một cách đáp đúng. Bài này mổ xẻ hệ thống đòn có màu, thanh sha-chi dùng cho cả công lẫn thủ, cú lướt ra sau lưng địch (ghostep), cách ghép vũ khí, và hai bản vá đầu tiên.</p>
+<h2>Qua mắt người chơi</h2>
+<p>Cảm giác đầu tiên là tốc độ. Nhân vật chính Soul ra đòn nhanh, nối đòn trơn, và đổi sang vũ khí thứ hai giữa chuỗi đòn mà không khựng lại. Game Informer tả việc đổi vũ khí giống như chọn một nhân vật mới trong game đối kháng, vì mỗi món có bộ chiêu riêng.</p>
+<p>Khoảnh khắc nhiều người nhắc nhất là lần đầu đọc được màu của đòn địch. Ban đầu mọi thứ diễn ra quá nhanh để kịp phản ứng. Rồi người chơi nhận ra chỉ cần nhìn màu: đòn này thì gạt, đòn kia thì né. Gạt đúng một đòn nặng hay né sát một sát chiêu, Soul lướt ra sau lưng địch, và trận đánh đổi chiều trong một nhịp.</p>
+<p>Các trận trùm là phần được khen nhiều nhất. Gần như không trận nào lặp lại, và giữa các giai đoạn của trùm có điểm lưu, nên thua ở giai đoạn cuối không phải đánh lại từ đầu. Quái thường đã giết thì không sống lại, nên mỗi khu vực đi qua thật sự được dọn sạch.</p>
+<p>Điều người chơi hay chê ở giai đoạn này là camera đôi khi bị địa hình che, vài trùm tăng độ khó đột ngột (trùm Hua, Cô dâu, với những đòn tóm liên tục bị phàn nàn nhiều tới mức phải vá), và câu chuyện khó theo. Một bài đánh giá trên PS5 Pro còn ghi nhận tốc độ khung hình tụt rõ, kể cả khi tắt ray tracing.</p>
+<h2>Tóm tắt</h2>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Mục</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Thể loại</td>
+<td>Nhập vai hành động võ hiệp, thế giới bán mở</td>
+</tr>
+<tr class="even">
+<td>Nhà phát triển</td>
+<td>S-GAME (Bắc Kinh), tự phát hành</td>
+</tr>
+<tr class="odd">
+<td>Nền tảng ở mốc phân tích</td>
+<td>PS5, PC</td>
+</tr>
+<tr class="even">
+<td>Giá</td>
+<td>59,99 USD ở Mỹ</td>
+</tr>
+<tr class="odd">
+<td>Doanh số</td>
+<td>Hơn 4 triệu bản trong 72 giờ đầu (S-GAME công bố, 2/11/2026)</td>
+</tr>
+<tr class="even">
+<td>Người chơi trên Steam</td>
+<td>Đỉnh 731.026 người cùng lúc trong 24 giờ đầu; đỉnh 830.000 theo thư của S-GAME ngày 30/11/2026</td>
+</tr>
+<tr class="odd">
+<td>Đánh giá</td>
+<td>Metacritic 87 (PS5) và 88 (PC); OpenCritic 91; đánh giá người chơi trên Steam tăng từ 79% lên 95% tích cực, hơn 250.000 lượt (30/11/2026)</td>
+</tr>
+<tr class="even">
+<td>Tỉ lệ phá đảo</td>
+<td>Gần 50% người chơi trên mọi nền tảng (30/11/2026)</td>
+</tr>
+<tr class="odd">
+<td>Nội dung ở mốc phân tích</td>
+<td>Game gốc, 4 mức độ khó, 8 kết thúc, New Game Plus; đã có 2 bản vá lớn</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Vòng lặp cốt lõi</h2>
+<ol type="1">
+<li>Đi từ một chiếc chuông (điểm lưu và dịch chuyển) vào khu vực mới, hạ quái để lấy nguyên liệu.</li>
+<li>Gặp đòn có màu, chọn gạt, chặn hay né; đáp đúng thì lướt ra sau lưng địch và dồn đòn.</li>
+<li>Dùng nguyên liệu nâng cấp vũ khí, mở cây kỹ năng, ghép phụ kiện; đổi lối build gần như không mất gì.</li>
+<li>Nhặt Phantom Edge mới, dùng nó vừa làm vũ khí phụ vừa để mở lối ở khu cũ.</li>
+<li>Đánh trùm để mở tiếp câu chuyện. Làm nhiệm vụ phụ để đổi kết thúc.</li>
+</ol>
+<p>Vòng ngắn là một trận đánh: đọc màu, đáp đúng, dồn đòn. Vòng giữa là một khu vực và trùm của nó. Vòng dài là việc mở dần thế giới bằng Phantom Edge và chọn đường đến kết thúc.</p>
+<h2>Hệ thống chính</h2>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Hệ thống</th>
+<th>Cách chạy ở mốc phân tích</th>
+<th>Ý kiến của mình</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Đòn có màu báo hiệu</td>
+<td>Đòn nặng (brutal) chặn được nhưng tốn nhiều sha-chi, gạt đúng lúc thì không tốn; sát chiêu (killer) không chặn, không gạt được, chỉ né được</td>
+<td><strong>Giữ, đây là lõi.</strong> Một màu là một câu hỏi có đúng một câu trả lời. Tốc độ cao mà vẫn công bằng, vì người chơi luôn được báo trước.</td>
+</tr>
+<tr class="even">
+<td>Thanh sha-chi</td>
+<td>Tài nguyên dùng để tung đòn mạnh và để chặn; chặn đòn nặng của trùm tốn nhiều hơn của quái thường</td>
+<td><strong>Giữ.</strong> Một thanh cho hai việc buộc người chơi chọn: tiêu để đánh hay giữ để thủ.</td>
+</tr>
+<tr class="odd">
+<td>Lướt ra sau lưng (ghostep)</td>
+<td>Gạt đúng một đòn nặng hoặc né đúng lúc một sát chiêu thì Soul dịch ra sau lưng địch, mở cửa sổ dồn đòn</td>
+<td><strong>Giữ.</strong> Phần thưởng cho phòng thủ giỏi là cơ hội tấn công, nên phòng thủ không bao giờ là chơi thụ động.</td>
+</tr>
+<tr class="even">
+<td>Hai vũ khí chính, hai Phantom Edge</td>
+<td>Hơn 30 vũ khí chính và hơn 20 Phantom Edge; Phantom Edge (pháo, thương, rìu, búa…) dùng theo số lần nạp</td>
+<td><strong>Giữ, sửa nửa sau.</strong> Ghép vũ khí rất vui, nhưng RPGamer nhận xét hệ thống tiến triển và kinh tế nguyên liệu yếu dần ở nửa sau game.</td>
+</tr>
+<tr class="odd">
+<td>Thế giới bán mở, Phantom Edge mở lối</td>
+<td>Các vùng nối liền, đi được theo nhiều thứ tự; Phantom Edge mới mở đường ở cả vùng cũ</td>
+<td><strong>Giữ, sửa phần chỉ đường.</strong> Quay lại vùng cũ có lý do mới là ý hay. Nhưng nhiều bài đánh giá chê việc tìm đường và chỉ dẫn nhiệm vụ.</td>
+</tr>
+<tr class="even">
+<td>Quái không sống lại</td>
+<td>Quái thường đã giết thì mất hẳn</td>
+<td><strong>Giữ.</strong> Người chơi thấy rõ mình tiến lên. Cái giá là không cày được nguyên liệu, và Shacknews xếp đây vào điểm trừ.</td>
+</tr>
+<tr class="odd">
+<td>Bốn mức độ khó</td>
+<td>Wayfarer, Pathbreaker, Hellwalker (địch thông minh hơn), 66 Days (khó như Hellwalker, đếm ngược 66 mạng, hết là mất lượt chơi)</td>
+<td><strong>Giữ.</strong> Mở game cho người mới mà vẫn giữ một đỉnh thật cao cho người giỏi. 66 Days còn gắn thẳng vào câu chuyện 66 ngày của Soul.</td>
+</tr>
+<tr class="even">
+<td>Điểm lưu giữa các giai đoạn trùm</td>
+<td>Thua ở giai đoạn sau thì bắt đầu lại từ giai đoạn đó</td>
+<td><strong>Giữ.</strong> Xem mô hình ở phần Cân bằng.</td>
+</tr>
+<tr class="odd">
+<td>8 kết thúc theo nhiệm vụ phụ</td>
+<td>Kết thúc phụ thuộc kết quả các nhiệm vụ phụ</td>
+<td><strong>Sửa.</strong> Game Informer chê các kết không trọn vẹn có cảm giác thiếu hẳn nội dung, nên người không làm đủ nhiệm vụ phụ thấy bị phạt.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Giao diện và trải nghiệm</h2>
+<p>Điểm mạnh nhất của giao diện là nó gần như nằm trên người địch: màu của đòn hiện ra ngay trên đòn đánh, nên mắt người chơi không phải rời trận đấu để đọc thông tin. Đây là cách làm cho một game nhanh vẫn dễ hiểu, đúng hướng “có chiều sâu nhưng dễ nhận ra chiều sâu”.</p>
+<p>Điểm yếu là camera và khoá mục tiêu. Shacknews ghi nhận camera có lúc trượt ra sau địa hình. Bản vá 28/11/2026 phải thêm mục Hỗ trợ chiến đấu với tuỳ chọn camera tự bám mạnh, chỉnh lại khoá mục tiêu tự động, và thêm độ nhạy khi đổi mục tiêu bằng chuột trên PC. Cần tới ba thay đổi riêng cho camera cho thấy đây là phàn nàn lớn của người chơi trong tháng đầu.</p>
+<h2>Hình ảnh và âm thanh</h2>
+<p>Thế giới Phantom World dựa lỏng trên Trung Hoa thời Minh, trộn võ hiệp với steampunk, cyberpunk và dark fantasy. Phim cắt cảnh đổi phong cách liên tục: hoạt hình kiểu anime, múa rối tuồng, và hoạt hoạ nét bút lông. Game Informer khen hoạt ảnh nhưng chê vài khuôn mặt nhân vật rơi vào vùng “trông gần giống người mà lại thấy rợn”.</p>
+<p>Nhạc là phần đáng học với ai làm nhạc trùm: Game Informer mô tả nhạc nền trộn metalcore, dàn hợp xướng kiểu opera, tiếng trống 808 và nhạc cụ truyền thống Trung Hoa. Shacknews cũng khen nhạc có “những khúc rẽ bất ngờ”. Đây là ví dụ cho việc chọn thể loại nhạc theo bối cảnh và nhân vật chứ không bó trong một dòng nhạc.</p>
+<h2>Cân bằng</h2>
+<h3>Hai bản vá đầu tiên chỉnh những gì</h3>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Bản vá</th>
+<th>Ngày</th>
+<th>Thay đổi chính</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.0302256 (PC)</td>
+<td>4/11/2026</td>
+<td>Trùm Hua tóm và quật người chơi ít hơn ở hai mức Wayfarer và Pathbreaker; Hellwalker và 66 Days giữ nguyên. Chỉnh hành vi một số quái và trùm, một số bẫy. Thêm thanh âm lượng riêng cho tiếng đánh trúng.</td>
+</tr>
+<tr class="even">
+<td>1.0304629 (PC), 1.304.642 (PS5), khoảng 7 GB</td>
+<td>28/11/2026</td>
+<td>Thêm mục Hỗ trợ chiến đấu cho camera. Tăng thời gian bất tử khi né ngang trong thế thủ. Làm lại điều khiển của Soft Snake Sword. Sửa vài lỗi làm build quá mạnh: Earthshaking Slam đánh trúng nhiều lần, thưởng sát thương của Dance Fan áp cho mọi kỹ năng, Fatal Execution gây choáng sai với vũ khí hai tay. Giảm dùng bộ nhớ, sửa nhiều lỗi kẹt cốt truyện.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hướng cân bằng của S-GAME rất rõ: giảm độ khó ở hai mức dễ nhưng không đụng vào hai mức khó, nên người giỏi không thấy game bị “làm nhẹ đi”, còn người mới không bị kẹt ở một trùm. Các bản sửa build đều là sửa lỗi (hiệu ứng cộng dồn sai) chứ không phải cắt sức mạnh của lối chơi, nên người chơi ít thấy bị tước đồ.</p>
+<h3>Vì sao điểm lưu giữa các giai đoạn trùm quan trọng</h3>
+<p><strong>Cân bằng mô hình minh hoạ.</strong> Giả sử một trùm có 3 giai đoạn, và mỗi lần đánh một giai đoạn người chơi có xác suất thắng là p, như nhau cho cả 3 giai đoạn. Không có điểm lưu giữa giai đoạn, thua ở đâu cũng phải đánh lại từ giai đoạn 1, nên số lần kỳ vọng phải đánh giai đoạn 1 là 1/p³. Có điểm lưu, mỗi giai đoạn chỉ cần thắng một lần, nên số lần kỳ vọng phải đánh giai đoạn 1 là 1/p.</p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Xác suất thắng mỗi giai đoạn</th>
+<th>Không có điểm lưu: số lần đánh lại giai đoạn 1</th>
+<th>Có điểm lưu: số lần đánh lại giai đoạn 1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>70%</td>
+<td>2,9</td>
+<td>1,4</td>
+</tr>
+<tr class="even">
+<td>50%</td>
+<td>8</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>30%</td>
+<td>37</td>
+<td>3,3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mô hình cho thấy điểm lưu không làm trùm dễ hơn, vì mỗi giai đoạn vẫn khó y như cũ. Nó chỉ bỏ phần lặp lại vô ích. Với người chơi còn yếu (p thấp), khác biệt là gấp hơn 10 lần. Đây là lý do một game nhiều trùm 3 giai đoạn, giai đoạn sau khó hơn hẳn, nên cân nhắc điểm lưu giữa giai đoạn thay vì giảm sát thương của trùm.</p>
+<h2>Mốc phân tích so với bây giờ</h2>
+<p>Mốc phân tích cuối tháng 12/2026 gần như trùng với hiện tại, nên chưa có thay đổi lớn nào để so. Mình chưa tìm thấy bản vá lớn nào sau bản ngày 28/11/2026. Những gì đã được công bố cho thời gian tới:</p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Điều đã công bố</th>
+<th>Thời điểm công bố</th>
+<th>Ý kiến của mình</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S-GAME xác nhận đang làm nội dung lối chơi mới, chưa nói là gì, chưa có ngày</td>
+<td>30/11/2026</td>
+<td>Người chơi đang xin chế độ đánh lại các trùm liên tục; nếu có, đó là cách hợp lý nhất để giữ chân người chơi giỏi sau khi phá đảo.</td>
+</tr>
+<tr class="even">
+<td>Câu chuyện Phantom Blade sẽ tiếp tục</td>
+<td>30/11/2026</td>
+<td>Câu chuyện là điểm yếu bị chê nhiều nhất, nên phần tiếp có cơ hội sửa đúng chỗ.</td>
+</tr>
+<tr class="odd">
+<td>Ba bản đĩa sẽ ra trong năm 2027</td>
+<td>2/11/2026</td>
+<td>Không đổi lối chơi.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Ý kiến cá nhân</h2>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Tính năng</th>
+<th>Cảm giác</th>
+<th>Tác dụng với người chơi</th>
+<th>Giữ, sửa hay bỏ</th>
+<th>Lý do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Đòn có màu báo hiệu</td>
+<td>Nhanh mà vẫn kịp hiểu</td>
+<td>Biến phản xạ thành đọc tình huống</td>
+<td>Giữ</td>
+<td>Một màu một câu trả lời, dễ hiểu mà luyện mãi không hết</td>
+</tr>
+<tr class="even">
+<td>Thanh sha-chi</td>
+<td>Căng vì phải tính</td>
+<td>Buộc chọn giữa công và thủ</td>
+<td>Giữ</td>
+<td>Một tài nguyên cho hai việc tạo ra lựa chọn thật</td>
+</tr>
+<tr class="odd">
+<td>Lướt ra sau lưng</td>
+<td>Đã tay</td>
+<td>Phòng thủ giỏi được thưởng bằng tấn công</td>
+<td>Giữ</td>
+<td>Không bao giờ thấy mình chơi thụ động</td>
+</tr>
+<tr class="even">
+<td>Ghép vũ khí, Phantom Edge</td>
+<td>Muốn thử mãi</td>
+<td>Mỗi trận đánh có thể chơi khác</td>
+<td>Giữ, sửa kinh tế nửa sau</td>
+<td>Phần thưởng cần theo kịp đến cuối game</td>
+</tr>
+<tr class="odd">
+<td>Quái không sống lại</td>
+<td>Nhẹ nhõm</td>
+<td>Thấy rõ mình tiến lên</td>
+<td>Giữ</td>
+<td>Đổi lại thì cần thêm nguồn nguyên liệu khác</td>
+</tr>
+<tr class="even">
+<td>Điểm lưu giữa giai đoạn trùm</td>
+<td>Bớt nản</td>
+<td>Thua chỉ mất phần vừa thua</td>
+<td>Giữ</td>
+<td>Giữ độ khó, bỏ phần lặp vô ích</td>
+</tr>
+<tr class="odd">
+<td>Camera và khoá mục tiêu</td>
+<td>Bực khi bị che</td>
+<td>Làm mất cảm giác công bằng</td>
+<td>Sửa</td>
+<td>Game nhanh cần thấy rõ tuyệt đối</td>
+</tr>
+<tr class="even">
+<td>Kết thúc theo nhiệm vụ phụ</td>
+<td>Hụt hẫng ở kết không trọn</td>
+<td>Thưởng người chơi kỹ, phạt người chơi vội</td>
+<td>Sửa</td>
+<td>Kết thúc nào cũng cần trọn vẹn theo cách riêng</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Bài học cho một nhà thiết kế mới</h2>
+<ul>
+<li>Tốc độ cao chỉ công bằng khi người chơi đọc được đòn. Một tín hiệu rõ, như màu, với đúng một cách đáp, đáng giá hơn mọi hoạt ảnh báo trước dài dòng.</li>
+<li>Gắn công và thủ vào cùng một tài nguyên là cách rẻ nhất để mỗi giây trong trận đánh đều có lựa chọn.</li>
+<li>Thưởng cho phòng thủ bằng cơ hội tấn công, không phải bằng việc sống sót, sẽ giữ người chơi luôn chủ động.</li>
+<li>Muốn giảm độ khó mà không làm người giỏi thấy bị xem thường thì giảm ở mức dễ, giữ nguyên mức khó.</li>
+<li>Điểm lưu giữa giai đoạn trùm bỏ phần lặp vô ích mà không làm trùm yếu đi.</li>
+<li>Một vật phẩm vừa là vũ khí vừa là chìa khoá mở đường cho người chơi lý do quay lại vùng cũ.</li>
+</ul>
+<h2>Điểm yếu</h2>
+<ul>
+<li>Câu chuyện bị nhiều bài đánh giá gọi là phần yếu nhất: rối, nhân vật nhạt, kết không trọn vẹn thiếu nội dung.</li>
+<li>Camera và khoá mục tiêu chưa ổn ở bản ra mắt, phải vá trong tháng đầu.</li>
+<li>Quái thường lặp lại và vài giờ cuối game bị chê là lặp.</li>
+<li>Tìm đường và chỉ dẫn nhiệm vụ khó theo.</li>
+<li>Độ khó tăng đột ngột ở vài trùm, ở mức dễ thì lại có thể mất gần hết thử thách.</li>
+<li>Tốc độ khung hình chưa ổn định trên PS5 Pro theo một bài đánh giá; một bài khác thấy gần như luôn giữ 60 khung hình.</li>
+</ul>
+<h2>Sau khi chơi xong</h2>
+<p>Phantom Blade Zero là game mà chơi xong, tay vẫn còn nhớ nhịp. Thứ còn vương vấn nhất là khoảnh khắc đọc đúng màu của đòn: gạt đúng một nhát nặng, Soul lướt ra sau lưng địch, và cả trận đánh lật ngược trong một nhịp thở. Đến cuối game, việc đổi vũ khí giữa chuỗi đòn không còn là kỹ thuật phải nghĩ mà thành phản xạ, như đang chơi một game đối kháng trong một thế giới võ hiệp.</p>
+<p>Các trận trùm là phần ở lại lâu nhất, vì gần như trận nào cũng có một kiểu đánh riêng, và điểm lưu giữa các giai đoạn khiến mỗi lần thua chỉ là thêm một lần học chứ không phải một lần nản.</p>
+<p>Điều làm mình tiếc là camera đôi khi bị che đúng lúc cần nhìn, và nửa sau game khi phần thưởng không còn theo kịp sức mạnh của mình.</p>
+<p><strong>Về câu chuyện.</strong> Ý tưởng một sát thủ chỉ còn 66 ngày để sống là một khởi đầu mạnh, nhưng câu chuyện đi theo nhiều nhánh và không phải nhánh nào cũng được kể trọn. Thứ ở lại không phải lời thoại mà là cách kể: những đoạn múa rối tuồng và hoạt hoạ nét bút lông cho thấy một studio biết mình muốn thế giới này trông thế nào, dù chưa biết hết mình muốn nó nói gì.</p>
+<h2>Tài liệu tham khảo</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Phantom_Blade_Zero" rel="noopener">Wikipedia, Phantom Blade Zero</a>.</li>
+<li><a href="https://www.gematsu.com/2026/06/phantom-blade-zero-delayed-to-october-29" rel="noopener">Gematsu, Phantom Blade Zero dời sang 29/10</a> (2/6/2026).</li>
+<li><a href="https://www.vice.com/en/article/phantom-blade-zero-review-roundup/" rel="noopener">VICE, tổng hợp điểm đánh giá Phantom Blade Zero</a> (26/10/2026).</li>
+<li><a href="https://gameinformer.com/review/phantom-blade-zero/wuxian-wonder-abounds" rel="noopener">Game Informer, bài đánh giá Phantom Blade Zero của Wesley LeBlanc</a> (27/10/2026).</li>
+<li><a href="https://shacknews.com/article/151138/phantom-blade-zero-review-score" rel="noopener">Shacknews, bài đánh giá Phantom Blade Zero của TJ Denzer</a> (25/10/2026).</li>
+<li><a href="https://theloadout.com/phantom-blade-zero-wins-praise-for-combat-stumbles-on-story-and-frame-rate" rel="noopener">The Loadout, Phantom Blade Zero được khen phần chiến đấu, bị chê cốt truyện và tốc độ khung hình</a> (26/10/2026).</li>
+<li><a href="https://www.tweaktown.com/news/114385/phantom-blade-zero-tops-700-000-concurrent-steam-players-in-24-hours-biggest-single-player-launch-this-year/index.html" rel="noopener">TweakTown, Phantom Blade Zero vượt 700.000 người chơi cùng lúc trên Steam</a>.</li>
+<li><a href="https://www.pushsquare.com/news/2026/11/phantom-blade-zero-is-an-instant-hit-with-4-million-sales-on-ps5-pc" rel="noopener">Push Square, Phantom Blade Zero bán hơn 4 triệu bản</a> (2/11/2026).</li>
+<li><a href="https://store.steampowered.com/news/app/4115450/view/698779962638863174" rel="noopener">Steam, ghi chú bản vá 1.0302256</a> (4/11/2026).</li>
+<li><a href="https://screenactu.com/video-games/news/phantom-blade-zero-s-game-forced-to-nerf-certain-bosses-after-players-complain-about-the-difficulty.html" rel="noopener">Screenactu, S-GAME giảm độ khó một số trùm sau phàn nàn của người chơi</a> (5/11/2026).</li>
+<li><a href="https://store.steampowered.com/news/app/4115450/view/698782503191709241" rel="noopener">Steam, ghi chú bản vá 1.0304629</a> (28/11/2026).</li>
+<li><a href="https://updatecrazy.com/phantom-blade-zero-update-1-304-642-patch-notes-new-features-and-changes/" rel="noopener">UpdateCrazy, ghi chú bản vá 1.304.642</a> (28/11/2026).</li>
+<li><a href="https://www.gematsu.com/2026/11/phantom-blade-zero-new-gameplay-content-in-development" rel="noopener">Gematsu, S-GAME xác nhận đang làm nội dung lối chơi mới</a> (30/11/2026).</li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Bài khác" data-en-label="Other teardowns"><a class="pn prev" href="persona-3-reload.html"><span data-en="Previous">Bài trước</span><b>Persona 3 Reload</b></a></nav>
+  </main>
+  <footer data-en="Tuấn (TuanNor), 2026. Analyses written in Vietnamese; references are listed at the end of each article.">Tuấn (TuanNor), 2026. Tài liệu tham khảo nằm ở cuối mỗi bài.</footer>
+</div>
+<script>
+(function(){
+  var META = {vi: {title: "Mổ xẻ game: Phantom Blade Zero | Tuấn (TuanNor)"}, en: {title: "Game teardown: Phantom Blade Zero | Tuấn (TuanNor)"}};
+  var nodes = document.querySelectorAll('[data-en]');
+  nodes.forEach(function(n){ n.setAttribute('data-vi', n.innerHTML); });
+  var labels = document.querySelectorAll('[data-en-label]');
+  labels.forEach(function(n){ n.setAttribute('data-vi-label', n.getAttribute('aria-label')); });
+  var hrefs = document.querySelectorAll('a[href^="../"],a[href^="./"],a[href$=".html"]');
+  function apply(lang){
+    nodes.forEach(function(n){ n.innerHTML = n.getAttribute(lang === 'en' ? 'data-en' : 'data-vi'); });
+    labels.forEach(function(n){ n.setAttribute('aria-label', n.getAttribute(lang === 'en' ? 'data-en-label' : 'data-vi-label')); });
+    document.documentElement.lang = lang;
+    document.title = META[lang].title;
+    document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    document.querySelectorAll('[data-only]').forEach(function(n){ n.hidden = n.getAttribute('data-only') !== lang; });
+    try { localStorage.setItem('lang', lang); } catch(e) {}
+  }
+  var start = 'vi';
+  var q = new URLSearchParams(location.search).get('lang');
+  if (q === 'en' || q === 'vi') start = q;
+  else { try { var s = localStorage.getItem('lang'); if (s === 'en' || s === 'vi') start = s; } catch(e) {} }
+  apply(start);
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var lang = b.getAttribute('data-lang'); apply(lang);
+      var u = new URL(location.href); u.searchParams.set('lang', lang); history.replaceState(null, '', u);
+    });
+  });
+})();
+</script>
+</body>
+</html>
