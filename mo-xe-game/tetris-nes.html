@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mổ xẻ game: Tetris (NES 1989) | Tuấn (TuanNor)</title>
+<meta name="description" content="Cách tính điểm quyết định cả lối chơi. So bản NES 1989 với bộ luật Tetris hiện đại.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="../">Tuấn (TuanNor)</a>
+    <nav aria-label="Mục chính" data-en-label="Main">
+      <a href="../#du-an" data-en="Projects">Dự án</a>
+      <a href="../#choi-ngay" data-en="Play now">Chơi ngay</a>
+      <a href="./" data-en="Teardowns">Mổ xẻ game</a>
+      <a href="../#lien-he" data-en="Contact">Liên hệ</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+      <button type="button" data-lang="vi" aria-pressed="true">VI</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main class="art">
+    <p class="crumb"><a href="./" data-en="← All 14 teardowns">← Cả 14 bài mổ xẻ</a></p>
+    <header class="art-head">
+      <p class="num" data-en="Teardown 07">Mổ xẻ 07</p>
+      <h1>Tetris (NES 1989)</h1>
+      <p class="meta"><span class="tag" data-en="Puzzle">Puzzle</span> <span data-en="Version analysed: Original NES cartridge · Jan–Feb 1990">Phiên bản được phân tích: Băng NES gốc · tháng 1–2/1990</span></p>
+      <p class="sum" data-en="How the scoring formula shapes the whole playstyle, with the 1989 NES version set against modern Tetris rules.">Cách tính điểm quyết định cả lối chơi. So bản NES 1989 với bộ luật Tetris hiện đại.</p>
+      <p class="dl"><a class="btn" href="files/MoXe_TetrisNES.pdf" data-en="Download PDF">Tải PDF</a> <a class="btn" href="files/MoXe_TetrisNES.docx" data-en="Download Word">Tải Word</a></p>
+      <p class="note" data-only="en" hidden>The full analysis below is in Vietnamese. The summary above is in English.</p>
+    </header>
+    <article class="prose" lang="vi">
+<p><strong>Phân tích dựa trên phiên bản gốc trên băng NES (bản NTSC Bắc Mỹ của Nintendo R&amp;D1, không có bản vá) tại thời điểm tháng 1–2/1990, khoảng 2–3 tháng sau khi ra mắt tháng 11/1989</strong> (Wikipedia). Mục Mốc phân tích so với bây giờ đặt nó cạnh cách cộng đồng chơi game này về sau và bộ luật Tetris hiện đại (Tetris Guideline, bảng điểm bản 2009).</p>
+<p>Tetris có ít luật hơn hầu hết mọi game, nhưng cách tính điểm quyết định cả lối chơi: bản NES thưởng xoá 4 hàng cùng lúc gấp 7,5 lần xoá 4 hàng lẻ, nên người chơi giỏi chấp nhận rủi ro chất cao để chờ thanh dài. Bài này lấy bản NES 1989 làm chính vì đây là bản cổ điển vẫn đang được thi đấu, rồi so với bộ luật Tetris hiện đại (Tetris Guideline) để thấy designer đổi gì và vì sao.</p>
+<h2>Qua mắt người chơi: những khoảnh khắc ai cũng từng gặp</h2>
+<p>Phần này kể game từ phía người chơi, dựa trên những khoảnh khắc mà người chơi Tetris hay kể lại.</p>
+<p><strong>Chờ thanh dài.</strong> Bạn đã chừa sẵn một khe dọc bên phải, chồng cao chín hàng, sạch sẽ. Chỉ cần một thanh dài. Nhưng khối chữ S, rồi chữ Z, rồi lại chữ S. Chồng cứ cao lên, tay bắt đầu run. Đây là cảm giác mà người chơi bản NES nào cũng thuộc. Vì sao: bảng điểm thưởng xoá 4 hàng gấp 7,5 lần, còn cách ra khối ngẫu nhiên lại không hứa khi nào thanh dài tới. Hai thứ đó cộng lại thành sự hồi hộp.</p>
+<p><strong>Cú Tetris.</strong> Rồi thanh dài rơi xuống, khít vào khe, bốn hàng nháy sáng và biến mất. Màn hình loé lên. Mọi căng thẳng tan hết trong một giây. Vì sao: phần thưởng hình ảnh và âm thanh lớn nhất game rơi đúng vào hành động khó và có điểm cao nhất.</p>
+<p><strong>Tốc độ tăng mà tay không theo kịp.</strong> Lên cấp cao, khối rơi nhanh tới mức bạn không kịp nghĩ, chỉ còn phản xạ. Nhiều người thấy mình nín thở mà không biết. Vì sao: tốc độ tăng theo từng bậc rõ ràng, nên người chơi luôn biết sắp tới một bước nhảy độ khó.</p>
+<p><strong>Thấy khối khi nhắm mắt.</strong> Chơi lâu, nhiều người kể nhắm mắt vẫn thấy khối rơi, nhìn kệ sách cũng muốn xếp cho khít. Hiện tượng này phổ biến tới mức có tên riêng là “hiệu ứng Tetris”. Vì sao: một vòng lặp ngắn, lặp lại hàng nghìn lần với phản hồi tức thì, in sâu vào đầu người chơi.</p>
+<p><strong>Thua vì xui.</strong> Có những ván bạn thua chỉ vì hai chục khối liền không có thanh dài. Bạn biết mình chơi đúng, nhưng vẫn thua. Đây là chỗ bản NES thiếu công bằng, và là lý do Tetris hiện đại đổi cách ra khối.</p>
+<h2>Tóm tắt game và người chơi mục tiêu</h2>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Mục</th>
+<th>Bản NES (1989)</th>
+<th>Tetris hiện đại theo Guideline</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hãng</td>
+<td>Nintendo R&amp;D1; trò chơi gốc do Alexey Pajitnov tạo năm 1984</td>
+<td>Nhiều hãng, theo bộ luật của The Tetris Company</td>
+</tr>
+<tr class="even">
+<td>Doanh số</td>
+<td>Khoảng 8 triệu bản đến năm 2004 (Wikipedia)</td>
+<td>Không áp dụng</td>
+</tr>
+<tr class="odd">
+<td>Xem trước khối</td>
+<td>1 khối</td>
+<td>Nhiều khối</td>
+</tr>
+<tr class="even">
+<td>Giữ khối (hold)</td>
+<td>Không có</td>
+<td>Có</td>
+</tr>
+<tr class="odd">
+<td>Bóng khối (ghost)</td>
+<td>Không có</td>
+<td>Có</td>
+</tr>
+<tr class="even">
+<td>Cách ra khối</td>
+<td>Ngẫu nhiên, có thể lâu không ra thanh dài</td>
+<td>Túi 7 khối: mỗi lượt 7 khối đủ 7 loại, xáo thứ tự</td>
+</tr>
+<tr class="odd">
+<td>Người chơi mục tiêu</td>
+<td>Mọi người; phần thi đấu dành cho người chơi lâu năm</td>
+<td>Mọi người, và người chơi đấu đối kháng trực tuyến</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Vòng lặp cốt lõi</h2>
+<ol type="1">
+<li><p>Khối rơi xuống; người chơi xoay và di chuyển để đặt.</p></li>
+<li><p>Lấp đầy một hàng ngang thì hàng đó biến mất, nhận điểm.</p></li>
+<li><p>Cứ xoá 10 hàng thì lên cấp, khối rơi nhanh hơn.</p></li>
+<li><p>Chồng chạm đỉnh thì thua. Mục tiêu là điểm cao nhất.</p></li>
+</ol>
+<p>Không có vòng lặp phụ, không có tiến độ lưu lại. Toàn bộ chiều sâu nằm trong một ván.</p>
+<h2>Hệ thống chính: sâu mà vẫn dễ hiểu</h2>
+<ul>
+<li><p><strong>7 khối, 4 ô mỗi khối:</strong> đủ khác nhau để mỗi khối có chỗ đặt riêng, đủ ít để người mới nhớ hết trong một phút.</p></li>
+<li><p><strong>Tốc độ tăng theo cấp:</strong> bản NES tăng tốc ở mỗi cấp từ 1 đến 10, sau đó chỉ tăng ở các cấp 13, 16, 19 và 29. Ở cấp 29 (bản NTSC), khối rơi một ô mỗi khung hình; cấp này được gọi là “màn hình chết” vì nhà làm game không tính chuyện ai chơi qua được (Wikipedia).</p></li>
+<li><p><strong>Điểm nhân theo cấp:</strong> cùng một lần xoá, cấp càng cao càng nhiều điểm, nên người chơi có lý do chơi tiếp ở tốc độ nguy hiểm.</p></li>
+</ul>
+<p>Luật thì một câu nói hết. Chiều sâu đến từ việc lập kế hoạch cho khối tiếp theo trong khi tốc độ cứ tăng.</p>
+<h2>Luồng giao diện (UI/UX flow)</h2>
+<ul>
+<li><p>Bản NES: giếng chơi ở giữa, bên cạnh là ô khối tiếp theo, điểm, số hàng, cấp, và bảng đếm đã ra bao nhiêu khối mỗi loại.</p></li>
+<li><p>Bảng đếm khối là chi tiết hay: người chơi tự thấy “lâu lắm rồi chưa ra thanh dài” và quyết định có nên chờ tiếp không.</p></li>
+<li><p>Bản hiện đại thêm bóng khối (cho thấy khối sẽ rơi tới đâu) và giữ khối, làm giảm lỗi đặt nhầm và giảm may rủi.</p></li>
+</ul>
+<h2>Art, animation và âm thanh phục vụ gameplay</h2>
+<ul>
+<li><p>Mỗi loại khối một màu riêng, nên mắt nhận ra khối trong tích tắc ở tốc độ cao.</p></li>
+<li><p>Khi xoá 4 hàng, màn hình nháy sáng: phần thưởng hình ảnh lớn nhất game rơi đúng vào hành động có điểm cao nhất.</p></li>
+<li><p>Nhạc nền nhanh dần theo độ căng của ván ở nhiều bản Tetris; âm thanh khối chạm đáy giúp người chơi giữ nhịp.</p></li>
+</ul>
+<h2>Cân bằng: ví dụ có số</h2>
+<h3>Cách tính điểm quyết định lối chơi</h3>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Số hàng xoá cùng lúc</th>
+<th>Bản NES, điểm ở cấp n</th>
+<th>Guideline (bản 2009), điểm ở cấp n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 hàng</td>
+<td>40 × (n + 1)</td>
+<td>100 × n</td>
+</tr>
+<tr class="even">
+<td>2 hàng</td>
+<td>100 × (n + 1)</td>
+<td>300 × n</td>
+</tr>
+<tr class="odd">
+<td>3 hàng</td>
+<td>300 × (n + 1)</td>
+<td>500 × n</td>
+</tr>
+<tr class="even">
+<td>4 hàng (Tetris)</td>
+<td>1.200 × (n + 1)</td>
+<td>800 × n</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nguồn: Hard Drop Tetris Wiki. Guideline còn có điểm cho xoay khối chữ T vào khe (T-spin, ví dụ T-spin xoá 2 hàng là 1.200 × n), nhân 1,5 cho hai lần xoá khó liên tiếp, và 50 × số combo × n cho xoá liên tục.</p>
+<p>So sánh phần thưởng khi xoá 4 hàng một lần với xoá 4 hàng lẻ từng hàng:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mtext mathvariant="normal">NES: </mtext><mspace width="0.333em"></mspace></mrow><mfrac><mn>1200</mn><mrow><mn>4</mn><mo>×</mo><mn>40</mn></mrow></mfrac><mo>=</mo><mn>7.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> lần</mtext></mrow><mspace width="1.0em"></mspace><mspace width="1.0em"></mspace><mrow><mtext mathvariant="normal">Guideline: </mtext><mspace width="0.333em"></mspace></mrow><mfrac><mn>800</mn><mrow><mn>4</mn><mo>×</mo><mn>100</mn></mrow></mfrac><mo>=</mo><mn>2</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> lần</mtext></mrow></mrow><annotation encoding="application/x-tex">\text{NES: }\frac{1200}{4 \times 40} = 7.5\text{ lần}\quad\quad \text{Guideline: }\frac{800}{4 \times 100} = 2\text{ lần}</annotation></semantics></math></p>
+<p>Đọc số: ở bản NES, xoá lẻ gần như vô nghĩa, người chơi giỏi luôn chất cao để chờ thanh dài. Ở bản hiện đại, phần thưởng được trải ra nhiều cách (T-spin, combo, liên tiếp), nên có nhiều lối chơi tốt chứ không chỉ một.</p>
+<h3>Cách ra khối quyết định độ may rủi</h3>
+<p>Nếu khối ra hoàn toàn ngẫu nhiên, mỗi khối có xác suất 1/7 là thanh dài. Xác suất 20 khối liên tiếp không có thanh dài nào:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>6</mn><mn>7</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>20</mn></msup><mo>≈</mo><mn>4.6</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">P = \left( \frac{6}{7} \right)^{20} \approx 4.6\%</annotation></semantics></math></p>
+<p>Tức khoảng 1 lần trong 22 đoạn 20 khối, người chơi chờ thanh dài trong tuyệt vọng. Đây là mô hình minh hoạ do người viết đặt, giả định bảy loại khối ra đều nhau; bản NES dùng một cách tạo số giả ngẫu nhiên, và theo Wikipedia nó ra thanh dài hơi ít hơn chia đều. Với túi 7 khối của bản hiện đại, khoảng cách xa nhất giữa hai thanh dài là 12 khối (thanh dài đầu túi này và cuối túi sau), nên chuyện “chờ mãi” không xảy ra. Designer đổi may rủi lấy công bằng, rất cần cho chơi đối kháng.</p>
+<h2>Mốc phân tích so với bây giờ</h2>
+<p>Bản NES không có bản cập nhật. Thứ thay đổi là cách người chơi dùng nó, và cách các bản Tetris sau sửa những điểm yếu của nó. Các mốc lấy từ <a href="https://en.wikipedia.org/wiki/Tetris_(NES_video_game)" rel="noopener">Wikipedia về Tetris NES</a> và <a href="https://harddrop.com/wiki/Scoring" rel="noopener">Hard Drop Tetris Wiki</a>.</p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Thời điểm</th>
+<th>Thay đổi</th>
+<th>Vì sao</th>
+<th>Nếu là mình</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1989</td>
+<td>Bản gốc: cấp 29 là màn hình chết, nhà làm game không tính chuyện ai chơi qua</td>
+<td>Giới hạn thiết kế lúc đó</td>
+<td>Không áp dụng</td>
+</tr>
+<tr class="even">
+<td>Từ 2010</td>
+<td>Giải Classic Tetris World Championship dùng bản NES, đấu một chọi một, có tuỳ chọn để hai người nhận cùng chuỗi khối</td>
+<td>Cộng đồng biến một game cũ thành môn thi đấu; chung chuỗi khối để bớt may rủi (suy luận)</td>
+<td>Giữ: cùng chuỗi khối là cách sửa bất công mà không đụng vào game</td>
+</tr>
+<tr class="odd">
+<td>2011</td>
+<td>Thor Aackerlund lần đầu cho thấy có thể chơi qua cấp 29</td>
+<td>Người chơi tìm ra kỹ thuật bấm nút nhanh hơn</td>
+<td>Không áp dụng</td>
+</tr>
+<tr class="even">
+<td>Từ 2023</td>
+<td>Giải đấu dùng bản sửa có màn hình chết mới ở cấp 39, khối rơi 2 ô mỗi khung hình</td>
+<td>Người chơi giỏi đã vượt cấp 29 quá thường xuyên, cần mốc mới để trận đấu kết thúc</td>
+<td>Giữ: khi người chơi vượt giới hạn, đặt giới hạn mới thay vì để trận kéo dài mãi</td>
+</tr>
+<tr class="odd">
+<td>Tetris Guideline (bảng điểm bản 2009)</td>
+<td>Thêm giữ khối, bóng khối, túi 7 khối; Tetris chỉ còn gấp 2 lần 4 hàng lẻ thay vì 7,5 lần; thêm điểm T-spin, combo, xoá khó liên tiếp</td>
+<td>Chuẩn hoá Tetris cho mọi nền tảng, công bằng hơn cho chơi đối kháng (suy luận)</td>
+<td>Giữ cho chơi đối kháng; giữ bảng điểm NES cho chế độ cổ điển</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bài học: đôi khi người chơi tự “cập nhật” game của bạn bằng cách chơi nó theo kiểu bạn chưa từng nghĩ tới. Theo dõi cách cộng đồng chơi cũng là một nguồn dữ liệu để thiết kế.</p>
+<h2>Ý kiến cá nhân: giữ, cải thiện hay bỏ</h2>
+<p>Phần này là ý kiến của người phân tích, không phải sự thật về game.</p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Tính năng</th>
+<th>Mình thấy thế nào</th>
+<th>Tác dụng với người chơi</th>
+<th>Nếu là mình</th>
+<th>Lý do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Điểm NES thưởng 4 hàng gấp 7,5 lần</td>
+<td>Rất mạnh, tạo kịch tính</td>
+<td>Người chơi liều chất cao, mỗi thanh dài là một khoảnh khắc</td>
+<td>Giữ cho chế độ cổ điển</td>
+<td>Tạo ra chính cái hồi hộp làm Tetris NES vẫn được thi đấu</td>
+</tr>
+<tr class="even">
+<td>Không có giữ khối và bóng khối</td>
+<td>Khó, nhiều lỗi oan</td>
+<td>Tăng may rủi và lỗi tay</td>
+<td>Cải thiện</td>
+<td>Thêm bóng khối là tối thiểu; giữ khối để làm tuỳ chọn</td>
+</tr>
+<tr class="odd">
+<td>Ra khối hoàn toàn ngẫu nhiên</td>
+<td>Kịch tính nhưng bất công</td>
+<td>Có ván thua vì xui</td>
+<td>Cải thiện</td>
+<td>Dùng túi 7 khối cho chế độ đối kháng; để ngẫu nhiên cho chế độ cổ điển</td>
+</tr>
+<tr class="even">
+<td>Bảng đếm số khối đã ra</td>
+<td>Chi tiết nhỏ mà hay</td>
+<td>Giúp người chơi tự tính rủi ro</td>
+<td>Giữ</td>
+<td>Cho người chơi thông tin để ra quyết định, không quyết thay</td>
+</tr>
+<tr class="odd">
+<td>Màn hình chết ở cấp 29</td>
+<td>Lỗi thiết kế vô tình nhưng thành huyền thoại</td>
+<td>Tạo mốc thử thách cho cộng đồng</td>
+<td>Giữ (ở bản cổ điển)</td>
+<td>Cộng đồng đã biến nó thành nội dung thi đấu</td>
+</tr>
+<tr class="even">
+<td>Không có tiến độ lưu lại</td>
+<td>Đúng tinh thần game, nhưng khó giữ chân trên mobile</td>
+<td>Mỗi ván là một ván sạch</td>
+<td>Cải thiện cho bản mobile</td>
+<td>Thêm mục tiêu hằng ngày nhỏ, không đụng vào luật chơi</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Bài học cho một game designer</h2>
+<ol type="1">
+<li><p>Bảng điểm là công cụ thiết kế lối chơi mạnh nhất; đổi một con số là đổi cả chiến thuật.</p></li>
+<li><p>Cách sinh ngẫu nhiên phải hợp với mục tiêu: kịch tính cho chơi đơn, công bằng cho chơi đối kháng.</p></li>
+<li><p>Luật ít mà sâu đến từ áp lực tăng dần (tốc độ) cộng với lập kế hoạch.</p></li>
+<li><p>Thông tin hiển thị (khối tiếp theo, bảng đếm, bóng khối) điều chỉnh độ khó mà không đổi luật.</p></li>
+</ol>
+<h2>Điểm yếu và đề xuất</h2>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Điểm yếu (nhận xét của người phân tích)</th>
+<th>Đề xuất</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bản NES phạt quá nặng vì xui</td>
+<td>Túi 7 khối hoặc giới hạn khoảng cách tối đa giữa hai thanh dài</td>
+</tr>
+<tr class="even">
+<td>Người mới không biết xoá 4 hàng lợi hơn nhiều</td>
+<td>Một màn hướng dẫn ngắn cho thấy so sánh điểm</td>
+</tr>
+<tr class="odd">
+<td>Bản cổ điển không có lý do quay lại ngoài điểm cao</td>
+<td>Bảng xếp hạng bạn bè, thử thách hằng ngày cùng một chuỗi khối cho mọi người</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Nếu làm một game kiểu này cho mobile</h2>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Chỉ số</th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Độ dài ván trung bình</td>
+<td>Ván quá dài trên mobile làm người chơi bỏ giữa chừng</td>
+</tr>
+<tr class="even">
+<td>Tỉ lệ dùng giữ khối và cấp thua trung bình</td>
+<td>Cho biết độ khó ban đầu có hợp không</td>
+</tr>
+<tr class="odd">
+<td>D1, D7</td>
+<td>Game không có tiến độ lưu dễ có D1 tốt nhưng D7 thấp; cần đo để biết có cần thêm mục tiêu hằng ngày không</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Nguồn</h2>
+<ul>
+<li><p><a href="https://en.wikipedia.org/wiki/Tetris_(NES_video_game)" rel="noopener">Wikipedia, Tetris (NES video game)</a>: năm ra mắt, các cấp tăng tốc, màn hình chết cấp 29, doanh số khoảng 8 triệu đến 2004, cách sinh khối.</p></li>
+<li><p><a href="https://harddrop.com/wiki/Scoring" rel="noopener">Hard Drop Tetris Wiki, Scoring</a>: bảng điểm NES và Guideline.</p></li>
+<li><p>Phép tính 4,6% là mô hình minh hoạ do người viết đặt, giả định bảy loại khối ra đều nhau.</p></li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Bài khác" data-en-label="Other teardowns"><a class="pn prev" href="super-mario-bros.html"><span data-en="Previous">Bài trước</span><b>Super Mario Bros. (1985)</b></a><a class="pn next" href="yu-gi-oh-master-duel.html"><span data-en="Next">Bài sau</span><b>Yu-Gi-Oh! Master Duel</b></a></nav>
+  </main>
+  <footer data-en="Tuấn (TuanNor), 2026. Analyses written in Vietnamese; every figure is cited next to where it appears.">Tuấn (TuanNor), 2026. Mọi con số trong bài đều có nguồn ghi ngay bên cạnh.</footer>
+</div>
+<script>
+(function(){
+  var META = {vi: {title: "Mổ xẻ game: Tetris (NES 1989) | Tuấn (TuanNor)"}, en: {title: "Game teardown: Tetris (NES 1989) | Tuấn (TuanNor)"}};
+  var nodes = document.querySelectorAll('[data-en]');
+  nodes.forEach(function(n){ n.setAttribute('data-vi', n.innerHTML); });
+  var labels = document.querySelectorAll('[data-en-label]');
+  labels.forEach(function(n){ n.setAttribute('data-vi-label', n.getAttribute('aria-label')); });
+  var hrefs = document.querySelectorAll('a[href^="../"],a[href^="./"],a[href$=".html"]');
+  function apply(lang){
+    nodes.forEach(function(n){ n.innerHTML = n.getAttribute(lang === 'en' ? 'data-en' : 'data-vi'); });
+    labels.forEach(function(n){ n.setAttribute('aria-label', n.getAttribute(lang === 'en' ? 'data-en-label' : 'data-vi-label')); });
+    document.documentElement.lang = lang;
+    document.title = META[lang].title;
+    document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    document.querySelectorAll('[data-only]').forEach(function(n){ n.hidden = n.getAttribute('data-only') !== lang; });
+    try { localStorage.setItem('lang', lang); } catch(e) {}
+  }
+  var start = 'vi';
+  var q = new URLSearchParams(location.search).get('lang');
+  if (q === 'en' || q === 'vi') start = q;
+  else { try { var s = localStorage.getItem('lang'); if (s === 'en' || s === 'vi') start = s; } catch(e) {} }
+  apply(start);
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var lang = b.getAttribute('data-lang'); apply(lang);
+      var u = new URL(location.href); u.searchParams.set('lang', lang); history.replaceState(null, '', u);
+    });
+  });
+})();
+</script>
+</body>
+</html>

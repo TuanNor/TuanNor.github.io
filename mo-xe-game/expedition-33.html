@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mổ xẻ game: Clair Obscur: Expedition 33 | Tuấn (TuanNor)</title>
+<meta name="description" content="Ghép đánh theo lượt với né và đỡ theo thời gian thực, hai kiểu chơi tưởng như trái nhau.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="../">Tuấn (TuanNor)</a>
+    <nav aria-label="Mục chính" data-en-label="Main">
+      <a href="../#du-an" data-en="Projects">Dự án</a>
+      <a href="../#choi-ngay" data-en="Play now">Chơi ngay</a>
+      <a href="./" data-en="Teardowns">Mổ xẻ game</a>
+      <a href="../#lien-he" data-en="Contact">Liên hệ</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+      <button type="button" data-lang="vi" aria-pressed="true">VI</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main class="art">
+    <p class="crumb"><a href="./" data-en="← All 14 teardowns">← Cả 14 bài mổ xẻ</a></p>
+    <header class="art-head">
+      <p class="num" data-en="Teardown 14">Mổ xẻ 14</p>
+      <h1>Clair Obscur: Expedition 33</h1>
+      <p class="meta"><span class="tag" data-en="Turn-based RPG">Nhập vai theo lượt</span> <span data-en="Version analysed: Version 1.3.0 · June–July 2025">Phiên bản được phân tích: Bản 1.3.0 · tháng 6–7/2025</span></p>
+      <p class="sum" data-en="Turn-based combat merged with real-time dodging and parrying, two styles that seem to pull in opposite directions.">Ghép đánh theo lượt với né và đỡ theo thời gian thực, hai kiểu chơi tưởng như trái nhau.</p>
+      <p class="dl"><a class="btn" href="files/MoXe_Expedition33.pdf" data-en="Download PDF">Tải PDF</a> <a class="btn" href="files/MoXe_Expedition33.docx" data-en="Download Word">Tải Word</a></p>
+      <p class="note" data-only="en" hidden>The full analysis below is in Vietnamese. The summary above is in English.</p>
+    </header>
+    <article class="prose" lang="vi">
+<p><strong>Phân tích dựa trên phiên bản 1.3.0 tại thời điểm tháng 6–7/2025, khoảng 2–3 tháng sau khi ra mắt ngày 24/4/2025.</strong> Bản 1.3.0 ra ngày 10/6/2025 (OpenCritic, dẫn Game Rant).</p>
+<p>Expedition 33 là game nhập vai đánh theo lượt của Sandfall Interactive, một studio Pháp, do Kepler Interactive phát hành (PC Gamer). Điểm đặc biệt là trong lượt của kẻ địch, người chơi phải né, đỡ hoặc nhảy qua đòn đánh theo thời gian thực. Mình mổ xẻ game này vì nó là bài học rõ về việc ghép hai kiểu chơi tưởng như trái nhau, đúng mảng combat mà mình muốn theo.</p>
+<h2>Qua mắt người chơi</h2>
+<p>Trận đánh đầu tiên trông như một game nhập vai Nhật cổ điển: chọn chiêu, chọn mục tiêu, chờ lượt. Rồi kẻ địch vung đòn, và bạn nhận ra mình phải bấm né đúng lúc. Bấm trễ, nhân vật có thể mất gần hết máu chỉ trong một đòn (PC Gamer). Từ lúc đó, mỗi lượt của kẻ địch không còn là lúc ngồi chờ nữa.</p>
+<p>Đỡ đòn hoàn hảo là thứ người chơi nhớ nhất. Đỡ trúng thì không mất máu và còn được cộng điểm hành động, nhưng khó hơn né rất nhiều (Epic Games Store). Cảm giác đỡ trọn một chuỗi đòn dài của trùm rồi phản đòn lại giống như chơi đúng nhịp một bài nhạc, và có người viết đánh giá nói thẳng rằng đôi lúc combat giống game nhịp điệu gắn thêm phần nhập vai (PC Gamer).</p>
+<p>Mặt trái của cảm giác đó: nếu bạn đỡ giỏi, cách xây đội hình gần như không còn quan trọng, vì đỡ đúng là thắng. Người viết PC Gamer kể họ luôn thắng nhờ đỡ đúng chứ không nhờ chiến thuật. Còn với người phản xạ chậm, những trùm nhiều giai đoạn tung đòn mới ở cuối trận có thể rất mệt.</p>
+<p>Ngoài combat, thứ đọng lại là thế giới, hình ảnh, âm nhạc, lồng tiếng và câu chuyện (PC Gamer). Dàn diễn viên lồng tiếng có Andy Serkis và Jennifer English (PC Gamer).</p>
+<h2>Tóm tắt</h2>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Mục</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Thể loại</td>
+<td>Nhập vai đánh theo lượt có né, đỡ theo thời gian thực</td>
+</tr>
+<tr class="even">
+<td>Nhà phát triển</td>
+<td>Sandfall Interactive (PC Gamer)</td>
+</tr>
+<tr class="odd">
+<td>Nhà phát hành</td>
+<td>Kepler Interactive (PC Gamer)</td>
+</tr>
+<tr class="even">
+<td>Nền tảng lúc ra mắt</td>
+<td>PS5, Xbox Series, PC; có trên Game Pass (OpenCritic)</td>
+</tr>
+<tr class="odd">
+<td>Thời lượng</td>
+<td>Khoảng 20 giờ theo PC Gamer; TechRadar chơi hơn 40 giờ, mạch chính khoảng 30 giờ cùng nhiều nhiệm vụ phụ</td>
+</tr>
+<tr class="even">
+<td>Điểm đánh giá</td>
+<td>PC Gamer 70/100; TechRadar gọi là ứng viên sớm cho game của năm</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Vòng lặp cốt lõi</h2>
+<ol type="1">
+<li><p>Đi qua bản đồ lớn và các khu vực nhỏ. Kẻ địch đi tuần, không có trận ngẫu nhiên (PC Gamer).</p></li>
+<li><p>Chạm kẻ địch để vào trận. Đánh trước được thì nhân vật hành động trước, đứng đầu thứ tự lượt (Epic Games Store).</p></li>
+<li><p>Trong trận: dùng điểm hành động cho chiêu ở lượt mình, né và đỡ ở lượt kẻ địch.</p></li>
+<li><p>Thắng thì nhận vũ khí và Pictos, học Lumina, rồi đi tiếp đến điểm nghỉ. Bình thuốc có hạn và chỉ hồi lại ở điểm nghỉ (PC Gamer).</p></li>
+</ol>
+<h2>Hệ thống chính</h2>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Hệ thống</th>
+<th>Cách chạy</th>
+<th>Ý kiến của mình</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Né và đỡ thời gian thực</td>
+<td>Né dễ hơn, đỡ khó hơn nhưng được cộng điểm hành động (Epic Games Store)</td>
+<td><strong>Giữ, đây là lõi.</strong> Biến lượt của kẻ địch thành lúc người chơi phải tập trung nhất.</td>
+</tr>
+<tr class="even">
+<td>Điểm hành động (AP)</td>
+<td>Đòn đánh thường cộng 1 AP; né và đỡ hoàn hảo cũng cho AP; chiêu tốn AP (TechRadar)</td>
+<td><strong>Giữ.</strong> Gắn phòng thủ với tấn công: đỡ tốt thì có thêm chiêu mạnh.</td>
+</tr>
+<tr class="odd">
+<td>Bắn tự do (Free Aim)</td>
+<td>Tự ngắm bắn vào điểm yếu, mỗi phát tốn 1 AP (TechRadar)</td>
+<td><strong>Giữ.</strong> Thêm một kỹ năng ngắm ngay trong game theo lượt.</td>
+</tr>
+<tr class="even">
+<td>Pictos</td>
+<td>Mỗi nhân vật mang tối đa 3 Pictos, tăng chỉ số và có một hiệu ứng bị động (Epic Games Store; TechRadar)</td>
+<td><strong>Giữ.</strong> Giới hạn 3 ô buộc người chơi chọn.</td>
+</tr>
+<tr class="odd">
+<td>Lumina</td>
+<td>Thắng 4 trận khi đang mang một Picto thì học được hiệu ứng của nó; nhân vật khác dùng Lumina Points để gắn hiệu ứng đó mà không cần Picto gốc (Epic Games Store)</td>
+<td><strong>Giữ, nhưng cần phản hồi rõ hơn.</strong> Hệ thống sâu, nhưng PC Gamer chê là lựa chọn xây đội ít được game phản hồi.</td>
+</tr>
+<tr class="even">
+<td>Cơ chế riêng từng nhân vật</td>
+<td>Gustave nạp tay máy cho đòn mạnh; Lune dùng các vết nguyên tố; Maelle đổi thế kiếm, thế Virtuoso nhân ba sát thương nhưng khó giữ; Monoco học đòn của kẻ địch (PC Gamer; Epic Games Store)</td>
+<td><strong>Giữ.</strong> Mỗi người một kiểu nghĩ, làm đội hình đáng để thử.</td>
+</tr>
+<tr class="odd">
+<td>Bình thuốc có hạn</td>
+<td>Chỉ hồi lại ở điểm nghỉ (PC Gamer)</td>
+<td><strong>Giữ.</strong> Biến mỗi đoạn đường thành một bài toán tài nguyên.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Giao diện và trải nghiệm</h2>
+<p>Menu chiến đấu gọn, nhưng game có nhiều thuật ngữ, và TechRadar nói các hệ thống có thể làm người muốn đánh đơn giản bị ngợp. TechRadar cũng chê không có nhật ký nhiệm vụ, không có bản đồ nhỏ, không so sánh vũ khí nhanh được trong menu nhân vật, và thiếu chế độ tự phòng thủ cho người cần trợ năng. Game có phần hướng dẫn tuỳ chọn ở đầu, và trận đấu tay đôi với Maelle ở phần mở đầu có thể chơi lại để luyện (Epic Games Store).</p>
+<h2>Hình ảnh và âm thanh</h2>
+<p>Đây là điểm game được khen nhiều nhất: thế giới, hình ảnh, âm nhạc và lồng tiếng (PC Gamer). Với combat, âm thanh và hoạt ảnh lúc kẻ địch vung đòn là thông tin sống còn, vì người chơi đọc thời điểm né, đỡ từ đó. Một game dựa vào phản xạ phải coi hoạt ảnh báo đòn là một phần của luật chơi, không chỉ là trang trí.</p>
+<h2>Cân bằng</h2>
+<p>Các số trong ví dụ dưới đây lấy từ TechRadar: đòn đánh thường cộng 1 AP, mỗi phát bắn tự do tốn 1 AP. <strong>Mô hình minh hoạ do người viết đặt</strong> cho số AP đỡ đòn hoàn hảo mang lại: giả sử mỗi lần đỡ hoàn hảo cộng 1 AP, và kẻ địch tung một chuỗi 4 đòn.</p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Người chơi</th>
+<th>Số đòn đỡ trúng trong chuỗi 4 đòn</th>
+<th>AP có thêm từ phòng thủ</th>
+<th>Cộng 1 AP từ đòn đánh thường ở lượt mình</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mới chơi</td>
+<td>1</td>
+<td>1</td>
+<td>2 AP</td>
+</tr>
+<tr class="even">
+<td>Khá</td>
+<td>3</td>
+<td>3</td>
+<td>4 AP</td>
+</tr>
+<tr class="odd">
+<td>Giỏi</td>
+<td>4</td>
+<td>4</td>
+<td>5 AP</td>
+</tr>
+</tbody>
+</table></div>
+<p>Trong mô hình này, người giỏi có gấp hai lần rưỡi tài nguyên so với người mới chỉ nhờ phòng thủ. Đó là lý do người giỏi đánh nhanh hơn hẳn, và cũng là lý do lựa chọn xây đội bị lu mờ: kỹ năng đỡ quyết định nhiều hơn món đồ đang mang.</p>
+<p>Bản 1.3.0 ngày 10/6/2025 nới khung thời gian đỡ và né ở chế độ Story thêm 40% và giảm sát thương nhận vào (OpenCritic, dẫn Game Rant). Đây là cách đúng để giúp người phản xạ chậm mà không động vào độ khó của các chế độ khác.</p>
+<h2>Mốc phân tích so với bây giờ</h2>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Thay đổi sau mốc tháng 6–7/2025</th>
+<th>Thời điểm và nguồn</th>
+<th>Ý kiến của mình</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bán vượt 5 triệu bản; công bố bản cập nhật cảm ơn miễn phí với khu vực mới, trùm mới, trang phục và 7 ngôn ngữ mới, có tiếng Việt</td>
+<td>8/10/2025 (Gematsu)</td>
+<td>Thêm tiếng Việt mở game cho người chơi Việt Nam.</td>
+</tr>
+<tr class="even">
+<td>Thắng 9 giải tại The Game Awards 2025, trong đó có Game of the Year</td>
+<td>12/2025 (PC Gamer; Gematsu)</td>
+<td>Cho thấy một studio mới có thể thắng lớn nhờ một ý tưởng combat rõ ràng.</td>
+</tr>
+<tr class="odd">
+<td>Doanh số khoảng 8 triệu bản</td>
+<td>Tháng 4/2026 (Gematsu)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Ý kiến cá nhân</h2>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Tính năng</th>
+<th>Cảm giác</th>
+<th>Tác dụng với người chơi</th>
+<th>Giữ, sửa hay bỏ</th>
+<th>Lý do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Né, đỡ thời gian thực</td>
+<td>Căng, đã tay</td>
+<td>Lượt kẻ địch hết nhàm</td>
+<td>Giữ</td>
+<td>Là thứ làm game khác mọi game theo lượt</td>
+</tr>
+<tr class="even">
+<td>Đỡ hoàn hảo cộng AP</td>
+<td>Được thưởng xứng đáng</td>
+<td>Gắn phòng thủ với tấn công</td>
+<td>Giữ</td>
+<td>Một hành động phục vụ hai việc</td>
+</tr>
+<tr class="odd">
+<td>Lumina</td>
+<td>Thích sưu tầm</td>
+<td>Nhiều lối xây đội</td>
+<td>Sửa</td>
+<td>Cần cho thấy rõ build đang giúp được bao nhiêu</td>
+</tr>
+<tr class="even">
+<td>Né trượt bị phạt nặng</td>
+<td>Sợ, phải học thuộc</td>
+<td>Người chơi học thuộc thay vì nghĩ</td>
+<td>Sửa</td>
+<td>Giảm phạt ở lần trượt đầu để người chơi dám thử chiến thuật</td>
+</tr>
+<tr class="odd">
+<td>Trùm nhiều giai đoạn</td>
+<td>Mệt ở cuối</td>
+<td>Thử thách dài</td>
+<td>Sửa</td>
+<td>Không đưa đòn hoàn toàn mới vào giai đoạn cuối mà không báo trước</td>
+</tr>
+<tr class="even">
+<td>Chế độ Story nới khung đỡ</td>
+<td>Dễ thở</td>
+<td>Mở game cho người phản xạ chậm</td>
+<td>Giữ</td>
+<td>Giúp người cần mà không làm game dễ đi với người khác</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Bài học cho một nhà thiết kế mới</h2>
+<ul>
+<li><p>Ghép hai kiểu chơi được, miễn là có một tài nguyên chung nối chúng lại, như AP ở đây.</p></li>
+<li><p>Khi kỹ năng tay quá quan trọng, hệ thống xây đội sẽ bị lu mờ. Cần cân lại để cả hai đều có giá trị.</p></li>
+<li><p>Hoạt ảnh báo đòn là luật chơi, phải được thiết kế và thử nghiệm kỹ như chỉ số.</p></li>
+<li><p>Hỗ trợ người phản xạ chậm bằng chế độ riêng, như nới khung đỡ ở Story, thay vì làm dễ toàn bộ game.</p></li>
+<li><p>Bản địa hoá, như thêm tiếng Việt, mở rộng thị trường rất rõ.</p></li>
+</ul>
+<h2>Điểm yếu</h2>
+<ul>
+<li><p>Phần thời gian thực lấn át phần chiến thuật (PC Gamer).</p></li>
+<li><p>Lựa chọn xây đội ít được phản hồi (PC Gamer).</p></li>
+<li><p>Thiếu nhật ký nhiệm vụ, bản đồ nhỏ và chế độ tự phòng thủ cho trợ năng (TechRadar).</p></li>
+</ul>
+<h2>Nguồn</h2>
+<ul>
+<li><p>PC Gamer, bài đánh giá Clair Obscur: Expedition 33 của Justin Wagner (70/100).</p></li>
+<li><p>TechRadar, bài đánh giá của Rob Dwiar (28/4/2025).</p></li>
+<li><p>Epic Games Store, “Clair Obscur: Expedition 33 guide”.</p></li>
+<li><p>OpenCritic, tin bản cập nhật 1.3.0 (6/2025, dẫn Game Rant).</p></li>
+<li><p>Gematsu, tin doanh số 5 triệu bản và bản cập nhật cảm ơn (8/10/2025).</p></li>
+<li><p>PC Gamer, “Clair Obscur: Expedition 33 takes home an absurd 9 wins at The Game Awards” (12/2025).</p></li>
+<li><p>Gematsu, “The Game Awards 2025 winners announced” (12/2025).</p></li>
+<li><p>Gematsu, tin doanh số khoảng 8 triệu bản (4/2026).</p></li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Bài khác" data-en-label="Other teardowns"><a class="pn prev" href="hollow-knight-silksong.html"><span data-en="Previous">Bài trước</span><b>Hollow Knight: Silksong</b></a></nav>
+  </main>
+  <footer data-en="Tuấn (TuanNor), 2026. Analyses written in Vietnamese; every figure is cited next to where it appears.">Tuấn (TuanNor), 2026. Mọi con số trong bài đều có nguồn ghi ngay bên cạnh.</footer>
+</div>
+<script>
+(function(){
+  var META = {vi: {title: "Mổ xẻ game: Clair Obscur: Expedition 33 | Tuấn (TuanNor)"}, en: {title: "Game teardown: Clair Obscur: Expedition 33 | Tuấn (TuanNor)"}};
+  var nodes = document.querySelectorAll('[data-en]');
+  nodes.forEach(function(n){ n.setAttribute('data-vi', n.innerHTML); });
+  var labels = document.querySelectorAll('[data-en-label]');
+  labels.forEach(function(n){ n.setAttribute('data-vi-label', n.getAttribute('aria-label')); });
+  var hrefs = document.querySelectorAll('a[href^="../"],a[href^="./"],a[href$=".html"]');
+  function apply(lang){
+    nodes.forEach(function(n){ n.innerHTML = n.getAttribute(lang === 'en' ? 'data-en' : 'data-vi'); });
+    labels.forEach(function(n){ n.setAttribute('aria-label', n.getAttribute(lang === 'en' ? 'data-en-label' : 'data-vi-label')); });
+    document.documentElement.lang = lang;
+    document.title = META[lang].title;
+    document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    document.querySelectorAll('[data-only]').forEach(function(n){ n.hidden = n.getAttribute('data-only') !== lang; });
+    try { localStorage.setItem('lang', lang); } catch(e) {}
+  }
+  var start = 'vi';
+  var q = new URLSearchParams(location.search).get('lang');
+  if (q === 'en' || q === 'vi') start = q;
+  else { try { var s = localStorage.getItem('lang'); if (s === 'en' || s === 'vi') start = s; } catch(e) {} }
+  apply(start);
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var lang = b.getAttribute('data-lang'); apply(lang);
+      var u = new URL(location.href); u.searchParams.set('lang', lang); history.replaceState(null, '', u);
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mổ xẻ game: Slay the Spire | Tuấn (TuanNor)</title>
+<meta name="description" content="Vì sao ghép xây bộ bài với roguelike lại chạy được, và bài học &quot;không lấy cũng là một lựa chọn&quot;.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="../">Tuấn (TuanNor)</a>
+    <nav aria-label="Mục chính" data-en-label="Main">
+      <a href="../#du-an" data-en="Projects">Dự án</a>
+      <a href="../#choi-ngay" data-en="Play now">Chơi ngay</a>
+      <a href="./" data-en="Teardowns">Mổ xẻ game</a>
+      <a href="../#lien-he" data-en="Contact">Liên hệ</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+      <button type="button" data-lang="vi" aria-pressed="true">VI</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main class="art">
+    <p class="crumb"><a href="./" data-en="← All 14 teardowns">← Cả 14 bài mổ xẻ</a></p>
+    <header class="art-head">
+      <p class="num" data-en="Teardown 09">Mổ xẻ 09</p>
+      <h1>Slay the Spire</h1>
+      <p class="meta"><span class="tag" data-en="Roguelike deckbuilder">Roguelike thẻ bài</span> <span data-en="Version analysed: Version 1.0 · March 2019">Phiên bản được phân tích: Bản 1.0 · tháng 3/2019</span></p>
+      <p class="sum" data-en="Why deckbuilding plus roguelike works, and the lesson that skipping a card is also a choice.">Vì sao ghép xây bộ bài với roguelike lại chạy được, và bài học &quot;không lấy cũng là một lựa chọn&quot;.</p>
+      <p class="dl"><a class="btn" href="files/MoXe_SlayTheSpire.pdf" data-en="Download PDF">Tải PDF</a> <a class="btn" href="files/MoXe_SlayTheSpire.docx" data-en="Download Word">Tải Word</a></p>
+      <p class="note" data-only="en" hidden>The full analysis below is in Vietnamese. The summary above is in English.</p>
+    </header>
+    <article class="prose" lang="vi">
+<p><strong>Phân tích dựa trên phiên bản 1.0 (cùng các bản vá nhỏ ngay sau đó) tại thời điểm tháng 3/2019, khoảng 2–3 tháng sau khi ra mắt ngày 23/1/2019.</strong> Đây là ngày game rời Early Access (TechRaptor; PC Gamer đưa tin ngày 24/1/2019). Bản Early Access mở từ 14/11/2017 (PC Gamer). Ở mốc này game có ba nhân vật: Ironclad, Silent và Defect. Nhân vật thứ tư, Watcher, chỉ đến ở bản 2.0 ngày 15/1/2020 (PC Gamer).</p>
+<p>Slay the Spire của Mega Crit Games ghép hai thứ tưởng không liên quan: xây bộ bài như game thẻ bài và chạy một lượt chơi ngắn, chết là làm lại như roguelike. Bài này mổ xẻ vì sao công thức đó chạy được, và mình sẽ giữ, sửa hay bỏ từng phần nếu làm một game tương tự.</p>
+<h2>Qua mắt người chơi</h2>
+<p>Ván đầu tiên thường kết thúc rất nhanh. Bạn cầm Ironclad với mười lá bài cơ bản, nhặt lá nào thấy mạnh, rồi chết ở một con quái tinh anh vì bộ bài phình to mà chẳng lá nào ăn khớp với nhau. Cái chết đó không thấy oan, vì bạn nhìn lại được từng lựa chọn của mình.</p>
+<p>Đến ván thứ năm, thứ mười, bạn bắt đầu bỏ qua phần thưởng bài. Đây là khoảnh khắc game dạy người chơi điều quan trọng nhất của nó: không lấy cũng là một lựa chọn. Rồi một ván bạn gặp đúng hai lá bài và một cổ vật hợp nhau, sát thương nhân lên, và trùm cuối gục trong hai lượt. Cảm giác “mình vừa tự chế ra một cỗ máy” là thứ kéo người ta bấm ván mới ngay sau đó.</p>
+<p>Bản đồ cũng góp phần vào cảm giác ấy. Bạn thấy trước cả chặng đường, thấy chỗ nào có quái tinh anh, cửa hàng, lửa trại, và tự cân xem hôm nay mình đủ khoẻ để mạo hiểm hay không. Thua vì liều là thua do chính mình.</p>
+<p>Điều người chơi hay phàn nàn: vài ván chết vì xui thật sự, ví dụ bị chia toàn bài không hợp ngay từ tầng đầu. Game không che điều đó, nên với người mới, chuỗi thua đầu tiên có thể làm họ bỏ cuộc trước khi hiểu được chiều sâu.</p>
+<h2>Tóm tắt</h2>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Mục</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Thể loại</td>
+<td>Roguelike xây bộ bài, đánh theo lượt</td>
+</tr>
+<tr class="even">
+<td>Nhà phát triển</td>
+<td>Mega Crit Games</td>
+</tr>
+<tr class="odd">
+<td>Nền tảng ở mốc phân tích</td>
+<td>PC (Steam)</td>
+</tr>
+<tr class="even">
+<td>Nhân vật ở mốc phân tích</td>
+<td>Ironclad, Silent, Defect (PC Gamer)</td>
+</tr>
+<tr class="odd">
+<td>Chế độ có sẵn khi rời Early Access</td>
+<td>Ascension, Daily Climb, Custom mode, ván có seed, màn cuối Act 4 (PC Gamer)</td>
+</tr>
+<tr class="even">
+<td>Bản 1.0</td>
+<td>Chủ yếu sửa lỗi và chỉnh giao diện nhỏ, vì nội dung đã được thêm dần trong Early Access (PC Gamer)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Vòng lặp cốt lõi</h2>
+<ol type="1">
+<li><p>Chọn đường trên bản đồ: quái thường, quái tinh anh, sự kiện, cửa hàng, lửa trại, rương.</p></li>
+<li><p>Đánh một trận theo lượt: mỗi lượt nhận 3 Năng lượng để đánh bài (slaythespire.wiki.gg, trang Energy).</p></li>
+<li><p>Thắng thì chọn 1 trong vài lá bài thưởng, hoặc bỏ qua.</p></li>
+<li><p>Nhặt cổ vật (relic) làm thay đổi luật chơi cho cả ván.</p></li>
+<li><p>Chết thì mở khoá thêm bài, cổ vật và cấp độ Ascension, rồi bắt đầu ván mới.</p></li>
+</ol>
+<p>Vòng ngắn là từng trận. Vòng giữa là cả ván. Vòng dài là việc mở khoá và leo Ascension qua nhiều ván.</p>
+<h2>Hệ thống chính</h2>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Hệ thống</th>
+<th>Cách chạy</th>
+<th>Ý kiến của mình</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bộ bài khởi đầu</td>
+<td>Ironclad có 80 máu, bộ 10 lá: 5 Strike, 4 Defend, 1 Bash (HighGround Gaming)</td>
+<td><strong>Giữ.</strong> Bộ bài cố tình yếu, nên mỗi lá thêm vào đều có ý nghĩa rõ.</td>
+</tr>
+<tr class="even">
+<td>Ý định của quái</td>
+<td>Quái hiện trước biểu tượng việc nó sắp làm ở lượt tới</td>
+<td><strong>Giữ, đây là lõi.</strong> Người chơi tính được, nên thua là thua do tính sai, không phải do bị úp sọt.</td>
+</tr>
+<tr class="odd">
+<td>Năng lượng</td>
+<td>3 Năng lượng mỗi lượt (slaythespire.wiki.gg)</td>
+<td><strong>Giữ.</strong> Con số nhỏ buộc người chơi chọn, không xả hết được.</td>
+</tr>
+<tr class="even">
+<td>Cổ vật</td>
+<td>Vật phẩm bị động đổi luật cả ván</td>
+<td><strong>Giữ.</strong> Là nơi tạo ra những ván “hợp cạ” đáng nhớ.</td>
+</tr>
+<tr class="odd">
+<td>Bản đồ nhánh</td>
+<td>Thấy trước cả chặng, tự chọn mức rủi ro</td>
+<td><strong>Giữ.</strong> Biến độ khó thành lựa chọn của người chơi.</td>
+</tr>
+<tr class="even">
+<td>Lửa trại</td>
+<td>Chọn hồi máu hoặc nâng cấp một lá</td>
+<td><strong>Giữ.</strong> Một quyết định nhỏ nhưng luôn khó, rất đáng học.</td>
+</tr>
+<tr class="odd">
+<td>Ascension</td>
+<td>Các cấp độ khó tăng dần sau khi thắng</td>
+<td><strong>Cải thiện cách giới thiệu.</strong> Chiều sâu dài hạn tốt, nhưng người mới khó biết mình nên leo khi nào.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Giao diện và trải nghiệm</h2>
+<p>Màn hình trận đấu gói gọn mọi thứ cần quyết định: bài trên tay, năng lượng, máu và giáp hai bên, ý định của quái. Di chuột lên một từ khoá như Vulnerable là hiện giải thích ngay, nên người chơi không phải mở sách luật. Bản đồ được vẽ như một tấm giấy cũ, đọc rất nhanh.</p>
+<p>Điểm yếu là các hiệu ứng chồng nhiều lớp ở cuối ván. Khi có hàng chục cổ vật, dải biểu tượng phía trên trở nên khó đọc.</p>
+<h2>Hình ảnh và âm thanh</h2>
+<p>Hình vẽ đơn giản, đôi khi thô, nhưng mỗi lá bài nhận ra được bằng hình và màu khung. Đó là lựa chọn hợp lý cho một đội nhỏ: tiền dồn vào luật chơi, không dồn vào hoạt hình. Âm thanh đánh trúng và tiếng giáp vỡ rõ ràng, giúp người chơi cảm được sát thương mà không cần đọc số.</p>
+<h2>Cân bằng</h2>
+<p>Các số trong ví dụ dưới đây lấy từ HighGround Gaming: Strike tốn 1 Năng lượng gây 6 sát thương, Bash tốn 2 Năng lượng gây 8 sát thương và gây Vulnerable, khiến mục tiêu nhận thêm 50% sát thương.</p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Cách đánh trong một lượt có 3 Năng lượng</th>
+<th>Sát thương lượt đó</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3 Strike</td>
+<td>6 + 6 + 6 = 18</td>
+</tr>
+<tr class="even">
+<td>Bash rồi 1 Strike</td>
+<td>8 + 6 × 1,5 = 17</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nhìn riêng lượt đầu, đánh 3 Strike nhỉnh hơn. Bash đáng giá vì Vulnerable còn tác dụng ở các lượt sau, nên game dạy người chơi nghĩ xa hơn một lượt. Đây là kiểu bài toán nhỏ mà nhà thiết kế có thể kiểm tra bằng bảng tính trước khi đưa vào game.</p>
+<p><strong>Mô hình minh hoạ do người viết đặt</strong> về việc bộ bài phình to. Giả sử mỗi lượt rút 5 lá và bộ bài chỉ có 1 lá mạnh:</p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Số lá trong bộ</th>
+<th>Khả năng rút được lá mạnh ở lượt đầu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10 lá</td>
+<td>5/10 = 50%</td>
+</tr>
+<tr class="even">
+<td>20 lá</td>
+<td>5/20 = 25%</td>
+</tr>
+<tr class="odd">
+<td>30 lá</td>
+<td>5/30 ≈ 17%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mô hình này giải thích vì sao người chơi giỏi hay bỏ qua bài thưởng: mỗi lá thêm vào làm loãng lá tốt nhất.</p>
+<h2>Mốc phân tích so với bây giờ</h2>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Thay đổi sau mốc tháng 3/2019</th>
+<th>Thời điểm và nguồn</th>
+<th>Ý kiến của mình</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Thêm nhân vật thứ tư Watcher, cổ vật và bình thuốc mới, Potion Lab</td>
+<td>Bản 2.0, 15/1/2020 (PC Gamer)</td>
+<td><strong>Đúng hướng.</strong> Thêm nhân vật mới là cách làm mới cả game mà không phá luật cũ.</td>
+</tr>
+<tr class="even">
+<td>Ra phần tiếp theo Slay the Spire 2 dưới dạng Early Access</td>
+<td>5/3/2026 (PC Gamer)</td>
+<td>Cho thấy công thức đủ khoẻ để làm cả một game mới, xem bài riêng về phần 2.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Ý kiến cá nhân</h2>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Tính năng</th>
+<th>Cảm giác</th>
+<th>Tác dụng với người chơi</th>
+<th>Giữ, sửa hay bỏ</th>
+<th>Lý do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ý định của quái</td>
+<td>Yên tâm, như đang chơi cờ</td>
+<td>Biến mỗi lượt thành câu đố có lời giải</td>
+<td>Giữ</td>
+<td>Là thứ làm game công bằng dù có ngẫu nhiên</td>
+</tr>
+<tr class="even">
+<td>Bỏ qua bài thưởng</td>
+<td>Lúc đầu thấy phí, sau thấy khôn</td>
+<td>Dạy người chơi giữ bộ bài gọn</td>
+<td>Giữ</td>
+<td>Tạo chiều sâu mà không thêm luật nào</td>
+</tr>
+<tr class="odd">
+<td>Cổ vật</td>
+<td>Phấn khích khi gặp món hợp</td>
+<td>Tạo những ván đáng kể lại</td>
+<td>Giữ</td>
+<td>Là nguồn bất ngờ chính của mỗi ván</td>
+</tr>
+<tr class="even">
+<td>Bản đồ nhánh</td>
+<td>Chủ động</td>
+<td>Người chơi tự chọn độ khó</td>
+<td>Giữ</td>
+<td>Rủi ro do mình chọn thì thua không ức</td>
+</tr>
+<tr class="odd">
+<td>Ngẫu nhiên lúc đầu ván</td>
+<td>Đôi khi bực</td>
+<td>Mỗi ván một khác</td>
+<td>Sửa</td>
+<td>Thêm vài lựa chọn sửa xui ở tầng đầu để người mới đỡ bỏ cuộc</td>
+</tr>
+<tr class="even">
+<td>Ascension</td>
+<td>Có mục tiêu dài</td>
+<td>Giữ người chơi lâu</td>
+<td>Sửa</td>
+<td>Nên có lời gợi ý khi nào người chơi sẵn sàng leo cấp</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Bài học cho một nhà thiết kế mới</h2>
+<ul>
+<li><p>Cho người chơi thấy trước thông tin (ý định của quái, bản đồ) thì độ khó cao vẫn được chấp nhận.</p></li>
+<li><p>Một con số nhỏ và cố định, như 3 Năng lượng, tạo ra lựa chọn tốt hơn một con số lớn.</p></li>
+<li><p>Kiểm tra cân bằng bằng phép tính đơn giản trước, như bảng Strike và Bash ở trên.</p></li>
+<li><p>Tính năng “không làm gì”, như bỏ qua bài thưởng, có thể là tính năng sâu nhất.</p></li>
+</ul>
+<h2>Điểm yếu</h2>
+<ul>
+<li><p>Người mới dễ gặp chuỗi thua dài trước khi hiểu cách xây bộ bài.</p></li>
+<li><p>Cuối ván, dải cổ vật và hiệu ứng khó đọc.</p></li>
+<li><p>Hình ảnh đơn giản có thể làm một số người chơi lướt qua game trên cửa hàng.</p></li>
+</ul>
+<h2>Nguồn</h2>
+<ul>
+<li><p>PC Gamer, “Slay the Spire is out now, with more PC-specific features coming” (24/1/2019).</p></li>
+<li><p>TechRaptor, tin game rời Early Access (23/1/2019).</p></li>
+<li><p>PC Gamer, “Slay the Spire’s massive 2.0 update introduces a new character and loads more” (1/2020).</p></li>
+<li><p>slaythespire.wiki.gg, trang Energy.</p></li>
+<li><p>HighGround Gaming, “Slay the Spire Ironclad Guide”.</p></li>
+<li><p>PC Gamer, tin Slay the Spire 2 mở Early Access (3/2026).</p></li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Bài khác" data-en-label="Other teardowns"><a class="pn prev" href="yu-gi-oh-master-duel.html"><span data-en="Previous">Bài trước</span><b>Yu-Gi-Oh! Master Duel</b></a><a class="pn next" href="slay-the-spire-2.html"><span data-en="Next">Bài sau</span><b>Slay the Spire 2</b></a></nav>
+  </main>
+  <footer data-en="Tuấn (TuanNor), 2026. Analyses written in Vietnamese; every figure is cited next to where it appears.">Tuấn (TuanNor), 2026. Mọi con số trong bài đều có nguồn ghi ngay bên cạnh.</footer>
+</div>
+<script>
+(function(){
+  var META = {vi: {title: "Mổ xẻ game: Slay the Spire | Tuấn (TuanNor)"}, en: {title: "Game teardown: Slay the Spire | Tuấn (TuanNor)"}};
+  var nodes = document.querySelectorAll('[data-en]');
+  nodes.forEach(function(n){ n.setAttribute('data-vi', n.innerHTML); });
+  var labels = document.querySelectorAll('[data-en-label]');
+  labels.forEach(function(n){ n.setAttribute('data-vi-label', n.getAttribute('aria-label')); });
+  var hrefs = document.querySelectorAll('a[href^="../"],a[href^="./"],a[href$=".html"]');
+  function apply(lang){
+    nodes.forEach(function(n){ n.innerHTML = n.getAttribute(lang === 'en' ? 'data-en' : 'data-vi'); });
+    labels.forEach(function(n){ n.setAttribute('aria-label', n.getAttribute(lang === 'en' ? 'data-en-label' : 'data-vi-label')); });
+    document.documentElement.lang = lang;
+    document.title = META[lang].title;
+    document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    document.querySelectorAll('[data-only]').forEach(function(n){ n.hidden = n.getAttribute('data-only') !== lang; });
+    try { localStorage.setItem('lang', lang); } catch(e) {}
+  }
+  var start = 'vi';
+  var q = new URLSearchParams(location.search).get('lang');
+  if (q === 'en' || q === 'vi') start = q;
+  else { try { var s = localStorage.getItem('lang'); if (s === 'en' || s === 'vi') start = s; } catch(e) {} }
+  apply(start);
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var lang = b.getAttribute('data-lang'); apply(lang);
+      var u = new URL(location.href); u.searchParams.set('lang', lang); history.replaceState(null, '', u);
+    });
+  });
+})();
+</script>
+</body>
+</html>

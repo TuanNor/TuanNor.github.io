@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mổ xẻ game: Hollow Knight: Silksong | Tuấn (TuanNor)</title>
+<meta name="description" content="Phần tiếp theo đổi lõi chiến đấu thế nào, và bài học từ đợt chỉnh độ khó công khai ngay sau ra mắt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="../">Tuấn (TuanNor)</a>
+    <nav aria-label="Mục chính" data-en-label="Main">
+      <a href="../#du-an" data-en="Projects">Dự án</a>
+      <a href="../#choi-ngay" data-en="Play now">Chơi ngay</a>
+      <a href="./" data-en="Teardowns">Mổ xẻ game</a>
+      <a href="../#lien-he" data-en="Contact">Liên hệ</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+      <button type="button" data-lang="vi" aria-pressed="true">VI</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main class="art">
+    <p class="crumb"><a href="./" data-en="← All 14 teardowns">← Cả 14 bài mổ xẻ</a></p>
+    <header class="art-head">
+      <p class="num" data-en="Teardown 13">Mổ xẻ 13</p>
+      <h1>Hollow Knight: Silksong</h1>
+      <p class="meta"><span class="tag" data-en="Metroidvania">Metroidvania</span> <span data-en="Version analysed: Version 1.0.29242 · November 2025">Phiên bản được phân tích: Bản 1.0.29242 · tháng 11/2025</span></p>
+      <p class="sum" data-en="How the sequel changes the combat core, and what its public difficulty patches right after launch teach.">Phần tiếp theo đổi lõi chiến đấu thế nào, và bài học từ đợt chỉnh độ khó công khai ngay sau ra mắt.</p>
+      <p class="dl"><a class="btn" href="files/MoXe_Silksong.pdf" data-en="Download PDF">Tải PDF</a> <a class="btn" href="files/MoXe_Silksong.docx" data-en="Download Word">Tải Word</a></p>
+      <p class="note" data-only="en" hidden>The full analysis below is in Vietnamese. The summary above is in English.</p>
+    </header>
+    <article class="prose" lang="vi">
+<p><strong>Phân tích dựa trên phiên bản 1.0.29242 tại thời điểm tháng 11/2025, khoảng 2–3 tháng sau khi ra mắt ngày 4/9/2025</strong> (Windows Central). Bản 1.0.29242 ra ngày 18/11/2025 (ComicBook), sau hai đợt vá ngày 9/9/2025 và 14/10/2025.</p>
+<p>Silksong là phần tiếp theo của Hollow Knight, do Team Cherry làm. Người chơi điều khiển Hornet, nhanh và linh hoạt hơn hiệp sĩ của phần 1, trong một vương quốc mới tên Pharloom. Mình mổ xẻ Silksong để xem một phần tiếp theo thay đổi lõi chiến đấu thế nào, và vì đợt vá đầu tiên là bài học hiếm về việc chỉnh độ khó công khai ngay sau khi ra mắt.</p>
+<h2>Qua mắt người chơi</h2>
+<p>Người đã chơi phần 1 sẽ thấy Hornet khác hẳn ngay từ phút đầu. Cô lướt, bật, nhảy qua lại giữa kẻ địch thay vì đứng chém tại chỗ (PC Gamer). Cảm giác điều khiển nhanh và sướng tay hơn, nhưng game cũng đòi phản xạ nhanh hơn.</p>
+<p>Điều nhiều người nhớ nhất về những tuần đầu là độ khó. Ghế nghỉ phải trả tiền mới dùng được, chết thì mất tiền trong ví, và có những đoạn phải đi lại một quãng đường dài trước mỗi lần thử lại trùm (PC Gamer). Người viết bài đánh giá của PC Gamer nói họ ước có tuỳ chọn giảm bớt những hình phạt nặng nhất. Với người chơi bình thường, nửa đầu game có lúc thấy không đáng công.</p>
+<p>Nhưng cũng chính những trận trùm ấy là thứ người ta kể lại. Mỗi con trùm có ý tưởng riêng, và cái lúc bạn cuối cùng đọc được nhịp của nó, né trọn một chuỗi đòn rồi đánh trả, là khoảnh khắc mà game xây cả chục giờ để đến được (PC Gamer). Các nhân vật bọ nhỏ nhờ Hornet làm việc vặt, và việc Hornet biết nói chuyện, làm không khí bớt u ám hơn phần 1.</p>
+<p>Năm ngày sau khi ra mắt, Team Cherry tung bản vá làm vài trùm đầu game dễ hơn một chút và hạ giá ở giữa game (wccftech). Với người đang kẹt, đó là một tin vui rõ ràng.</p>
+<h2>Tóm tắt</h2>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Mục</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Thể loại</td>
+<td>Metroidvania 2D, hành động khám phá</td>
+</tr>
+<tr class="even">
+<td>Nhà phát triển</td>
+<td>Team Cherry (Windows Central)</td>
+</tr>
+<tr class="odd">
+<td>Giá</td>
+<td>19,99 USD (Windows Central)</td>
+</tr>
+<tr class="even">
+<td>Nền tảng lúc ra mắt</td>
+<td>PC, Xbox Series X/S, Xbox One, PS5, PS4, Nintendo Switch 2, Nintendo Switch; có trên Game Pass ngay ngày đầu (Windows Central)</td>
+</tr>
+<tr class="odd">
+<td>Thời lượng</td>
+<td>Người viết bài PC Gamer chơi hơn 25 giờ</td>
+</tr>
+<tr class="even">
+<td>Điểm đánh giá</td>
+<td>PC Gamer 90</td>
+</tr>
+<tr class="odd">
+<td>Người chơi</td>
+<td>Hơn 5 triệu người chơi sau vài ngày (wccftech)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Vòng lặp cốt lõi</h2>
+<ol type="1">
+<li><p>Khám phá Pharloom, đánh kẻ địch để lấy tiền.</p></li>
+<li><p>Nhận việc vặt từ các nhân vật bọ, giúp dựng lại những thị trấn nhỏ (PC Gamer).</p></li>
+<li><p>Đánh trùm, mở kỹ năng và đường đi mới.</p></li>
+<li><p>Trả tiền ngồi ghế nghỉ để lưu, rồi đi tiếp. Chết thì mất tiền trong ví (PC Gamer).</p></li>
+</ol>
+<p>So với phần 1, vòng lặp thêm lớp việc vặt và tiền tệ có giá trị hơn, vì tiền giờ dùng cho cả việc lưu game.</p>
+<h2>Hệ thống chính</h2>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Hệ thống</th>
+<th>Cách chạy</th>
+<th>Ý kiến của mình</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Di chuyển của Hornet</td>
+<td>Lướt, bật, nhảy qua lại giữa kẻ địch, có pogo trên gai (PC Gamer)</td>
+<td><strong>Giữ.</strong> Nhân vật mới cần cảm giác mới, và Hornet tạo ra cảm giác đó ngay phút đầu.</td>
+</tr>
+<tr class="even">
+<td>Silk</td>
+<td>Hornet nâng cấp vũ khí và dùng tơ trong chiến đấu (PC Gamer)</td>
+<td><strong>Giữ.</strong> Là bản kế thừa của Soul, thêm một tài nguyên vừa đánh vừa sống.</td>
+</tr>
+<tr class="odd">
+<td>Ghế nghỉ có phí</td>
+<td>Phải trả tiền để dùng ghế làm điểm lưu (PC Gamer)</td>
+<td><strong>Sửa.</strong> Ý tưởng làm tiền có giá trị là hay, nhưng ở đầu game nó phạt người đang yếu nhất. Mình sẽ cho vài ghế đầu miễn phí.</td>
+</tr>
+<tr class="even">
+<td>Mất tiền khi chết</td>
+<td>Chết thì mất tiền trong ví (PC Gamer)</td>
+<td><strong>Giữ, có điều kiện.</strong> Đi cùng ghế có phí thì hai hình phạt chồng lên nhau. Giữ một trong hai là đủ.</td>
+</tr>
+<tr class="odd">
+<td>Trùm</td>
+<td>Nhiều trùm sáng tạo, phải đánh lại nhiều lần, thắng không chắc có thưởng (PC Gamer)</td>
+<td><strong>Giữ trùm, sửa phần thưởng.</strong> Mỗi trùm nên có một phần thưởng rõ để công sức có ý nghĩa.</td>
+</tr>
+<tr class="even">
+<td>Việc vặt</td>
+<td>Làm việc cho dân bọ, dựng lại thị trấn (PC Gamer)</td>
+<td><strong>Giữ.</strong> Cho người chơi lý do quay lại những vùng cũ.</td>
+</tr>
+<tr class="odd">
+<td>Công cụ (tools)</td>
+<td>Bản vá 14/10/2025 chỉnh sát thương một số công cụ (Nintendo Life)</td>
+<td>Bản vá chỉ chỉnh nhẹ, cho thấy đội làm game hài lòng với hệ thống này.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Giao diện và trải nghiệm</h2>
+<p>Giao diện vẫn gọn như phần 1, để màn hình cho hình vẽ và chuyển động. Ở mốc phân tích, bản 1.0.29242 chuyển sang hệ thống Input mới của Unity, làm rung tay cầm hoạt động trên nhiều loại tay cầm hơn, thêm mức dithering và tuỳ chọn hạt phim (tắt sẵn), và sửa chữ ở mọi ngôn ngữ (ComicBook). Bản 14/10/2025 cũng sửa lỗi tay cầm (Nintendo Life). Những sửa đổi này nhỏ nhưng chạm thẳng vào cảm giác cầm máy hằng ngày.</p>
+<h2>Hình ảnh và âm thanh</h2>
+<p>Pharloom được nối liền với nhiều đường tắt và khu vực bí mật, và PC Gamer so cách nó kể chuyện bằng môi trường với Lordran của Dark Souls. Hình vẽ tay giữ chất phần 1 nhưng sáng và nhiều màu hơn. Việc Hornet có giọng nói làm các đoạn hội thoại sống động hơn hẳn nhân vật câm của phần 1.</p>
+<h2>Cân bằng</h2>
+<p>Đợt vá đầu tiên ngày 9/9/2025 là ví dụ cân bằng đáng học nhất (wccftech):</p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Vấn đề</th>
+<th>Cách sửa</th>
+<th>Kiểu điều chỉnh</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Trùm Moorwing và Sister Splinter quá khó so với vị trí đầu game</td>
+<td>Làm dễ hơn một chút</td>
+<td>Đổi chỉ số trùm</td>
+</tr>
+<tr class="even">
+<td>Sandcarver gây quá nhiều sát thương</td>
+<td>Giảm sát thương</td>
+<td>Đổi chỉ số kẻ địch</td>
+</tr>
+<tr class="odd">
+<td>Giá Bellway và ghế Bell Bench ở giữa game quá cao</td>
+<td>Hạ giá</td>
+<td>Đổi kinh tế</td>
+</tr>
+<tr class="even">
+<td>Người chơi thiếu tiền</td>
+<td>Tăng phần thưởng tiền (rosary)</td>
+<td>Đổi kinh tế</td>
+</tr>
+</tbody>
+</table></div>
+<p>Điều đáng chú ý: Team Cherry sửa cả độ khó chiến đấu lẫn kinh tế cùng lúc, vì hai thứ này dính vào nhau. Thiếu tiền thì không trả nổi ghế nghỉ, không trả nổi ghế thì mỗi lần chết càng đau.</p>
+<p><strong>Mô hình minh hoạ do người viết đặt</strong> để thấy hai hình phạt chồng lên nhau. Giả sử ghế giá 30 tiền, người chơi có 100 tiền trong ví và chết 2 lần trước khi tới ghế tiếp theo:</p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Tình huống</th>
+<th>Tiền còn lại sau chuỗi đó</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Chỉ mất tiền khi chết, ghế miễn phí</td>
+<td>Mất 100 ở lần chết đầu, kiếm lại được bao nhiêu thì giữ bấy nhiêu</td>
+</tr>
+<tr class="even">
+<td>Mất tiền khi chết và ghế có phí 30</td>
+<td>Mất 100, rồi phải kiếm lại ít nhất 30 mới lưu được</td>
+</tr>
+</tbody>
+</table></div>
+<p>Trong mô hình này, ghế có phí biến mỗi lần chết thành hai bước phải gỡ, thay vì một.</p>
+<h2>Mốc phân tích so với bây giờ</h2>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Thay đổi sau mốc tháng 11/2025</th>
+<th>Thời điểm và nguồn</th>
+<th>Ý kiến của mình</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Doanh số vượt 7 triệu bản</td>
+<td>Công bố 15/12/2025 (Gematsu)</td>
+<td>Chứng minh độ khó cao không chặn được thành công khi lõi game đủ tốt.</td>
+</tr>
+<tr class="even">
+<td>Công bố bản mở rộng miễn phí Sea of Sorrow, chủ đề biển, hứa hẹn vùng mới, trùm mới, công cụ mới</td>
+<td>Công bố 15/12/2025, hẹn ra trong năm 2026 (Gematsu)</td>
+<td><strong>Đúng hướng.</strong> Lặp lại công thức gói miễn phí đã thành công với phần 1.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Ý kiến cá nhân</h2>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Tính năng</th>
+<th>Cảm giác</th>
+<th>Tác dụng với người chơi</th>
+<th>Giữ, sửa hay bỏ</th>
+<th>Lý do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Di chuyển của Hornet</td>
+<td>Nhanh, sướng tay</td>
+<td>Tạo khác biệt với phần 1</td>
+<td>Giữ</td>
+<td>Là lý do chính để chơi phần mới</td>
+</tr>
+<tr class="even">
+<td>Ghế có phí</td>
+<td>Bực ở đầu game</td>
+<td>Làm tiền có giá trị</td>
+<td>Sửa</td>
+<td>Miễn phí vài ghế đầu</td>
+</tr>
+<tr class="odd">
+<td>Mất tiền khi chết</td>
+<td>Cay</td>
+<td>Tạo căng thẳng</td>
+<td>Giữ, bỏ bớt hình phạt khác</td>
+<td>Hai hình phạt cùng lúc là quá nặng</td>
+</tr>
+<tr class="even">
+<td>Trùm sáng tạo</td>
+<td>Đỉnh khi thắng</td>
+<td>Khoảnh khắc đáng nhớ</td>
+<td>Giữ</td>
+<td>Là trái tim của game</td>
+</tr>
+<tr class="odd">
+<td>Đoạn đường trước trùm</td>
+<td>Mệt</td>
+<td>Phạt thêm mỗi lần thử</td>
+<td>Sửa</td>
+<td>Đặt ghế gần phòng trùm hơn</td>
+</tr>
+<tr class="even">
+<td>Vá độ khó sớm</td>
+<td>Nhẹ người</td>
+<td>Giữ chân người đang kẹt</td>
+<td>Giữ</td>
+<td>Sửa nhanh khi dữ liệu cho thấy vấn đề</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Bài học cho một nhà thiết kế mới</h2>
+<ul>
+<li><p>Độ khó chiến đấu và kinh tế phải được cân cùng nhau, vì chúng ảnh hưởng lẫn nhau.</p></li>
+<li><p>Đừng chồng hai hình phạt lên cùng một lỗi của người chơi.</p></li>
+<li><p>Một phần tiếp theo cần cảm giác điều khiển mới ngay từ phút đầu.</p></li>
+<li><p>Sẵn sàng vá độ khó ngay tuần đầu nếu người chơi kẹt ở cùng một chỗ.</p></li>
+<li><p>Đặt điểm lưu gần trùm để thất bại không tốn thời gian vô ích.</p></li>
+</ul>
+<h2>Điểm yếu</h2>
+<ul>
+<li><p>Nửa đầu game phạt nặng với ghế có phí và mất tiền khi chết (PC Gamer).</p></li>
+<li><p>Một số đoạn phải đi lại trước mỗi lần thử trùm, có một đoạn pogo đầu game bị chê riêng (PC Gamer).</p></li>
+<li><p>Thắng trùm không chắc có thưởng (PC Gamer).</p></li>
+</ul>
+<h2>Nguồn</h2>
+<ul>
+<li><p>Windows Central, giờ phát hành, giá và nền tảng của Hollow Knight: Silksong.</p></li>
+<li><p>PC Gamer, bài đánh giá Silksong của Tyler Colp (13/9/2025).</p></li>
+<li><p>wccftech, ghi chú bản vá đầu tiên và số người chơi (9/2025).</p></li>
+<li><p>Nintendo Life, “Hollow Knight: Silksong receives another update, here are the patch notes” (10/2025).</p></li>
+<li><p>ComicBook, ghi chú bản cập nhật tháng 11/2025.</p></li>
+<li><p>Gematsu, “Hollow Knight: Silksong sales top seven million, free expansion Sea of Sorrow announced” (15/12/2025).</p></li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Bài khác" data-en-label="Other teardowns"><a class="pn prev" href="hollow-knight.html"><span data-en="Previous">Bài trước</span><b>Hollow Knight</b></a><a class="pn next" href="expedition-33.html"><span data-en="Next">Bài sau</span><b>Clair Obscur: Expedition 33</b></a></nav>
+  </main>
+  <footer data-en="Tuấn (TuanNor), 2026. Analyses written in Vietnamese; every figure is cited next to where it appears.">Tuấn (TuanNor), 2026. Mọi con số trong bài đều có nguồn ghi ngay bên cạnh.</footer>
+</div>
+<script>
+(function(){
+  var META = {vi: {title: "Mổ xẻ game: Hollow Knight: Silksong | Tuấn (TuanNor)"}, en: {title: "Game teardown: Hollow Knight: Silksong | Tuấn (TuanNor)"}};
+  var nodes = document.querySelectorAll('[data-en]');
+  nodes.forEach(function(n){ n.setAttribute('data-vi', n.innerHTML); });
+  var labels = document.querySelectorAll('[data-en-label]');
+  labels.forEach(function(n){ n.setAttribute('data-vi-label', n.getAttribute('aria-label')); });
+  var hrefs = document.querySelectorAll('a[href^="../"],a[href^="./"],a[href$=".html"]');
+  function apply(lang){
+    nodes.forEach(function(n){ n.innerHTML = n.getAttribute(lang === 'en' ? 'data-en' : 'data-vi'); });
+    labels.forEach(function(n){ n.setAttribute('aria-label', n.getAttribute(lang === 'en' ? 'data-en-label' : 'data-vi-label')); });
+    document.documentElement.lang = lang;
+    document.title = META[lang].title;
+    document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    document.querySelectorAll('[data-only]').forEach(function(n){ n.hidden = n.getAttribute('data-only') !== lang; });
+    try { localStorage.setItem('lang', lang); } catch(e) {}
+  }
+  var start = 'vi';
+  var q = new URLSearchParams(location.search).get('lang');
+  if (q === 'en' || q === 'vi') start = q;
+  else { try { var s = localStorage.getItem('lang'); if (s === 'en' || s === 'vi') start = s; } catch(e) {} }
+  apply(start);
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var lang = b.getAttribute('data-lang'); apply(lang);
+      var u = new URL(location.href); u.searchParams.set('lang', lang); history.replaceState(null, '', u);
+    });
+  });
+})();
+</script>
+</body>
+</html>

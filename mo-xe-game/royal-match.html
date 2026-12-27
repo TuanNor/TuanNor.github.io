@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mổ xẻ game: Royal Match | Tuấn (TuanNor)</title>
+<meta name="description" content="Cả game được xếp quanh một khoảnh khắc: thua sát nút và chỉ cần thêm vài bước. Có phần chỉ số, kiếm tiền và hai thử nghiệm A/B đề xuất.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="../">Tuấn (TuanNor)</a>
+    <nav aria-label="Mục chính" data-en-label="Main">
+      <a href="../#du-an" data-en="Projects">Dự án</a>
+      <a href="../#choi-ngay" data-en="Play now">Chơi ngay</a>
+      <a href="./" data-en="Teardowns">Mổ xẻ game</a>
+      <a href="../#lien-he" data-en="Contact">Liên hệ</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+      <button type="button" data-lang="vi" aria-pressed="true">VI</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main class="art">
+    <p class="crumb"><a href="./" data-en="← All 14 teardowns">← Cả 14 bài mổ xẻ</a></p>
+    <header class="art-head">
+      <p class="num" data-en="Teardown 04">Mổ xẻ 04</p>
+      <h1>Royal Match</h1>
+      <p class="meta"><span class="tag" data-en="Match-3 puzzle · Mobile">Puzzle ghép 3 · Mobile</span> <span data-en="Version analysed: iOS and Android build · May 2021">Phiên bản được phân tích: Bản iOS và Android · tháng 5/2021</span></p>
+      <p class="sum" data-en="The whole game is arranged around one moment: losing by a hair and needing just a few more moves. Includes metrics, monetization and two proposed A/B tests.">Cả game được xếp quanh một khoảnh khắc: thua sát nút và chỉ cần thêm vài bước. Có phần chỉ số, kiếm tiền và hai thử nghiệm A/B đề xuất.</p>
+      <p class="dl"><a class="btn" href="files/MoXe_RoyalMatch.pdf" data-en="Download PDF">Tải PDF</a> <a class="btn" href="files/MoXe_RoyalMatch.docx" data-en="Download Word">Tải Word</a></p>
+      <p class="note" data-only="en" hidden>The full analysis below is in Vietnamese. The summary above is in English.</p>
+    </header>
+    <article class="prose" lang="vi">
+<p><strong>Phân tích dựa trên phiên bản đang chạy trên iOS và Android tại thời điểm tháng 5/2021, khoảng 2–3 tháng sau khi ra mắt toàn cầu ngày 25/2/2021</strong> (Wikipedia). Game cập nhật màn mới liên tục và không công bố số phiên bản trong các nguồn đã dẫn, nên bài ghi theo tháng. Các con số về mạng và giá xu trong bài lấy từ nguồn viết sau mốc này, mỗi số có ghi nguồn bên cạnh.</p>
+<p>Royal Match kiếm tiền chủ yếu ở đúng một khoảnh khắc: người chơi thua sát nút và chỉ cần thêm vài bước. Mọi thứ khác trong game, từ độ khó từng màn đến số mạng, đều được xếp để khoảnh khắc đó đến đều đặn nhưng không quá dày. Theo AppMagic, game đã vượt 6 tỉ USD chi tiêu của người chơi tính đến tháng 5/2025.</p>
+<p>Lý do chọn game này: đây là game casual giải đố doanh thu lớn nhất thể loại ghép 3, và mọi quyết định thiết kế của nó gắn chặt với chỉ số.</p>
+<h2>Qua mắt người chơi: những khoảnh khắc ai cũng từng gặp</h2>
+<p>Phần này kể game từ phía người chơi, dựa trên những khoảnh khắc mà người chơi Royal Match hay kể. Đây là thứ phần số liệu ở dưới đang cố đo.</p>
+<p><strong>Còn đúng một ô gỗ.</strong> Hết bước. Trên bàn còn đúng một ô gỗ chưa vỡ. Màn hình hiện lên: thêm 5 bước với 900 xu. Bạn nhìn số xu, nhìn ô gỗ, và nghĩ “chỉ một ô thôi mà”. Đây là khoảnh khắc mà gần như ai chơi game ghép 3 cũng từng trải qua. Vì sao: game cho thấy rõ bạn chỉ thiếu bao nhiêu, đúng lúc bạn muốn thắng nhất. Đây là nơi game kiếm tiền, và nó hiệu quả vì người chơi thấy lời đề nghị hợp lý chứ không bị ép.</p>
+<p><strong>Cánh quạt bay tới ô cuối.</strong> Bạn kích một chiếc cánh quạt mà không mong gì nhiều, nó bay vòng qua bàn và đâm trúng đúng ô mục tiêu cuối cùng. Màn hình nổ tung, bạn thắng ở bước cuối cùng. Cảm giác may mắn mà vẫn như mình giỏi. Vì sao: vật phẩm tự tìm mục tiêu tạo ra những pha cứu thua bất ngờ, và mỗi pha như vậy là một lý do để chơi tiếp.</p>
+<p><strong>Màn bị đánh dấu rất khó.</strong> Bạn mở màn và thấy dấu báo màn rất khó. Bạn biết mình sẽ thua vài lần, nên khi thua bạn không giận game, chỉ giận mình. Vì sao: báo trước độ khó biến thất bại thành thử thách có tên gọi, và đẩy nhẹ người chơi về phía dùng vật phẩm hỗ trợ.</p>
+<p><strong>Leo hạng King’s Cup.</strong> Tối Chủ nhật, bạn còn thiếu vài cúp để vượt người đứng trên. Bạn chơi thêm “một màn nữa thôi”, rồi thêm màn nữa. Vì sao: so sánh với 50 người lạ trong một tuần tạo mục tiêu ngắn, đủ gần để thấy có thể với tới.</p>
+<p><strong>Lúc chán.</strong> Sau vài trăm màn, nhiều người thấy màn nào cũng giống màn nào, phần trang trí lâu đài thì gần như không để ý. Họ không bỏ game vì khó, mà vì hết thấy mới. Đây là rủi ro lớn nhất của một game sống bằng chuỗi màn dài.</p>
+<h2>Tóm tắt game và người chơi mục tiêu</h2>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Mục</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hãng</td>
+<td>Dream Games (Thổ Nhĩ Kỳ)</td>
+</tr>
+<tr class="even">
+<td>Ra mắt</td>
+<td>Tháng 2/2021, iOS và Android</td>
+</tr>
+<tr class="odd">
+<td>Thể loại</td>
+<td>Ghép 3 (match-3) kèm trang trí lâu đài</td>
+</tr>
+<tr class="even">
+<td>Doanh thu</td>
+<td>Hơn 6 tỉ USD chi tiêu người chơi (AppMagic, tháng 5/2025); vượt Candy Crush Saga về doanh thu tháng từ tháng 6/2023</td>
+</tr>
+<tr class="odd">
+<td>Người chơi mục tiêu</td>
+<td>Người lớn chơi vài phút mỗi lần, lúc chờ, lúc nghỉ; thích cảm giác tiến bộ đều, không cần học luật mới nhiều</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Vòng lặp cốt lõi</h2>
+<ol type="1">
+<li><p>Chọn màn tiếp theo, chơi với số bước đi giới hạn để hoàn thành mục tiêu (phá đủ số ô, gom đủ vật).</p></li>
+<li><p>Thắng thì được sao và xu. Thua thì mất một mạng, có thể trả xu để thêm bước và chơi tiếp.</p></li>
+<li><p>Dùng sao để hoàn thành từng phần trang trí trong khu vực của nhà vua.</p></li>
+<li><p>Hoàn thành một khu thì mở khu mới, quay lại bước 1.</p></li>
+</ol>
+<p>Vòng lặp phụ: sự kiện thi đấu như King’s Cup (giải kéo dài một tuần, 50 người, xếp hạng theo số cúp kiếm được khi thắng màn), các thử thách theo chuỗi thắng liên tiếp, và màn thưởng cứ 10 màn có một màn, trả 300 đến 450 xu (theo bài phân tích của ironSource).</p>
+<h2>Hệ thống chính: sâu mà vẫn dễ hiểu</h2>
+<ul>
+<li><p><strong>Vật phẩm tạo ra khi ghép nhiều ô:</strong> ghép 4 ô ra tên lửa, ghép theo hình chữ T hoặc L ra bom, ghép 5 ô ra quả cầu màu. Thêm vật phẩm cánh quạt tự bay tới chỗ có mục tiêu. Kết hợp hai vật phẩm cạnh nhau tạo hiệu ứng lớn hơn. Luật thì dễ, nhưng việc tính trước để tạo combo mới là chiều sâu.</p></li>
+<li><p><strong>Chướng ngại vật mới theo từng chặng:</strong> cứ vài chục màn lại có một loại ô mới (hộp gỗ nhiều lớp, ô bị khoá...). Người chơi học một thứ mới mỗi lần, không bị dồn.</p></li>
+<li><p><strong>Xáo bàn tự động:</strong> khi không còn nước đi, game tự xáo mà không bắt người chơi tốn vật phẩm.</p></li>
+<li><p><strong>Màn khó được đánh dấu:</strong> màn khó và rất khó có màu riêng, báo trước cho người chơi rằng thua ở đây là bình thường. Điều này giảm cảm giác bất công và đẩy nhẹ người chơi về phía dùng vật phẩm.</p></li>
+</ul>
+<h2>Luồng giao diện (UI/UX flow)</h2>
+<ol type="1">
+<li><p>Mở app là vào ngay bản đồ màn, nút “Chơi” to nhất màn hình. Từ mở app đến lúc đang chơi chỉ một chạm.</p></li>
+<li><p>Trước màn: chọn vật phẩm hỗ trợ mang vào (nếu có).</p></li>
+<li><p>Trong màn: số bước còn lại và mục tiêu nằm trên cùng, vật phẩm dùng trong màn nằm dưới cùng, gần ngón tay.</p></li>
+<li><p>Thua: màn hình đề nghị thêm bước bằng xu hiện ngay, kèm cho thấy mục tiêu chỉ còn thiếu bao nhiêu. Đây là điểm kiếm tiền chính.</p></li>
+<li><p>Thắng: hoạt cảnh sao bay về lâu đài, nút “Tiếp” dẫn thẳng sang màn sau.</p></li>
+</ol>
+<p>Điểm đáng học: game không đặt quảng cáo ép xem giữa màn. Theo bài của ironSource, mini game “King’s Nightmare” mô phỏng quảng cáo thu hút người chơi mới, có thể bỏ qua và cho phần thưởng cố định.</p>
+<h2>Art, animation và âm thanh phục vụ gameplay</h2>
+<ul>
+<li><p>Màu kẹo, khối tròn, độ tương phản cao giữa các loại ô giúp nhận ra nước đi trong một giây trên màn hình nhỏ.</p></li>
+<li><p>Mỗi combo vật phẩm có hiệu ứng và âm thanh lớn dần theo sức mạnh, nên người chơi tự hiểu combo nào mạnh hơn mà không cần đọc mô tả.</p></li>
+<li><p>Nhân vật nhà vua và các tình huống hài trong quảng cáo tạo tính cách riêng cho một thể loại vốn rất giống nhau.</p></li>
+</ul>
+<h2>Cân bằng: ví dụ có số</h2>
+<h3>Độ khó từng màn quyết định khi nào người chơi hết mạng (mô hình minh hoạ do người viết đặt)</h3>
+<p>Giả sử mỗi lần chơi một màn có xác suất thắng p, và người chơi có 5 mạng (tối đa 5 mạng, mỗi mạng hồi lại sau 30 phút, theo Royal Match Wiki trên Fandom). Xác suất thua hết cả 5 mạng ở một màn là:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">hết mạng</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>5</mn></msup><mo>,</mo><mspace width="1.0em"></mspace><mspace width="1.0em"></mspace><mtext mathvariant="normal">Số lần thử trung bình</mtext><mo>=</mo><mfrac><mn>1</mn><mi>p</mi></mfrac></mrow><annotation encoding="application/x-tex">P(\text{hết mạng}) = (1 - p)^{5},\quad\quad \text{Số lần thử trung bình} = \frac{1}{p}</annotation></semantics></math></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Loại màn (minh hoạ)</th>
+<th>Xác suất thắng mỗi lần p</th>
+<th>Số lần thử trung bình</th>
+<th>Xác suất thua hết 5 mạng</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Màn thường</td>
+<td>60%</td>
+<td>khoảng 1,7</td>
+<td>khoảng 1%</td>
+</tr>
+<tr class="even">
+<td>Màn vừa</td>
+<td>35%</td>
+<td>khoảng 2,9</td>
+<td>khoảng 11,6%</td>
+</tr>
+<tr class="odd">
+<td>Màn khó</td>
+<td>20%</td>
+<td>5</td>
+<td>khoảng 32,8%</td>
+</tr>
+<tr class="even">
+<td>Màn rất khó</td>
+<td>10%</td>
+<td>10</td>
+<td>khoảng 59%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bảng trên là mô hình minh hoạ do người viết đặt: các giá trị p là giả định, không phải số của game. Đọc bảng: chỉ cần đổi p từ 35% xuống 20%, số người hết mạng ở màn đó tăng gần gấp ba. Vì vậy designer không đặt màn khó liên tục mà xen màn thường vào giữa, để người chơi không bị dồn hết mạng nhiều lần một ngày.</p>
+<h3>Xu miễn phí đủ cho bao nhiêu lần chơi tiếp</h3>
+<p>Lần đầu thua, game đề nghị thêm 5 bước với giá 900 xu, và giá tăng dần nếu thua tiếp trong cùng một lượt (theo bản phân tích Royal Match của Umut Erendemirci). Màn thưởng cứ 10 màn trả 300 đến 450 xu theo ironSource (bản phân tích của Umut Erendemirci ghi 300 đến 700 xu). Phép tính sau là mô hình do người viết đặt, lấy mức giữa 375 xu theo số của ironSource. Nếu chỉ tính nguồn này, người chơi không trả tiền gom đủ một lần chơi tiếp sau khoảng 900 / 375 × 10 = 24 màn. Thực tế còn nguồn xu từ sự kiện và thắng màn, nhưng cách tính này cho thấy designer định “nhịp được cứu miễn phí” bằng cách cân nguồn vào và chỗ tiêu của xu.</p>
+<h2>Kiếm tiền</h2>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Nguồn</th>
+<th>Cách hoạt động</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Thêm bước khi thua</td>
+<td>Trả xu để thêm bước, đúng lúc người chơi gần thắng nhất</td>
+</tr>
+<tr class="even">
+<td>Hồi mạng</td>
+<td>Trả xu để hồi mạng thay vì chờ</td>
+</tr>
+<tr class="odd">
+<td>Gói ưu đãi</td>
+<td>Gói xu và vật phẩm, gói theo sự kiện; nhiều ưu đãi trong cửa hàng (ironSource)</td>
+</tr>
+<tr class="even">
+<td>Quảng cáo</td>
+<td>Rất hạn chế; không ép xem quảng cáo giữa màn</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Chỉ số nên theo dõi</h2>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Chỉ số</th>
+<th>Cách tính</th>
+<th>Vì sao quan trọng với game này</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Giữ chân ngày 1, 7, 30 (D1, D7, D30)</td>
+<td>Phần trăm người chơi mới quay lại sau 1, 7, 30 ngày</td>
+<td>Cho biết 20 màn đầu có cuốn không (D1) và nhịp khó dài hạn có ổn không (D30)</td>
+</tr>
+<tr class="even">
+<td>Tỉ lệ thắng mỗi lần thử, theo từng màn</td>
+<td>Số lần thắng chia số lần chơi</td>
+<td>Là con số dùng để chỉnh độ khó</td>
+</tr>
+<tr class="odd">
+<td>Màn người chơi bỏ game</td>
+<td>Màn cuối cùng người chơi chơi trước khi không quay lại trong 7 ngày</td>
+<td>Tìm màn “giết người chơi”</td>
+</tr>
+<tr class="even">
+<td>Tỉ lệ mua thêm bước</td>
+<td>Số lần mua thêm bước chia số lần thua</td>
+<td>Đo sức kéo của điểm kiếm tiền chính</td>
+</tr>
+<tr class="odd">
+<td>ARPDAU</td>
+<td>Doanh thu một ngày chia số người chơi hoạt động ngày đó</td>
+<td>Gộp cả kiếm tiền lẫn giữ chân thành một con số</td>
+</tr>
+<tr class="even">
+<td>Tỉ lệ người trả tiền và ARPPU</td>
+<td>Số người trả tiền chia tổng người chơi; doanh thu chia số người trả tiền</td>
+<td>Tách “ít người trả nhiều” khỏi “nhiều người trả ít”</td>
+</tr>
+<tr class="odd">
+<td>Tỉ lệ tham gia sự kiện</td>
+<td>Số người chơi ít nhất một màn sự kiện chia người chơi hoạt động</td>
+<td>Đánh giá sự kiện có kéo người quay lại không</td>
+</tr>
+</tbody>
+</table></div>
+<p>Royal Match không công bố các chỉ số giữ chân, nên bảng này không đưa mốc số. Khi làm thật, mốc nên lấy từ dữ liệu các game cùng thể loại của chính công ty.</p>
+<h2>Hai thử nghiệm A/B đề xuất</h2>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th></th>
+<th>Thử nghiệm 1: Giá thêm bước lần đầu mỗi ngày</th>
+<th>Thử nghiệm 2: Độ khó các màn khó trong chặng 40 đến 80</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Giả thuyết</td>
+<td>Lần thêm bước đầu tiên mỗi ngày giảm từ 900 xuống 600 xu sẽ làm nhiều người thử dùng xu hơn, từ đó quen mua xu</td>
+<td>Nâng tỉ lệ thắng màn khó từ 20% lên 30% sẽ giảm người bỏ game mà không làm giảm doanh thu nhiều</td>
+</tr>
+<tr class="even">
+<td>Nhóm A (giữ nguyên)</td>
+<td>900 xu</td>
+<td>Tỉ lệ thắng mục tiêu 20%</td>
+</tr>
+<tr class="odd">
+<td>Nhóm B (thay đổi)</td>
+<td>600 xu cho lần đầu, sau đó 900</td>
+<td>Tỉ lệ thắng mục tiêu 30%</td>
+</tr>
+<tr class="even">
+<td>Chỉ số chính</td>
+<td>Tỉ lệ mua thêm bước, tỉ lệ người lần đầu trả tiền thật</td>
+<td>Giữ chân D7, màn bỏ game</td>
+</tr>
+<tr class="odd">
+<td>Chỉ số bảo vệ (không được giảm)</td>
+<td>ARPDAU, D7</td>
+<td>ARPDAU</td>
+</tr>
+<tr class="even">
+<td>Người tham gia</td>
+<td>Người chơi mới trong 14 ngày, chia ngẫu nhiên 50/50</td>
+<td>Người chơi đang ở màn 30 đến 40</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Mốc phân tích so với bây giờ</h2>
+<p>Từ mốc tháng 5/2021 đến nay, Royal Match không đổi luật chơi nhiều mà lớn lên về lượng màn, sự kiện và cách quảng bá. Bảng dưới dựa trên các mốc trong <a href="https://wikiwand.com/en/articles/Royal_Match" rel="noopener">trang Wikipedia về Royal Match</a>; hai dòng đầu là bối cảnh trước mốc. Cột vì sao là suy luận của người phân tích.</p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Thời điểm</th>
+<th>Thay đổi</th>
+<th>Vì sao (suy luận)</th>
+<th>Nếu là mình</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>7/2020 (trước mốc)</td>
+<td>Thử nghiệm giới hạn ở Canada, Thổ Nhĩ Kỳ và Anh: 1 triệu lượt tải, khoảng 200.000 người chơi mỗi ngày</td>
+<td>Đo giữ chân và doanh thu ở vài thị trường nhỏ trước khi chi tiền quảng cáo toàn cầu</td>
+<td>Giữ: phát hành thử trước là bước bắt buộc của game mobile</td>
+</tr>
+<tr class="even">
+<td>25/2/2021 (trước mốc)</td>
+<td>Phát hành toàn cầu</td>
+<td>Không áp dụng</td>
+<td>Không áp dụng</td>
+</tr>
+<tr class="odd">
+<td>1/2023</td>
+<td>Quảng cáo truyền hình đầu tiên, sau đó có quảng cáo với người nổi tiếng</td>
+<td>Chuyển sang kênh lớn để tiếp cận thêm người chơi lớn tuổi</td>
+<td>Giữ, nhưng cẩn thận: quảng cáo khác xa gameplay dễ bị chê gây hiểu lầm</td>
+</tr>
+<tr class="even">
+<td>8/2024</td>
+<td>Một đơn kiện tập thể ở bang Washington cho rằng game là cờ bạc trái phép; Sherwood News gọi quảng cáo của game là gây hiểu lầm</td>
+<td>Áp lực pháp lý lên cách kiếm tiền dựa vào thua sát nút</td>
+<td>Cải thiện: giữ kiếm tiền minh bạch và quảng cáo gần với game thật</td>
+</tr>
+<tr class="odd">
+<td>11/2024</td>
+<td>Phần tiếp theo Royal Kingdom ra mắt toàn cầu</td>
+<td>Mở rộng thương hiệu thay vì nhồi thêm vào game cũ</td>
+<td>Giữ</td>
+</tr>
+<tr class="even">
+<td>12/2024</td>
+<td>Hơn 10.000 màn, thêm màn mới mỗi hai tuần</td>
+<td>Người chơi lâu năm không được hết màn, vì hết màn là hết lý do mở game</td>
+<td>Giữ, kèm cải thiện: cần thêm sự mới lạ về luật, không chỉ thêm số màn</td>
+</tr>
+<tr class="odd">
+<td>5/2025</td>
+<td>Người chơi đã chi tổng cộng 6 tỷ USD cho game (mobilegamer.biz, 21/5/2025)</td>
+<td>Vòng lặp ngắn và kiếm tiền quanh lượt đi thêm vẫn hiệu quả sau bốn năm</td>
+<td>Giữ lõi, nhưng theo dõi rủi ro pháp lý ở dòng 8/2024</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bài học: với game mobile, khác biệt giữa lúc ra mắt và bây giờ nằm chủ yếu ở vận hành: nội dung đều đặn, quảng bá, và xử lý rủi ro từ chính cách kiếm tiền.</p>
+<h2>Ý kiến cá nhân: giữ, cải thiện hay bỏ</h2>
+<p>Phần này là ý kiến của người phân tích, không phải sự thật về game.</p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Tính năng</th>
+<th>Mình thấy thế nào</th>
+<th>Tác dụng với người chơi</th>
+<th>Nếu là mình</th>
+<th>Lý do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Màn hình thêm bước khi thua</td>
+<td>Rất hiệu quả, đôi khi hơi ép</td>
+<td>Cho cơ hội cứu màn, là nguồn tiền chính</td>
+<td>Giữ</td>
+<td>Người chơi tự chọn, và game cho thấy rõ còn thiếu bao nhiêu nên không cảm thấy bị lừa</td>
+</tr>
+<tr class="even">
+<td>Đánh dấu màn khó và rất khó</td>
+<td>Thông minh</td>
+<td>Báo trước để thua không thấy bất công</td>
+<td>Giữ</td>
+<td>Biến cảm giác thất bại thành thử thách có tên gọi</td>
+</tr>
+<tr class="odd">
+<td>Không ép xem quảng cáo giữa màn</td>
+<td>Rất thích</td>
+<td>Trải nghiệm sạch, người chơi tôn trọng game</td>
+<td>Giữ</td>
+<td>Đổi doanh thu quảng cáo lấy giữ chân và chi tiêu dài hạn</td>
+</tr>
+<tr class="even">
+<td>Trang trí lâu đài bằng sao</td>
+<td>Mỏng, mình gần như không để ý</td>
+<td>Cho mục tiêu dài hạn, nhưng ít lựa chọn</td>
+<td>Cải thiện</td>
+<td>Cho người chơi chọn giữa 2 kiểu trang trí ở mỗi phần, để có cảm giác “lâu đài của mình”</td>
+</tr>
+<tr class="odd">
+<td>King’s Cup 50 người</td>
+<td>Hay, tạo động lực trong tuần</td>
+<td>Thêm lý do chơi nhiều màn hơn</td>
+<td>Giữ, chỉnh ghép nhóm</td>
+<td>Ghép người cùng tốc độ chơi để người chơi chậm vẫn có cơ hội thắng</td>
+</tr>
+<tr class="even">
+<td>Mạng hồi theo thời gian</td>
+<td>Cần thiết nhưng gây khó chịu</td>
+<td>Giới hạn thời gian chơi, tạo chỗ trả tiền</td>
+<td>Cải thiện</td>
+<td>Thêm mạng thưởng khi đăng nhập buổi tối, để người chơi bận vẫn có lượt chơi lúc rảnh</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Bài học cho một game designer</h2>
+<ol type="1">
+<li><p>Độ khó là công cụ kiếm tiền và giữ chân cùng lúc; mỗi màn là một con số p cần chỉnh.</p></li>
+<li><p>Đặt điểm kiếm tiền ở nơi người chơi muốn nhất (sát thắng), và cho họ thấy rõ giá trị (còn thiếu bao nhiêu).</p></li>
+<li><p>Cân nguồn vào và chỗ tiêu của tiền trong game để kiểm soát nhịp “được cứu miễn phí”.</p></li>
+<li><p>Mỗi thay đổi đều nên đi kèm một chỉ số chính và một chỉ số bảo vệ.</p></li>
+</ol>
+<h2>Điểm yếu và đề xuất</h2>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Điểm yếu (nhận xét của người phân tích)</th>
+<th>Đề xuất</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Phần trang trí ít ý nghĩa, người chơi lâu năm bỏ qua</td>
+<td>Thêm lựa chọn trang trí và một chút câu chuyện mỗi khu</td>
+</tr>
+<tr class="even">
+<td>Màn rất khó dồn liên tiếp có thể làm người chơi bỏ game</td>
+<td>Theo dõi màn bỏ game, tự giảm độ khó nhẹ cho người đã thua nhiều lần liền (cần thử A/B trước)</td>
+</tr>
+<tr class="odd">
+<td>Ít thứ để làm ngoài chuỗi màn chính</td>
+<td>Thêm chế độ ngắn hằng ngày không tốn mạng</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Nguồn</h2>
+<ul>
+<li><p><a href="https://mobilegamer.biz/data-digest-royal-match-hits-6bn-aprils-top-games-midcore-insights-plus-funding-and-financial-news/" rel="noopener">mobilegamer.biz, Royal Match đạt 6 tỉ USD, 21/5/2025</a>: số liệu AppMagic, ra mắt 2/2021, vượt Candy Crush từ 6/2023.</p></li>
+<li><p><a href="https://medium.com/ironsource-levelup/design-deep-dive-02-royal-match-948f7af96f04" rel="noopener">ironSource LevelUp, Design deep dive: Royal Match</a>: vòng lặp, màn thưởng 300 đến 450 xu, King’s Cup 50 người, King’s Nightmare.</p></li>
+<li><p>Bảng độ khó và phép tính xu là mô hình minh hoạ do người viết đặt; hai thử nghiệm A/B là đề xuất.</p></li>
+</ul>
+<ul>
+<li><p><a href="https://royalmatch.fandom.com/wiki/Lives" rel="noopener">Royal Match Wiki trên Fandom, trang Lives</a>: tối đa 5 mạng, mỗi mạng hồi sau 30 phút.</p></li>
+<li><p><a href="https://umuterendemirci.github.io/docs/Deconstruction_Royal_Match.pdf" rel="noopener">Umut Erendemirci, Game Deconstruction: Royal Match</a>: thêm 5 bước giá 900 xu, giá tăng dần, màn thưởng 300 đến 700 xu.</p></li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Bài khác" data-en-label="Other teardowns"><a class="pn prev" href="resident-evil-4.html"><span data-en="Previous">Bài trước</span><b>Resident Evil 4 (2023)</b></a><a class="pn next" href="archero.html"><span data-en="Next">Bài sau</span><b>Archero</b></a></nav>
+  </main>
+  <footer data-en="Tuấn (TuanNor), 2026. Analyses written in Vietnamese; every figure is cited next to where it appears.">Tuấn (TuanNor), 2026. Mọi con số trong bài đều có nguồn ghi ngay bên cạnh.</footer>
+</div>
+<script>
+(function(){
+  var META = {vi: {title: "Mổ xẻ game: Royal Match | Tuấn (TuanNor)"}, en: {title: "Game teardown: Royal Match | Tuấn (TuanNor)"}};
+  var nodes = document.querySelectorAll('[data-en]');
+  nodes.forEach(function(n){ n.setAttribute('data-vi', n.innerHTML); });
+  var labels = document.querySelectorAll('[data-en-label]');
+  labels.forEach(function(n){ n.setAttribute('data-vi-label', n.getAttribute('aria-label')); });
+  var hrefs = document.querySelectorAll('a[href^="../"],a[href^="./"],a[href$=".html"]');
+  function apply(lang){
+    nodes.forEach(function(n){ n.innerHTML = n.getAttribute(lang === 'en' ? 'data-en' : 'data-vi'); });
+    labels.forEach(function(n){ n.setAttribute('aria-label', n.getAttribute(lang === 'en' ? 'data-en-label' : 'data-vi-label')); });
+    document.documentElement.lang = lang;
+    document.title = META[lang].title;
+    document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    document.querySelectorAll('[data-only]').forEach(function(n){ n.hidden = n.getAttribute('data-only') !== lang; });
+    try { localStorage.setItem('lang', lang); } catch(e) {}
+  }
+  var start = 'vi';
+  var q = new URLSearchParams(location.search).get('lang');
+  if (q === 'en' || q === 'vi') start = q;
+  else { try { var s = localStorage.getItem('lang'); if (s === 'en' || s === 'vi') start = s; } catch(e) {} }
+  apply(start);
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var lang = b.getAttribute('data-lang'); apply(lang);
+      var u = new URL(location.href); u.searchParams.set('lang', lang); history.replaceState(null, '', u);
+    });
+  });
+})();
+</script>
+</body>
+</html>

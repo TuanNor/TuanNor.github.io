@@ -166,6 +166,14 @@ footer{padding:28px 0 40px;font-size:14px;color:var(--shell-mute)}
 .pgroup[hidden]{display:none}
 .section .ptitle{font:600 24px/1.2 var(--sans);margin:0}
 .pnote{margin:4px 0 24px;color:var(--shell-mute);font-size:16px}
+.td{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px;margin:0 0 34px;padding:0;list-style:none;counter-reset:td}
+.td li{border-top:1px solid var(--rule)}
+.td a{display:flex;align-items:baseline;gap:12px;padding:12px 0;text-decoration:none}
+.td .n{font:700 14px/1 var(--serif);color:#9A3B22;flex:none;width:22px}
+.td b{font-weight:600;font-size:16px}
+.td a:hover b{text-decoration:underline}
+.td .g{font-size:13.5px;color:var(--shell-mute);margin-left:auto;text-align:right}
+@media (max-width:860px){.td{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -176,6 +184,7 @@ footer{padding:28px 0 40px;font-size:14px;color:var(--shell-mute)}
     <nav aria-label="Mục chính">
       <a href="#du-an" data-en="Projects">Dự án</a>
       <a href="#choi-ngay" data-en="Play now">Chơi ngay</a>
+      <a href="mo-xe-game/" data-en="Teardowns">Mổ xẻ game</a>
       <a href="#dang-lam" data-en="In progress">Đang làm</a>
       <a href="#lien-he" data-en="Contact">Liên hệ</a>
     </nav>
@@ -740,6 +749,28 @@ footer{padding:28px 0 40px;font-size:14px;color:var(--shell-mute)}
         </li>
       </ul>
     </section>
+  </section>
+
+  <section class="section" id="mo-xe" aria-labelledby="td-title">
+    <h2 class="tight" id="td-title" data-en="Game teardowns">Mổ xẻ phân tích game</h2>
+    <p class="lead" data-en="Fourteen games analysed at a named version, about 2 to 3 months after launch: core loop, systems, balance with sourced numbers, and what I would keep, improve or cut. Written in Vietnamese, with English summaries.">Mười bốn game được phân tích ở một phiên bản ghi rõ, khoảng 2 đến 3 tháng sau ra mắt: vòng lặp cốt lõi, hệ thống, cân bằng bằng con số có nguồn, và mình sẽ giữ, cải thiện hay bỏ phần nào.</p>
+    <ul class="td">
+      <li><a href="mo-xe-game/elden-ring.html"><span class="n">01</span><b>Elden Ring</b><span class="g" data-en="Action RPG">Action RPG</span></a></li>
+      <li><a href="mo-xe-game/pragmata.html"><span class="n">02</span><b>Pragmata</b><span class="g" data-en="Third-person shooter">Bắn súng góc nhìn thứ ba</span></a></li>
+      <li><a href="mo-xe-game/resident-evil-4.html"><span class="n">03</span><b>Resident Evil 4 (2023)</b><span class="g" data-en="Action horror">Kinh dị hành động</span></a></li>
+      <li><a href="mo-xe-game/royal-match.html"><span class="n">04</span><b>Royal Match</b><span class="g" data-en="Match-3 puzzle · Mobile">Puzzle ghép 3 · Mobile</span></a></li>
+      <li><a href="mo-xe-game/archero.html"><span class="n">05</span><b>Archero</b><span class="g" data-en="Hybrid-casual · Mobile">Hybrid-casual · Mobile</span></a></li>
+      <li><a href="mo-xe-game/super-mario-bros.html"><span class="n">06</span><b>Super Mario Bros. (1985)</b><span class="g" data-en="Platformer">Platform</span></a></li>
+      <li><a href="mo-xe-game/tetris-nes.html"><span class="n">07</span><b>Tetris (NES 1989)</b><span class="g" data-en="Puzzle">Puzzle</span></a></li>
+      <li><a href="mo-xe-game/yu-gi-oh-master-duel.html"><span class="n">08</span><b>Yu-Gi-Oh! Master Duel</b><span class="g" data-en="Card game · PC, console, mobile">Thẻ bài · PC, console, mobile</span></a></li>
+      <li><a href="mo-xe-game/slay-the-spire.html"><span class="n">09</span><b>Slay the Spire</b><span class="g" data-en="Roguelike deckbuilder">Roguelike thẻ bài</span></a></li>
+      <li><a href="mo-xe-game/slay-the-spire-2.html"><span class="n">10</span><b>Slay the Spire 2</b><span class="g" data-en="Roguelike deckbuilder · Early Access">Roguelike thẻ bài · Early Access</span></a></li>
+      <li><a href="mo-xe-game/hoa.html"><span class="n">11</span><b>HOA</b><span class="g" data-en="Platformer · Vietnamese indie">Platform · Indie Việt Nam</span></a></li>
+      <li><a href="mo-xe-game/hollow-knight.html"><span class="n">12</span><b>Hollow Knight</b><span class="g" data-en="Metroidvania">Metroidvania</span></a></li>
+      <li><a href="mo-xe-game/hollow-knight-silksong.html"><span class="n">13</span><b>Hollow Knight: Silksong</b><span class="g" data-en="Metroidvania">Metroidvania</span></a></li>
+      <li><a href="mo-xe-game/expedition-33.html"><span class="n">14</span><b>Clair Obscur: Expedition 33</b><span class="g" data-en="Turn-based RPG">Nhập vai theo lượt</span></a></li>
+    </ul>
+    <div class="actions"><a class="btn" href="mo-xe-game/" data-en="See all 14 teardowns">Xem cả 14 bài</a></div>
   </section>
 
   <section class="section" id="dang-lam" aria-labelledby="wip-title">

@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mổ xẻ game: Archero | Tuấn (TuanNor)</title>
+<meta name="description" content="Một luật duy nhất, đứng yên thì bắn, di chuyển thì né, biến game một ngón tay thành game có chiều sâu. Có phần chỉ số, kiếm tiền và thử nghiệm A/B.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="../">Tuấn (TuanNor)</a>
+    <nav aria-label="Mục chính" data-en-label="Main">
+      <a href="../#du-an" data-en="Projects">Dự án</a>
+      <a href="../#choi-ngay" data-en="Play now">Chơi ngay</a>
+      <a href="./" data-en="Teardowns">Mổ xẻ game</a>
+      <a href="../#lien-he" data-en="Contact">Liên hệ</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+      <button type="button" data-lang="vi" aria-pressed="true">VI</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main class="art">
+    <p class="crumb"><a href="./" data-en="← All 14 teardowns">← Cả 14 bài mổ xẻ</a></p>
+    <header class="art-head">
+      <p class="num" data-en="Teardown 05">Mổ xẻ 05</p>
+      <h1>Archero</h1>
+      <p class="meta"><span class="tag" data-en="Hybrid-casual · Mobile">Hybrid-casual · Mobile</span> <span data-en="Version analysed: iOS and Android build · July 2019">Phiên bản được phân tích: Bản iOS và Android · tháng 7/2019</span></p>
+      <p class="sum" data-en="One rule, stand still to shoot and move to dodge, gives a one-finger game real depth. Includes metrics, monetization and A/B tests.">Một luật duy nhất, đứng yên thì bắn, di chuyển thì né, biến game một ngón tay thành game có chiều sâu. Có phần chỉ số, kiếm tiền và thử nghiệm A/B.</p>
+      <p class="dl"><a class="btn" href="files/MoXe_Archero.pdf" data-en="Download PDF">Tải PDF</a> <a class="btn" href="files/MoXe_Archero.docx" data-en="Download Word">Tải Word</a></p>
+      <p class="note" data-only="en" hidden>The full analysis below is in Vietnamese. The summary above is in English.</p>
+    </header>
+    <article class="prose" lang="vi">
+<p><strong>Phân tích dựa trên phiên bản đang chạy trên iOS và Android tại thời điểm tháng 7/2019, khoảng 2–3 tháng sau khi ra mắt toàn cầu ngày 14/5/2019</strong> trên iOS (Google Play ngày 19/5/2019), theo Game World Observer (17/6/2019). Các bài phân tích cơ chế được dẫn trong bài, như Game Developer “Finding The Fun: Archero” (7/2019), viết đúng quanh mốc này. Nguồn không ghi số phiên bản, nên bài ghi theo tháng.</p>
+<p>Archero biến một game hành động một ngón tay thành game có chiều sâu nhờ một luật duy nhất: đứng yên thì tự bắn, di chuyển thì né. Theo PocketGamer.biz, game đã thu 376 triệu USD trong suốt vòng đời tính đến tháng 1/2025, và mở ra cả một dòng game “hybrid-casual” của hãng Habby.</p>
+<p>Lý do chọn game này: nó là game mobile có hệ thống sâu (chọn kỹ năng kiểu roguelite, trang bị, tài năng), gần với hướng Action RPG của mình, và có nhiều bài toán cân bằng rõ ràng.</p>
+<h2>Qua mắt người chơi: những khoảnh khắc ai cũng từng gặp</h2>
+<p>Phần này kể game từ phía người chơi, dựa trên những khoảnh khắc người chơi Archero hay kể lại.</p>
+<p><strong>Lượt đầu tham lam.</strong> Lượt đầu tiên bạn cứ đứng yên bắn cho sướng, rồi bị một con dơi bay chéo và hai con rắn phun lửa kẹp chết ở mấy phòng đầu. Lượt thứ hai bạn học được cách bắn vài phát rồi lướt sang bên. Không ai dạy, bạn tự hiểu. Vì sao: một luật duy nhất (đứng yên mới bắn) đủ để mỗi lần chết là một bài học rõ ràng.</p>
+<p><strong>Lượt chơi “thần thánh”.</strong> Có những lượt bạn ra liền mũi tên thêm phía trước, bắn nhiều hướng và mũi tên nảy. Màn hình kín đạn của bạn, quái tan trước khi kịp tới gần, và bạn thấy mình như thần. Người chơi hay chụp lại những lượt như vậy để khoe. Vì sao: chọn kỹ năng ngẫu nhiên tạo ra những bộ khác nhau mỗi lượt, và thỉnh thoảng một bộ cực mạnh xuất hiện để người chơi nhớ cảm giác đó mà quay lại tìm.</p>
+<p><strong>Lời mời của quỷ.</strong> Hạ trùm mà không trúng đòn nào, quỷ hiện ra đòi lấy một phần máu tối đa đổi một kỹ năng mạnh. Bạn nhìn thanh máu, nhìn kỹ năng, và đắn đo thật sự. Vì sao: phần thưởng có cái giá làm người chơi phải nghĩ, không chỉ bấm nhận.</p>
+<p><strong>Hết năng lượng đúng lúc đang hăng.</strong> Vừa thua sát nút ở trùm cuối chương, bạn muốn chơi lại ngay thì thanh năng lượng báo hết. Lúc đó hoặc bạn đặt điện thoại xuống, hoặc bạn xem quảng cáo, hoặc bạn mua. Vì sao: năng lượng giữ người chơi quay lại vào giờ khác và tạo chỗ kiếm tiền, nhưng chặn đúng lúc hăng nhất là con dao hai lưỡi.</p>
+<p><strong>Bức tường chương mới.</strong> Tới một chương, dù chơi khéo mấy bạn cũng không qua nổi. Cách duy nhất là quay lại cày trang bị. Nhiều người kể đây là lúc họ bỏ game, và bài phân tích của Deconstructor of Fun cũng chỉ ra tiến bộ cuối game chậm hẳn. Vì sao: khi kỹ năng không còn đủ và sức mạnh phải đến từ trang bị, game chuyển từ thử thách sang chờ đợi.</p>
+<h2>Tóm tắt game và người chơi mục tiêu</h2>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Mục</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hãng</td>
+<td>Habby</td>
+</tr>
+<tr class="even">
+<td>Ra mắt</td>
+<td>Năm 2019, iOS và Android</td>
+</tr>
+<tr class="odd">
+<td>Thể loại</td>
+<td>Hành động roguelite, điều khiển một ngón tay</td>
+</tr>
+<tr class="even">
+<td>Doanh thu</td>
+<td>376 triệu USD trọn đời (PocketGamer.biz, 1/2025); Archero 2 ra năm 2025</td>
+</tr>
+<tr class="odd">
+<td>Người chơi mục tiêu</td>
+<td>Người chơi casual muốn cảm giác hành động, chơi từng lượt vài phút, thích thấy nhân vật mạnh lên</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Vòng lặp cốt lõi</h2>
+<ol type="1">
+<li><p>Tốn năng lượng để vào một chương (dungeon). Mỗi chương thường có 50 phòng.</p></li>
+<li><p>Trong mỗi phòng: di chuyển để né, dừng lại để tự động bắn. Diệt hết quái thì sang phòng sau.</p></li>
+<li><p>Lên cấp trong lượt chơi: chọn 1 trong 3 kỹ năng ngẫu nhiên (mũi tên thêm, bắn nảy, tốc độ bắn...).</p></li>
+<li><p>Gặp thiên thần (hồi máu hoặc kỹ năng) và quỷ (đổi máu tối đa lấy kỹ năng mạnh) sau trùm.</p></li>
+<li><p>Chết hoặc phá đảo: nhận vàng, trang bị. Ngoài lượt chơi, dùng vàng và cuộn để nâng trang bị, tài năng, rồi quay lại bước 1.</p></li>
+</ol>
+<p>Có hai vòng lặp chồng lên nhau: vòng trong lượt chơi (kỹ năng mất khi lượt kết thúc) và vòng ngoài (trang bị giữ mãi). Vòng trong tạo sự mới mẻ mỗi lần chơi, vòng ngoài tạo tiến bộ lâu dài và chỗ để kiếm tiền.</p>
+<h2>Hệ thống chính: sâu mà vẫn dễ hiểu</h2>
+<ul>
+<li><p><strong>Đứng yên là bắn:</strong> cả hệ thống điều khiển chỉ có một luật. Nhưng nó tạo ra lựa chọn liên tục: dừng bắn lúc này có an toàn không? Đây là ví dụ đẹp của “dễ học, khó giỏi”.</p></li>
+<li><p><strong>Chọn kỹ năng trong lượt:</strong> khoảng 50 kỹ năng, mỗi lần lên cấp thấy 3 (Deconstructor of Fun). Người chơi xây “bộ” mỗi lượt một khác, giống roguelite trên PC nhưng chỉ cần một chạm để chọn.</p></li>
+<li><p><strong>Thiên thần và quỷ:</strong> sau trùm, không bị trúng đòn thì quỷ xuất hiện, đổi máu tối đa lấy kỹ năng mạnh. Đây là cách thưởng chơi giỏi bằng một lựa chọn rủi ro, không chỉ bằng phần thưởng thẳng.</p></li>
+<li><p><strong>Trang bị 6 ô:</strong> giáp, vũ khí, 2 nhẫn, 2 thú đồng hành. Gộp 3 món giống nhau để lên độ hiếm (Deconstructor of Fun).</p></li>
+</ul>
+<h2>Luồng giao diện (UI/UX flow)</h2>
+<ol type="1">
+<li><p>Màn hình chính: chương hiện tại ở giữa, nút bắt đầu ghi rõ số năng lượng sẽ tốn.</p></li>
+<li><p>Trong lượt: chỉ có thanh máu, thanh kinh nghiệm và nút tạm dừng. Màn hình gần như dành hết cho hành động.</p></li>
+<li><p>Lên cấp: game dừng, hiện 3 thẻ kỹ năng to, chạm một cái là chọn.</p></li>
+<li><p>Chết: đề nghị hồi sinh bằng đá quý hoặc xem quảng cáo.</p></li>
+<li><p>Kết thúc: bảng phần thưởng, nút xem quảng cáo để nhân đôi.</p></li>
+</ol>
+<p>Điểm đáng học: chơi dọc một tay, ngón cái điều khiển, phần trên màn hình không bị tay che.</p>
+<h2>Art, animation và âm thanh phục vụ gameplay</h2>
+<ul>
+<li><p>Phòng nhỏ, góc nhìn từ trên xuống, đạn của quái có màu nổi trên nền, để người chơi né được trên màn hình nhỏ.</p></li>
+<li><p>Mỗi kỹ năng nhận được làm thay đổi hình ảnh mũi tên (thêm mũi, đổi màu nguyên tố), nên người chơi thấy mình mạnh lên ngay trong lượt.</p></li>
+<li><p>Nhân vật dừng lại là bắn liên tục, kèm âm thanh trúng đòn dày, tạo cảm giác “mạnh” dù chỉ chạm một ngón.</p></li>
+</ul>
+<h2>Cân bằng: ví dụ có số</h2>
+<h3>Vì sao người chơi hay than “không ra kỹ năng mình muốn”</h3>
+<p>Mô hình minh hoạ do người viết đặt: lấy khoảng 50 kỹ năng theo Deconstructor of Fun và giả sử chúng có xác suất xuất hiện bằng nhau, mỗi lần lên cấp thấy 3 kỹ năng. Xác suất một kỹ năng cụ thể xuất hiện trong một lần là 3/50 = 6%. Sau 10 lần lên cấp:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">gặp kỹ năng X ít nhất một lần</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>0.06</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>10</mn></msup><mo>≈</mo><mn>46</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">P(\text{gặp kỹ năng X ít nhất một lần}) = 1 - (1 - 0.06)^{10} \approx 46\%</annotation></semantics></math></p>
+<p>Nghĩa là hơn một nửa số lượt chơi không bao giờ thấy kỹ năng người chơi mong. Đây là lý do các game kiểu này thường cho kỹ năng tấn công cốt lõi xác suất cao hơn, hoặc đảm bảo có ít nhất một kỹ năng tấn công trong vài lần chọn đầu. Xác suất bằng nhau ở đây là giả định để minh hoạ; Habby không công bố trọng số thật.</p>
+<h3>Năng lượng quyết định một ngày chơi được bao nhiêu lượt</h3>
+<p>Theo bài phân tích trên Game Developer (tháng 7/2019): mỗi lượt tốn 5 năng lượng, tối đa 20, hồi 1 điểm mỗi 12 phút.</p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Câu hỏi</th>
+<th>Phép tính</th>
+<th>Kết quả</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hồi đầy thanh từ 0 mất bao lâu</td>
+<td>20 × 12 phút</td>
+<td>240 phút, tức 4 giờ</td>
+</tr>
+<tr class="even">
+<td>Đầy thanh chơi được mấy lượt</td>
+<td>20 / 5</td>
+<td>4 lượt</td>
+</tr>
+<tr class="odd">
+<td>Một ngày hồi tối đa bao nhiêu</td>
+<td>24 × 60 / 12</td>
+<td>120 năng lượng, tức 24 lượt nếu mở game đủ thường xuyên</td>
+</tr>
+<tr class="even">
+<td>Người mở game 3 lần một ngày, cách nhau trên 4 giờ</td>
+<td>3 × 4 lượt</td>
+<td>khoảng 12 lượt</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bài học: chi phí 5 và trần 20 cùng quyết định người chơi nên quay lại sau mấy giờ. Giảm chi phí xuống 4 thì đầy thanh được 5 lượt, tăng thời gian một phiên chơi mà không đổi số lần quay lại.</p>
+<h3>Sức mạnh kỹ năng thêm mũi tên (mô hình minh hoạ do người viết đặt)</h3>
+<p>Giả sử kỹ năng “thêm một mũi phía trước” cho 2 mũi nhưng mỗi mũi chỉ còn 75% sát thương. Tổng sát thương là 2 × 0,75 = 1,5 lần. Nếu lấy lần hai và mức giảm nhân dồn: 3 × 0,75 × 0,75 ≈ 1,69 lần. Lần thứ hai chỉ thêm khoảng 0,19 lần so với 0,5 lần của lần đầu. Đây là cách giảm dần hiệu quả để một kỹ năng không áp đảo cả bộ. Các con số là giả định, không phải số của game.</p>
+<h2>Kiếm tiền</h2>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Nguồn</th>
+<th>Cách hoạt động</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rương bằng đá quý</td>
+<td>Rương vàng 60 đá quý, rương obsidian 300 đá quý, mỗi rương ra 1 món (Deconstructor of Fun, 2019)</td>
+</tr>
+<tr class="even">
+<td>Gói ưu đãi</td>
+<td>Gói chìa khoá rương, vàng, đá quý</td>
+</tr>
+<tr class="odd">
+<td>Quảng cáo có thưởng</td>
+<td>Hồi sinh, nhân đôi phần thưởng, mở rương miễn phí theo thời gian</td>
+</tr>
+<tr class="even">
+<td>Năng lượng</td>
+<td>Mua thêm năng lượng bằng đá quý</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Chỉ số nên theo dõi</h2>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Chỉ số</th>
+<th>Cách tính</th>
+<th>Vì sao quan trọng với game này</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Giữ chân D1, D7, D30</td>
+<td>Phần trăm người chơi mới quay lại</td>
+<td>D1 cho biết chương 1 có cuốn không; D30 cho biết vòng ngoài có đủ sâu không</td>
+</tr>
+<tr class="even">
+<td>Tỉ lệ phá đảo từng chương</td>
+<td>Số lượt phá đảo chia số lượt chơi, theo chương</td>
+<td>Tìm chương quá khó gây bỏ game</td>
+</tr>
+<tr class="odd">
+<td>Phòng chết nhiều nhất</td>
+<td>Phòng nơi người chơi chết, gom theo chương</td>
+<td>Chỉnh từng trùm hoặc từng loại quái</td>
+</tr>
+<tr class="even">
+<td>Tỉ lệ chọn từng kỹ năng</td>
+<td>Số lần được chọn chia số lần xuất hiện</td>
+<td>Kỹ năng không ai chọn cần buff, kỹ năng ai cũng chọn có thể quá mạnh</td>
+</tr>
+<tr class="odd">
+<td>Số lượt chơi mỗi ngày mỗi người</td>
+<td>Tổng lượt chia người chơi hoạt động</td>
+<td>Kiểm tra hệ thống năng lượng có quá chặt không</td>
+</tr>
+<tr class="even">
+<td>Lượt xem quảng cáo mỗi người mỗi ngày</td>
+<td>Tổng lượt xem chia người chơi hoạt động</td>
+<td>Quảng cáo là một nguồn doanh thu lớn của game (Deconstructor of Fun)</td>
+</tr>
+<tr class="odd">
+<td>ARPDAU (tách quảng cáo và mua hàng)</td>
+<td>Doanh thu một ngày chia người chơi hoạt động</td>
+<td>So sánh hai nguồn tiền khi chỉnh năng lượng hay rương</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Hai thử nghiệm A/B đề xuất</h2>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th></th>
+<th>Thử nghiệm 1: Chi phí năng lượng mỗi lượt</th>
+<th>Thử nghiệm 2: Đảm bảo kỹ năng tấn công sớm</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Giả thuyết</td>
+<td>Giảm từ 5 xuống 4 năng lượng mỗi lượt sẽ tăng số lượt chơi và lượt xem quảng cáo mà không giảm việc mua năng lượng nhiều</td>
+<td>Đảm bảo có ít nhất một kỹ năng tấn công trong 3 lần chọn đầu sẽ tăng tỉ lệ phá đảo chương 1 và D1</td>
+</tr>
+<tr class="even">
+<td>Nhóm A</td>
+<td>5 năng lượng</td>
+<td>Xác suất như hiện tại</td>
+</tr>
+<tr class="odd">
+<td>Nhóm B</td>
+<td>4 năng lượng</td>
+<td>Có đảm bảo</td>
+</tr>
+<tr class="even">
+<td>Chỉ số chính</td>
+<td>Số lượt chơi mỗi ngày, lượt xem quảng cáo</td>
+<td>Tỉ lệ phá đảo chương 1, D1</td>
+</tr>
+<tr class="odd">
+<td>Chỉ số bảo vệ</td>
+<td>Doanh thu mua năng lượng, D7</td>
+<td>Thời gian trung bình để phá đảo các chương sau (không được nhanh quá)</td>
+</tr>
+<tr class="even">
+<td>Người tham gia</td>
+<td>Người chơi mới 14 ngày, chia ngẫu nhiên</td>
+<td>Người chơi mới chưa phá chương 1</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Mốc phân tích so với bây giờ</h2>
+<p>Ở mốc tháng 7/2019, Archero vừa qua tháng đầu với khoảng 8,5 triệu USD và khoảng 10 triệu lượt cài (Game World Observer, 17/6/2019). Thay đổi lớn nhất từ mốc đó đến nay không nằm trong một bản cập nhật, mà là việc Habby làm hẳn Archero 2 năm 2025. Số liệu so sánh lấy từ <a href="https://gameworldobserver.com/2025/01/20/archero-2-revenue-8-million-in-11-days-vs-original-game" rel="noopener">Game World Observer (20/1/2025)</a>, dùng dữ liệu AppMagic. Cột vì sao là suy luận của người phân tích.</p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Mục</th>
+<th>Archero bản đầu (2019)</th>
+<th>Archero 2 (2025)</th>
+<th>Vì sao (suy luận)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Doanh thu mua trong game 11 ngày đầu</td>
+<td>Khoảng 900.900 USD</td>
+<td>Khoảng 8 triệu USD (8 đến 18/1/2025)</td>
+<td>Archero 2 ra mắt với một lượng người chơi cũ có sẵn và hệ thống kiếm tiền đã trưởng thành</td>
+</tr>
+<tr class="even">
+<td>Hướng dẫn đầu game</td>
+<td>Không có số liệu</td>
+<td>28 giây, được giới phân tích khen</td>
+<td>Người chơi mobile bỏ game rất nhanh nếu phải học lâu</td>
+</tr>
+<tr class="odd">
+<td>Quảng cáo</td>
+<td>Quảng cáo có thưởng là nguồn thu lớn (Deconstructor of Fun)</td>
+<td>Cả quảng cáo toàn màn hình và quảng cáo có thưởng</td>
+<td>Tăng doanh thu từ người không trả tiền</td>
+</tr>
+<tr class="even">
+<td>Doanh thu trọn đời bản đầu</td>
+<td>Khoảng 263 triệu USD ròng, gần 96 triệu lượt tải (Game World Observer); 376 triệu USD theo PocketGamer.biz</td>
+<td>Không áp dụng</td>
+<td>Hai con số khác nhau có thể vì một bên tính ròng, một bên tính gộp; hai nguồn không nói rõ</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ý kiến của người phân tích:</p>
+<ul>
+<li><p><strong>Hướng dẫn 28 giây:</strong> giữ. Đây là bài học rõ nhất cho mọi game mobile.</p></li>
+<li><p><strong>Quảng cáo toàn màn hình:</strong> cải thiện. Mình sẽ chỉ dùng giữa hai lượt chơi, không bao giờ giữa trận, và đo kỹ xem nó có làm giảm D7 không.</p></li>
+<li><p><strong>Làm phần hai thay vì sửa mãi bản đầu:</strong> giữ. Bài phân tích của Deconstructor of Fun cho thấy các vấn đề tiến bộ cuối game nằm sâu trong cấu trúc, khó sửa bằng bản cập nhật mà không làm người chơi cũ mất công.</p></li>
+</ul>
+<h2>Ý kiến cá nhân: giữ, cải thiện hay bỏ</h2>
+<p>Phần này là ý kiến của người phân tích, không phải sự thật về game.</p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Tính năng</th>
+<th>Mình thấy thế nào</th>
+<th>Tác dụng với người chơi</th>
+<th>Nếu là mình</th>
+<th>Lý do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Đứng yên là bắn</td>
+<td>Thiên tài vì quá đơn giản</td>
+<td>Một ngón tay mà vẫn có quyết định liên tục</td>
+<td>Giữ</td>
+<td>Đây là toàn bộ bản sắc của game</td>
+</tr>
+<tr class="even">
+<td>Chọn 1 trong 3 kỹ năng</td>
+<td>Rất vui, nhưng may rủi quá nhiều</td>
+<td>Mỗi lượt khác nhau</td>
+<td>Cải thiện</td>
+<td>Thêm lượt đổi lựa chọn (reroll) giới hạn, để người chơi có chút quyền kiểm soát</td>
+</tr>
+<tr class="odd">
+<td>Thiên thần và quỷ</td>
+<td>Hay, thưởng chơi giỏi bằng rủi ro</td>
+<td>Tạo khoảnh khắc quyết định đáng nhớ</td>
+<td>Giữ</td>
+<td>Phần thưởng có cái giá làm người chơi suy nghĩ</td>
+</tr>
+<tr class="even">
+<td>Gộp 3 món giống nhau</td>
+<td>Ý tốt nhưng cuối game quá chậm</td>
+<td>Mục tiêu dài hạn</td>
+<td>Cải thiện</td>
+<td>Cho đổi món thừa lấy nguyên liệu, như chính Deconstructor of Fun đề xuất, để không có món nào vô dụng</td>
+</tr>
+<tr class="odd">
+<td>Rương 1 món</td>
+<td>Giá trị thấp ở cuối game</td>
+<td>Nguồn tiền chính lúc đầu</td>
+<td>Cải thiện</td>
+<td>Thêm bảo đảm sau một số lần mở, và hiện rõ tỉ lệ ra đồ</td>
+</tr>
+<tr class="even">
+<td>Năng lượng</td>
+<td>Cần, nhưng gây cụt hứng khi đang vui</td>
+<td>Giữ người chơi quay lại, có chỗ kiếm tiền</td>
+<td>Cải thiện</td>
+<td>Cho chế độ luyện tập không tốn năng lượng nhưng không có thưởng, để người chơi vẫn chơi khi hết năng lượng</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Bài học cho một game designer</h2>
+<ol type="1">
+<li><p>Một luật điều khiển đơn giản có thể sinh ra chiều sâu nếu nó buộc người chơi đánh đổi (bắn hay né).</p></li>
+<li><p>Hai vòng lặp chồng nhau: vòng trong cho sự mới mẻ, vòng ngoài cho tiến bộ và kiếm tiền.</p></li>
+<li><p>Xác suất ngẫu nhiên cần được “gọt”: người chơi cảm nhận may rủi theo trải nghiệm, không theo toán.</p></li>
+<li><p>Hệ thống năng lượng là công cụ điều khiển nhịp quay lại, cần chỉnh bằng số và đo bằng chỉ số.</p></li>
+</ol>
+<h2>Điểm yếu và đề xuất</h2>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th>Điểm yếu</th>
+<th>Đề xuất</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tiến bộ cuối game chậm hẳn, gộp đồ hiếm và ngẫu nhiên (Deconstructor of Fun)</td>
+<td>Tăng nguồn đồ và cho đổi đồ thừa lấy giá trị</td>
+</tr>
+<tr class="even">
+<td>Nâng tài năng về sau cho cảm giác yếu, không chọn được tài năng muốn nâng (Deconstructor of Fun)</td>
+<td>Cho chọn tài năng muốn nâng, đổi lại chi phí cao hơn</td>
+</tr>
+<tr class="odd">
+<td>Ít nội dung chơi lại khi đã kẹt ở một chương</td>
+<td>Thêm chế độ phụ tách khỏi năng lượng, như bài phân tích gốc gợi ý</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Nguồn</h2>
+<ul>
+<li><p><a href="https://www.pocketgamer.biz/habbys-archero-2-makes-6-6m-in-first-week-over-10-of-archeros-lifetime-earnings" rel="noopener">PocketGamer.biz, Archero 2 và doanh thu trọn đời của Archero, 15/1/2025</a>: 376 triệu USD.</p></li>
+<li><p><a href="https://www.deconstructoroffun.com/blog/2019/8/9/why-archero-banked-25m-but-leaves-25m-hanging-hlx9n" rel="noopener">Deconstructor of Fun, How Archero Shot to the Top (2019)</a>: 50 phòng mỗi chương, khoảng 50 kỹ năng, 6 ô trang bị, giá rương, các vấn đề giữ chân.</p></li>
+<li><p>Các phép tính kỹ năng là mô hình minh hoạ do người viết đặt; hai thử nghiệm A/B là đề xuất.</p></li>
+</ul>
+<ul>
+<li><p><a href="https://www.gamedeveloper.com/design/finding-the-fun-archero-part-3---monetization" rel="noopener">Game Developer, Finding The Fun: Archero Part 3, Monetization (7/2019)</a>: mỗi lượt 5 năng lượng, tối đa 20, hồi 1 điểm mỗi 12 phút.</p></li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Bài khác" data-en-label="Other teardowns"><a class="pn prev" href="royal-match.html"><span data-en="Previous">Bài trước</span><b>Royal Match</b></a><a class="pn next" href="super-mario-bros.html"><span data-en="Next">Bài sau</span><b>Super Mario Bros. (1985)</b></a></nav>
+  </main>
+  <footer data-en="Tuấn (TuanNor), 2026. Analyses written in Vietnamese; every figure is cited next to where it appears.">Tuấn (TuanNor), 2026. Mọi con số trong bài đều có nguồn ghi ngay bên cạnh.</footer>
+</div>
+<script>
+(function(){
+  var META = {vi: {title: "Mổ xẻ game: Archero | Tuấn (TuanNor)"}, en: {title: "Game teardown: Archero | Tuấn (TuanNor)"}};
+  var nodes = document.querySelectorAll('[data-en]');
+  nodes.forEach(function(n){ n.setAttribute('data-vi', n.innerHTML); });
+  var labels = document.querySelectorAll('[data-en-label]');
+  labels.forEach(function(n){ n.setAttribute('data-vi-label', n.getAttribute('aria-label')); });
+  var hrefs = document.querySelectorAll('a[href^="../"],a[href^="./"],a[href$=".html"]');
+  function apply(lang){
+    nodes.forEach(function(n){ n.innerHTML = n.getAttribute(lang === 'en' ? 'data-en' : 'data-vi'); });
+    labels.forEach(function(n){ n.setAttribute('aria-label', n.getAttribute(lang === 'en' ? 'data-en-label' : 'data-vi-label')); });
+    document.documentElement.lang = lang;
+    document.title = META[lang].title;
+    document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    document.querySelectorAll('[data-only]').forEach(function(n){ n.hidden = n.getAttribute('data-only') !== lang; });
+    try { localStorage.setItem('lang', lang); } catch(e) {}
+  }
+  var start = 'vi';
+  var q = new URLSearchParams(location.search).get('lang');
+  if (q === 'en' || q === 'vi') start = q;
+  else { try { var s = localStorage.getItem('lang'); if (s === 'en' || s === 'vi') start = s; } catch(e) {} }
+  apply(start);
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var lang = b.getAttribute('data-lang'); apply(lang);
+      var u = new URL(location.href); u.searchParams.set('lang', lang); history.replaceState(null, '', u);
+    });
+  });
+})();
+</script>
+</body>
+</html>
