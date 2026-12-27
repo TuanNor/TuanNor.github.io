@@ -40,6 +40,13 @@ footer{padding:28px 0 40px;font-size:14px;color:var(--shell-mute);border-top:1px
 .card .g{margin:0 0 8px}
 .card .v{margin:0 0 8px;font-size:14px;color:var(--shell-mute)}
 .card .s{margin:0;font-size:15.5px}
+.card{border-top:0;padding-top:0}
+.thumb{display:block;aspect-ratio:460/215;overflow:hidden;background:var(--shell-ink);border-bottom:2px solid var(--shell-ink);margin:0 0 14px}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+.card:hover .thumb img{transform:scale(1.03)}
+.thumb.none{display:flex;align-items:center;justify-content:center;background:#D6DAE0;padding:12px;text-align:center}
+.thumb.none span{font:500 22px/1.2 var(--serif);color:var(--shell-mute)}
+@media (prefers-reduced-motion:reduce){.thumb img{transition:none}.card:hover .thumb img{transform:none}}
 .cards .files{margin:10px 0 0;font-size:14px;font-weight:600}
 
 /* article page */
@@ -50,6 +57,9 @@ footer{padding:28px 0 40px;font-size:14px;color:var(--shell-mute);border-top:1px
 .art-head{padding:28px 0 32px;border-bottom:1px solid var(--rule);margin-bottom:36px}
 .art-head .num{font:700 15px/1 var(--serif);color:var(--accent);margin:0 0 10px}
 .art-head h1{font:500 clamp(34px,5vw,56px)/1.06 var(--serif);margin:0 0 18px;letter-spacing:-.01em}
+.cover{margin:0 0 20px}
+.cover img{display:block;width:100%;max-width:460px;height:auto;aspect-ratio:460/215;object-fit:cover;background:var(--shell-ink)}
+.cover figcaption{margin:6px 0 0;font-size:13px;line-height:1.45;color:var(--shell-mute)}
 .art-head .meta{margin:0 0 16px;font-size:15px;color:var(--shell-mute);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .art-head .meta .tag{color:var(--shell-ink)}
 .art-head .sum{font-size:19px;margin:0 0 22px}
