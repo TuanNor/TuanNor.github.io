@@ -71,7 +71,7 @@
 </tr>
 <tr class="even">
 <td>Doanh thu</td>
-<td>376 triệu USD trọn đời (PocketGamer.biz, 1/2025); Archero 2 ra năm 2025</td>
+<td>376 triệu USD trọn đời (tính đến tháng 1/2025); Archero 2 ra năm 2025</td>
 </tr>
 <tr class="odd">
 <td>Người chơi mục tiêu</td>
@@ -91,9 +91,9 @@
 <h2>Hệ thống chính: sâu mà vẫn dễ hiểu</h2>
 <ul>
 <li><p><strong>Đứng yên là bắn:</strong> cả hệ thống điều khiển chỉ có một luật. Nhưng nó tạo ra lựa chọn liên tục: dừng bắn lúc này có an toàn không? Đây là ví dụ đẹp của “dễ học, khó giỏi”.</p></li>
-<li><p><strong>Chọn kỹ năng trong lượt:</strong> khoảng 50 kỹ năng, mỗi lần lên cấp thấy 3 (Deconstructor of Fun). Người chơi xây “bộ” mỗi lượt một khác, giống roguelite trên PC nhưng chỉ cần một chạm để chọn.</p></li>
+<li><p><strong>Chọn kỹ năng trong lượt:</strong> khoảng 50 kỹ năng, mỗi lần lên cấp thấy 3. Người chơi xây “bộ” mỗi lượt một khác, giống roguelite trên PC nhưng chỉ cần một chạm để chọn.</p></li>
 <li><p><strong>Thiên thần và quỷ:</strong> sau trùm, không bị trúng đòn thì quỷ xuất hiện, đổi máu tối đa lấy kỹ năng mạnh. Đây là cách thưởng chơi giỏi bằng một lựa chọn rủi ro, không chỉ bằng phần thưởng thẳng.</p></li>
-<li><p><strong>Trang bị 6 ô:</strong> giáp, vũ khí, 2 nhẫn, 2 thú đồng hành. Gộp 3 món giống nhau để lên độ hiếm (Deconstructor of Fun).</p></li>
+<li><p><strong>Trang bị 6 ô:</strong> giáp, vũ khí, 2 nhẫn, 2 thú đồng hành. Gộp 3 món giống nhau để lên độ hiếm.</p></li>
 </ul>
 <h2>Luồng giao diện (UI/UX flow)</h2>
 <ol type="1">
@@ -112,7 +112,7 @@
 </ul>
 <h2>Cân bằng: ví dụ có số</h2>
 <h3>Vì sao người chơi hay than “không ra kỹ năng mình muốn”</h3>
-<p>Mô hình minh hoạ do người viết đặt: lấy khoảng 50 kỹ năng theo Deconstructor of Fun và giả sử chúng có xác suất xuất hiện bằng nhau, mỗi lần lên cấp thấy 3 kỹ năng. Xác suất một kỹ năng cụ thể xuất hiện trong một lần là 3/50 = 6%. Sau 10 lần lên cấp:</p>
+<p>Cân bằng mô hình minh hoạ: lấy khoảng 50 kỹ năng theo Deconstructor of Fun và giả sử chúng có xác suất xuất hiện bằng nhau, mỗi lần lên cấp thấy 3 kỹ năng. Xác suất một kỹ năng cụ thể xuất hiện trong một lần là 3/50 = 6%. Sau 10 lần lên cấp:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">gặp kỹ năng X ít nhất một lần</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>0.06</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>10</mn></msup><mo>≈</mo><mn>46</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">P(\text{gặp kỹ năng X ít nhất một lần}) = 1 - (1 - 0.06)^{10} \approx 46\%</annotation></semantics></math></p>
 <p>Nghĩa là hơn một nửa số lượt chơi không bao giờ thấy kỹ năng người chơi mong. Đây là lý do các game kiểu này thường cho kỹ năng tấn công cốt lõi xác suất cao hơn, hoặc đảm bảo có ít nhất một kỹ năng tấn công trong vài lần chọn đầu. Xác suất bằng nhau ở đây là giả định để minh hoạ; Habby không công bố trọng số thật.</p>
 <h3>Năng lượng quyết định một ngày chơi được bao nhiêu lượt</h3>
@@ -150,32 +150,27 @@
 </tbody>
 </table></div>
 <p>Bài học: chi phí 5 và trần 20 cùng quyết định người chơi nên quay lại sau mấy giờ. Giảm chi phí xuống 4 thì đầy thanh được 5 lượt, tăng thời gian một phiên chơi mà không đổi số lần quay lại.</p>
-<h3>Sức mạnh kỹ năng thêm mũi tên (mô hình minh hoạ do người viết đặt)</h3>
+<h3>Sức mạnh kỹ năng thêm mũi tên (cân bằng mô hình minh hoạ)</h3>
 <p>Giả sử kỹ năng “thêm một mũi phía trước” cho 2 mũi nhưng mỗi mũi chỉ còn 75% sát thương. Tổng sát thương là 2 × 0,75 = 1,5 lần. Nếu lấy lần hai và mức giảm nhân dồn: 3 × 0,75 × 0,75 ≈ 1,69 lần. Lần thứ hai chỉ thêm khoảng 0,19 lần so với 0,5 lần của lần đầu. Đây là cách giảm dần hiệu quả để một kỹ năng không áp đảo cả bộ. Các con số là giả định, không phải số của game.</p>
 <h2>Kiếm tiền</h2>
 <div class="tbl"><table>
 
 <thead>
 <tr class="header">
-<th>Nguồn</th>
 <th>Cách hoạt động</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Rương bằng đá quý</td>
-<td>Rương vàng 60 đá quý, rương obsidian 300 đá quý, mỗi rương ra 1 món (Deconstructor of Fun, 2019)</td>
+<td>Rương vàng 60 đá quý, rương obsidian 300 đá quý, mỗi rương ra 1 món</td>
 </tr>
 <tr class="even">
-<td>Gói ưu đãi</td>
 <td>Gói chìa khoá rương, vàng, đá quý</td>
 </tr>
 <tr class="odd">
-<td>Quảng cáo có thưởng</td>
 <td>Hồi sinh, nhân đôi phần thưởng, mở rương miễn phí theo thời gian</td>
 </tr>
 <tr class="even">
-<td>Năng lượng</td>
 <td>Mua thêm năng lượng bằng đá quý</td>
 </tr>
 </tbody>
@@ -219,7 +214,7 @@
 <tr class="even">
 <td>Lượt xem quảng cáo mỗi người mỗi ngày</td>
 <td>Tổng lượt xem chia người chơi hoạt động</td>
-<td>Quảng cáo là một nguồn doanh thu lớn của game (Deconstructor of Fun)</td>
+<td>Quảng cáo là một nguồn doanh thu lớn của game</td>
 </tr>
 <tr class="odd">
 <td>ARPDAU (tách quảng cáo và mua hàng)</td>
@@ -272,8 +267,8 @@
 </tbody>
 </table></div>
 <h2>Mốc phân tích so với bây giờ</h2>
-<p>Ở mốc tháng 7/2019, Archero vừa qua tháng đầu với khoảng 8,5 triệu USD và khoảng 10 triệu lượt cài (Game World Observer, 17/6/2019). Thay đổi lớn nhất từ mốc đó đến nay không nằm trong một bản cập nhật, mà là việc Habby làm hẳn Archero 2 năm 2025. Số liệu so sánh lấy từ <a href="https://gameworldobserver.com/2025/01/20/archero-2-revenue-8-million-in-11-days-vs-original-game" rel="noopener">Game World Observer (20/1/2025)</a>, dùng dữ liệu AppMagic. Cột vì sao là suy luận của người phân tích.</p>
-<div class="tbl"><table>
+<p>Ở mốc tháng 7/2019, Archero vừa qua tháng đầu với khoảng 8,5 triệu USD và khoảng 10 triệu lượt cài. Thay đổi lớn nhất từ mốc đó đến nay không nằm trong một bản cập nhật, mà là việc Habby làm hẳn Archero 2 năm 2025. Số liệu so sánh lấy từ Game World Observer, dùng dữ liệu AppMagic. Cột vì sao là suy luận của người phân tích.</p>
+<div class="tbl"><table style="width:100%;">
 
 <thead>
 <tr class="header">
@@ -298,13 +293,13 @@
 </tr>
 <tr class="odd">
 <td>Quảng cáo</td>
-<td>Quảng cáo có thưởng là nguồn thu lớn (Deconstructor of Fun)</td>
+<td>Quảng cáo có thưởng là nguồn thu lớn</td>
 <td>Cả quảng cáo toàn màn hình và quảng cáo có thưởng</td>
 <td>Tăng doanh thu từ người không trả tiền</td>
 </tr>
 <tr class="even">
 <td>Doanh thu trọn đời bản đầu</td>
-<td>Khoảng 263 triệu USD ròng, gần 96 triệu lượt tải (Game World Observer); 376 triệu USD theo PocketGamer.biz</td>
+<td>Khoảng 263 triệu USD ròng, gần 96 triệu lượt tải; 376 triệu USD theo PocketGamer.biz</td>
 <td>Không áp dụng</td>
 <td>Hai con số khác nhau có thể vì một bên tính ròng, một bên tính gộp; hai nguồn không nói rõ</td>
 </tr>
@@ -392,11 +387,11 @@
 </thead>
 <tbody>
 <tr class="odd">
-<td>Tiến bộ cuối game chậm hẳn, gộp đồ hiếm và ngẫu nhiên (Deconstructor of Fun)</td>
+<td>Tiến bộ cuối game chậm hẳn, gộp đồ hiếm và ngẫu nhiên</td>
 <td>Tăng nguồn đồ và cho đổi đồ thừa lấy giá trị</td>
 </tr>
 <tr class="even">
-<td>Nâng tài năng về sau cho cảm giác yếu, không chọn được tài năng muốn nâng (Deconstructor of Fun)</td>
+<td>Nâng tài năng về sau cho cảm giác yếu, không chọn được tài năng muốn nâng</td>
 <td>Cho chọn tài năng muốn nâng, đổi lại chi phí cao hơn</td>
 </tr>
 <tr class="odd">
@@ -405,20 +400,18 @@
 </tr>
 </tbody>
 </table></div>
-<h2>Nguồn</h2>
+<h2>Tài liệu tham khảo</h2>
 <ul>
-<li><p><a href="https://www.pocketgamer.biz/habbys-archero-2-makes-6-6m-in-first-week-over-10-of-archeros-lifetime-earnings" rel="noopener">PocketGamer.biz, Archero 2 và doanh thu trọn đời của Archero, 15/1/2025</a>: 376 triệu USD.</p></li>
-<li><p><a href="https://www.deconstructoroffun.com/blog/2019/8/9/why-archero-banked-25m-but-leaves-25m-hanging-hlx9n" rel="noopener">Deconstructor of Fun, How Archero Shot to the Top (2019)</a>: 50 phòng mỗi chương, khoảng 50 kỹ năng, 6 ô trang bị, giá rương, các vấn đề giữ chân.</p></li>
-<li><p>Các phép tính kỹ năng là mô hình minh hoạ do người viết đặt; hai thử nghiệm A/B là đề xuất.</p></li>
-</ul>
-<ul>
-<li><p><a href="https://www.gamedeveloper.com/design/finding-the-fun-archero-part-3---monetization" rel="noopener">Game Developer, Finding The Fun: Archero Part 3, Monetization (7/2019)</a>: mỗi lượt 5 năng lượng, tối đa 20, hồi 1 điểm mỗi 12 phút.</p></li>
+<li><a href="https://www.pocketgamer.biz/habbys-archero-2-makes-6-6m-in-first-week-over-10-of-archeros-lifetime-earnings" rel="noopener">PocketGamer.biz, Archero 2 và doanh thu trọn đời của Archero, 15/1/2025</a>: 376 triệu USD.</li>
+<li><a href="https://www.deconstructoroffun.com/blog/2019/8/9/why-archero-banked-25m-but-leaves-25m-hanging-hlx9n" rel="noopener">Deconstructor of Fun, How Archero Shot to the Top (2019)</a>: 50 phòng mỗi chương, khoảng 50 kỹ năng, 6 ô trang bị, giá rương, các vấn đề giữ chân.</li>
+<li><a href="https://www.gamedeveloper.com/design/finding-the-fun-archero-part-3---monetization" rel="noopener">Game Developer, Finding The Fun: Archero Part 3, Monetization (7/2019)</a>: mỗi lượt 5 năng lượng, tối đa 20, hồi 1 điểm mỗi 12 phút.</li>
+<li><a href="https://gameworldobserver.com/2025/01/20/archero-2-revenue-8-million-in-11-days-vs-original-game" rel="noopener">Game World Observer (20/1/2025)</a></li>
 </ul>
 
     </article>
     <nav class="pager" aria-label="Bài khác" data-en-label="Other teardowns"><a class="pn prev" href="royal-match.html"><span data-en="Previous">Bài trước</span><b>Royal Match</b></a><a class="pn next" href="super-mario-bros.html"><span data-en="Next">Bài sau</span><b>Super Mario Bros. (1985)</b></a></nav>
   </main>
-  <footer data-en="Tuấn (TuanNor), 2026. Analyses written in Vietnamese; every figure is cited next to where it appears.">Tuấn (TuanNor), 2026. Mọi con số trong bài đều có nguồn ghi ngay bên cạnh.</footer>
+  <footer data-en="Tuấn (TuanNor), 2026. Analyses written in Vietnamese; references are listed at the end of each article.">Tuấn (TuanNor), 2026. Tài liệu tham khảo nằm ở cuối mỗi bài.</footer>
 </div>
 <script>
 (function(){
