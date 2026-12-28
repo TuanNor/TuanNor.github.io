@@ -251,7 +251,7 @@ Hai điều bảng này cho thấy: ca đầu gần như ai cũng qua, ca cuối
 | Xanh ngọc | Đã khỏi, hồi tim |
 | Trắng xanh trên nền đen | Phim X-quang, chỉ có lúc RẮC |
 
-- Ba màu này không bao giờ dùng để trang trí.
+- Bốn màu này không bao giờ dùng để trang trí.
 - Trạng thái khớp khác nhau cả ở **hình**: gồ ghề, tròn phập phồng, phẳng lì. Người khó phân biệt màu vẫn chơi được.
 - Quái có nét viền dày và một dáng nhận ra ngay khi thu nhỏ: chồng hồ sơ, mũ bảo hiểm, đàn con, căn nhà, cục tức, thị trấn.
 - Giao diện là đồ của phòng khám: phiếu khám viết tay, phim X-quang làm thanh máu, nút bấm là miếng cao dán.
